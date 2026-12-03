@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-12-03T19:34:00.393Z",
+  "titleResolution": [
+    1920,
+    929
+  ],
+  "gameplayResolution": [
+    1920,
+    929
+  ],
+  "bossRed": {
+    "expected": [
+      152,
+      47,
+      49
+    ],
+    "observed": [
+      203,
+      119,
+      121
+    ],
+    "maxChannelError": 72,
+    "pass": false
+  },
+  "titleSamples": [
+    {
+      "designPoint": [
+        850,
+        120
+      ],
+      "original": [
+        47,
+        51,
+        54
+      ],
+      "captured": [
+        119,
+        124,
+        126
+      ],
+      "maxChannelError": 73
+    },
+    {
+      "designPoint": [
+        920,
+        300
+      ],
+      "original": [
+        65,
+        70,
+        74
+      ],
+      "captured": [
+        139,
+        143,
+        147
+      ],
+      "maxChannelError": 74
+    },
+    {
+      "designPoint": [
+        1480,
+        650
+      ],
+      "original": [
+        100,
+        102,
+        100
+      ],
+      "captured": [
+        165,
+        166,
+        165
+      ],
+      "maxChannelError": 65
+    },
+    {
+      "designPoint": [
+        1200,
+        100
+      ],
+      "original": [
+        87,
+        94,
+        97
+      ],
+      "captured": [
+        158,
+        163,
+        166
+      ],
+      "maxChannelError": 71
+    },
+    {
+      "designPoint": [
+        1720,
+        850
+      ],
+      "original": [
+        158,
+        149,
+        144
+      ],
+      "captured": [
+        205,
+        200,
+        197
+      ],
+      "maxChannelError": 53
+    }
+  ],
+  "titleBackgroundPass": false,
+  "pillarbox": {
+    "expected": [
+      37,
+      40,
+      45
+    ],
+    "observed": [
+      106,
+      110,
+      117
+    ],
+    "pass": false
+  }
+}

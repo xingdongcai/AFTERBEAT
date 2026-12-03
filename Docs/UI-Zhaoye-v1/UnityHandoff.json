@@ -68,7 +68,8 @@
     "unityCompilation": "main thread owns Editor import and integrated Play/Build validation",
     "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed",
     "uiImportRepair": "PASS in Unity 6000.6.12f1: all 21 Texture2D assets and 2 fonts load through AssetDatabase and Resources at identical paths. Correct importer versions, explicit Texture2D shape, NPOT None; original GUIDs retained.",
-    "unityResources": "PASS: source/unity-resource-validation.json"
+    "unityResources": "PASS: source/unity-resource-validation.json",
+    "uiRenderFix": "Testable revision: legacy GUI textures with sRGB sampling disabled; Fill colors converted to linear only in Linear projects; font colors unchanged. Full-window masks before design transform. Isolated C# compile passes; standalone pixel comparison pending coordinated rebuild."
   },
   "volumes": {
     "type": "WuxiaUiVolumes",

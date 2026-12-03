@@ -176,7 +176,13 @@ namespace MidnightMusicRoom
             var t = Texture(name); if (!t) return;
             GUI.color = tint ?? Color.white; GUI.DrawTexture(r, t, mode, true); GUI.color = Color.white;
         }
-        static void Fill(Rect r, Color color) { GUI.color = color; GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = Color.white; }
+        static void Fill(Rect r, Color color)
+        {
+            // GUIStyle text already handles display color correctly; only the white-texture
+            // tint needs linear input before the framebuffer's linear-to-sRGB conversion.
+            GUI.color = QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
+            GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = Color.white;
+        }
         void Text(Rect r, string value, int size, Color? color = null, bool calligraphy = false, TextAnchor anchor = TextAnchor.MiddleLeft)
         {
             int key = size * 2 + (calligraphy ? 1 : 0);
@@ -202,8 +208,10 @@ namespace MidnightMusicRoom
             if (!initialized) return;
             var matrix = GUI.matrix; var color = GUI.color; int depth = GUI.depth; GUI.depth = -80;
             float scale = Mathf.Min(UnityEngine.Screen.width / 1920f, UnityEngine.Screen.height / 1080f);
-            if (ScreenState == WuxiaUiScreen.Title || ScreenState == WuxiaUiScreen.Story) Fill(new Rect(0,0,UnityEngine.Screen.width,UnityEngine.Screen.height),Ink);
-            GUI.matrix = Matrix4x4.TRS(new Vector3((UnityEngine.Screen.width - 1920*scale)*.5f,(UnityEngine.Screen.height - 1080*scale)*.5f,0),Quaternion.identity,new Vector3(scale,scale,1));
+            float offsetX = (UnityEngine.Screen.width - 1920*scale)*.5f;
+            GUI.matrix = Matrix4x4.identity;
+            DrawWindowBacking(scale, offsetX);
+            GUI.matrix = Matrix4x4.TRS(new Vector3(offsetX,(UnityEngine.Screen.height - 1080*scale)*.5f,0),Quaternion.identity,new Vector3(scale,scale,1));
             switch (ScreenState)
             {
                 case WuxiaUiScreen.Title: DrawTitle(); break;
@@ -216,6 +224,29 @@ namespace MidnightMusicRoom
                 case WuxiaUiScreen.Victory: case WuxiaUiScreen.Defeat: DrawResult(); break;
             }
             GUI.matrix = matrix; GUI.color = color; GUI.depth = depth;
+        }
+        void DrawWindowBacking(float scale, float offsetX)
+        {
+            // Backdrops use physical window dimensions; only content uses the 16:9 design grid.
+            var window = new Rect(0,0,UnityEngine.Screen.width,UnityEngine.Screen.height);
+            switch (ScreenState)
+            {
+                case WuxiaUiScreen.Title: Fill(window,Ink); break;
+                case WuxiaUiScreen.Paused:
+                    Fill(window,new Color(.05f,.07f,.09f,.55f));
+                    Fill(new Rect(0,0,offsetX+740*scale,UnityEngine.Screen.height),new Color(.1f,.12f,.14f,.91f));
+                    break;
+                case WuxiaUiScreen.Story:
+                    Fill(window,Ink);
+                    Fill(window,new Color(.1f,.13f,.15f,.97f));
+                    break;
+                case WuxiaUiScreen.Controls: case WuxiaUiScreen.Settings:
+                    Fill(window,new Color(.1f,.13f,.15f,.97f)); break;
+                case WuxiaUiScreen.ConfirmTitle: case WuxiaUiScreen.ConfirmQuit:
+                    Fill(window,new Color(.04f,.06f,.08f,.86f)); break;
+                case WuxiaUiScreen.Victory: case WuxiaUiScreen.Defeat:
+                    Fill(window,new Color(.04f,.06f,.08f,.7f)); break;
+            }
         }
         void DrawTitle()
         {
@@ -257,8 +288,6 @@ namespace MidnightMusicRoom
         { Fill(r,new Color(.09f,.11f,.13f,.88f)); Fill(new Rect(r.x,r.y,r.width,1),new Color(.85f,.83f,.8f,.5f)); Fill(new Rect(r.x+4,r.y+4,(r.width-8)*Mathf.Clamp01(value),r.height-8),color); }
         void DrawPause()
         {
-            Fill(new Rect(0,0,1920,1080),new Color(.05f,.07f,.09f,.55f));
-            Fill(new Rect(0,0,740,1080),new Color(.1f,.12f,.14f,.91f));
             Text(new Rect(144,138,480,44),"水庭问剑     序章",23,Gold);
             Text(new Rect(144,212,480,120),"暂歇",100,Paper,true);Rule(144,360);
             Text(new Rect(144,388,480,42),"剑可暂歇，旧事未了。",23,Muted);
@@ -270,7 +299,7 @@ namespace MidnightMusicRoom
             Footer("已暂停", Binding("pause")+" 返回游戏     ↑ ↓ 选择     Enter 确认");
         }
         void PanelHeading(string eyebrow,string title,string sub)
-        { Fill(new Rect(0,0,1920,1080),new Color(.1f,.13f,.15f,.97f));Text(new Rect(148,90,1624,45),eyebrow,22,Gold);Text(new Rect(148,156,1600,100),title,78,Paper,true);Text(new Rect(148,282,1624,46),sub,23,Muted);Fill(new Rect(148,346,1624,1),new Color(.85f,.83f,.8f,.25f)); }
+        { Text(new Rect(148,90,1624,45),eyebrow,22,Gold);Text(new Rect(148,156,1600,100),title,78,Paper,true);Text(new Rect(148,282,1624,46),sub,23,Muted);Fill(new Rect(148,346,1624,1),new Color(.85f,.83f,.8f,.25f)); }
         void DrawControls()
         {
             PanelHeading("照夜   /   行走江湖","操作指南","出剑有时，进退有度。");
@@ -324,7 +353,6 @@ namespace MidnightMusicRoom
         }
         void DrawConfirmation()
         {
-            Fill(new Rect(0,0,1920,1080),new Color(.04f,.06f,.08f,.86f));
             Image(new Rect(510,278,900,540),"panel-dark");
             bool quit=ScreenState==WuxiaUiScreen.ConfirmQuit;
             Text(new Rect(570,324,780,40),quit?"离开江湖":"离开水庭",21,Gold,false,TextAnchor.MiddleCenter);
@@ -338,7 +366,6 @@ namespace MidnightMusicRoom
         void DrawResult()
         {
             bool won=ScreenState==WuxiaUiScreen.Victory;
-            Fill(new Rect(0,0,1920,1080),new Color(.04f,.06f,.08f,.7f));
             Text(new Rect(460,235,1000,145),won?"剑定寒江":"再试锋芒",100,won?Paper:Muted,true,TextAnchor.MiddleCenter);
             Text(new Rect(460,412,1000,65),won?"寒江客收剑。旧案，终于有了第一个回答。":"胜负未定，来路未尽。",26,Muted,false,TextAnchor.MiddleCenter);
             Image(new Rect(610,516,700,20),"divider");

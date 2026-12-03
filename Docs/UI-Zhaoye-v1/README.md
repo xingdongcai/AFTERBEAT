@@ -33,7 +33,7 @@
 
 运行时组件：`Assets/Wuxia/WuxiaGameUi.cs`。资源：`Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/`。导入器与资源检查菜单：`Assets/Wuxia/Editor/ZhaoyeUiImport.cs`。
 
-UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗真实相机画面。主对话负责战斗门禁、Time.timeScale、音频和回调；UI 不触碰既有战斗控制器或旧节奏场景。资源按无 mipmap、Clamp、Bilinear、sRGB 导入；透明组件保留 alpha。PNG 的 Sprite 九宫格参数是未来迁移 Canvas 的参考，当前 IMGUI 导入类型是 Default，形状必须显式设为 Texture2D，NPOT 缩放设为 None，避免导入成 Cubemap 或改变 UI 原比例。
+UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗真实相机画面。主对话负责战斗门禁、Time.timeScale、音频和回调；UI 不触碰既有战斗控制器或旧节奏场景。资源按无 mipmap、Clamp、Bilinear、Legacy IMGUI（关闭 sRGB 采样）导入；透明组件保留 alpha。PNG 的 Sprite 九宫格参数是未来迁移 Canvas 的参考，当前 IMGUI 导入类型是 GUI，形状必须显式设为 Texture2D，NPOT 缩放设为 None，避免导入成 Cubemap 或改变 UI 原比例。
 
 ## 来源与生成记录
 
@@ -46,3 +46,5 @@ UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗�
 本地交互检查详见 `source/preview-verification.json`。Unity 资源与流程由主对话统一使用正在运行的编辑器验证，最终状态见 `UnityHandoff.json`。本包中的概念平面图不能作为真实场景美术验收证据。
 
 UI 资源检查菜单会逐项比较 AssetDatabase 与 Resources 的类型和实际路径；失败时只同步重导入本 UI 的 PNG/TTF，报告写入 `source/unity-resource-validation.json`。所有 21 张纹理与 2 份字体必须能按运行时类型加载才算通过。
+
+Linear 项目中，IMGUI 图像采用 GUI 导入类型并关闭 sRGB 采样；纯色填充按 Linear 目标转换颜色，GUIStyle 字体保持设计颜色。全屏菜单遮罩在设计画布缩放前按窗口尺寸绘制，避免宽屏或高窗两侧漏出未遮罩的场景。颜色检查脚本 `source/check-runtime-colors.cjs` 对实际截图取样，和朱红标准值及标题源 PNG 比较；不改写图片。

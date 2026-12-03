@@ -38,9 +38,11 @@ namespace MidnightMusicRoom.EditorTools
         {
             if (!assetPath.StartsWith(Folder, StringComparison.Ordinal)) return;
             var importer = (TextureImporter)assetImporter;
-            importer.textureType = TextureImporterType.Default;
+            // Legacy IMGUI textures are consumed in gamma space. Keep source PNG bytes intact.
+            // https://docs.unity3d.com/ScriptReference/TextureImporter-sRGBTexture.html
+            importer.textureType = TextureImporterType.GUI;
             importer.textureShape = TextureImporterShape.Texture2D;
-            importer.sRGBTexture = true;
+            importer.sRGBTexture = false;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
             importer.npotScale = TextureImporterNPOTScale.None;

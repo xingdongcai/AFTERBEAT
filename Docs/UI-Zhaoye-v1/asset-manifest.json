@@ -362,10 +362,10 @@
     }
   ],
   "runtimeImport": {
-    "textureType": "Default",
+    "textureType": "GUI (legacy IMGUI)",
     "textureShape": "Texture2D",
     "npotScale": "None",
-    "sRGB": true,
+    "sRGB": false,
     "alphaIsTransparency": true,
     "mipMaps": false,
     "filter": "Bilinear",

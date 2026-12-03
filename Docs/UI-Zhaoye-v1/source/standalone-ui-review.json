@@ -1,0 +1,73 @@
+{
+  "scope": "Review only; no texture, shader, UI code or project settings modified",
+  "screens": [
+    "Title",
+    "Gameplay",
+    "Pause",
+    "Controls"
+  ],
+  "sourceDirectory": "/Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens",
+  "resolution": [
+    1920,
+    929
+  ],
+  "findings": {
+    "chineseGlyphs": "PASS: no missing or malformed glyphs observed",
+    "textBounds": "PASS: no clipped text or overlapping controls observed",
+    "non16x9Overlay": "Pause/Controls masks only cover centered 16:9 design rect; about 134px of scene remains unmasked on each side at 1920x929",
+    "colorStatus": "Extra linear-to-sRGB conversion observed on Fill/image path; native-window comparison pending"
+  },
+  "pixelEvidence": [
+    {
+      "sample": "Title pillarbox",
+      "expected": [
+        37,
+        40,
+        45
+      ],
+      "observed": [
+        106,
+        110,
+        117
+      ],
+      "expectedAfterExtraLinearToSrgb": [
+        106,
+        110,
+        117
+      ]
+    },
+    {
+      "sample": "Boss health fill",
+      "expected": [
+        152,
+        47,
+        49
+      ],
+      "observed": [
+        203,
+        119,
+        121
+      ],
+      "expectedAfterExtraLinearToSrgb": [
+        203,
+        119,
+        121
+      ]
+    },
+    {
+      "sample": "GUIStyle gold text (3 screens)",
+      "expected": [
+        217,
+        154,
+        75
+      ],
+      "observed": [
+        216,
+        154,
+        73
+      ]
+    }
+  ],
+  "recommendation": "Keep font colors and source PNG pixels intact. Confirm native output, then fix Image/Fill color handling selectively and draw menu dimmers over the full window before the design-space transform.",
+  "reference": "https://docs.unity3d.com/ja/current/ScriptReference/TextureImporter-sRGBTexture.html"
+}
