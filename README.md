@@ -1,4 +1,10 @@
-# 午夜音乐室 · 基础灰盒
+# AFTERBEAT · 水庭决斗
+
+武侠演示场景为 `Assets/Scenes/WuxiaBossDuel.unity`。在 Unity 中打开后按 Play，少年剑客会在水庭迎战寒江客。WASD 相对锁敌镜头移动，J 或鼠标左键轻斩，K 重斩，空格闪避，按住 L 格挡。敌剑命中前 0.2 秒内起手格挡可触发弹反。朱红「危」字提示的重斩须闪避。R 可随时再战。
+
+选择 `AFTERBEAT → Build Wuxia Boss Duel for macOS` 可生成 `Builds/WuxiaBossDuel.app`。当前版本使用程序化三维角色和独立剑模型。运行画面见 [macOS 实机截图](Docs/WuxiaBossDuel/Standalone.png)。
+
+## 午夜音乐室 · 基础灰盒
 
 Unity 6000.6.10f1 / URP / 本地桌面原型。
 

@@ -49,7 +49,7 @@ namespace MidnightMusicRoom
             stateTime=attackTime=dodgeTime=feedbackTime=0; guard=false; contact=false;
             if(cameraRig.OutputCamera==null) cameraRig.Initialize(hero.ground);
             cameraRig.ResetView(new Cell(0,1)); cameraRig.OutputCamera.backgroundColor=RenderSettings.fogColor;
-            hero.Pose(0,0,0,0,0); enemy.Pose(0,0,0,0,0);
+            hero.ResetPose(); enemy.ResetPose();
         }
         void Update()
         {
@@ -68,8 +68,8 @@ namespace MidnightMusicRoom
             Vector3 toward=enemy.Root.position-hero.Root.position;
             if(toward.sqrMagnitude>.0001f) hero.Root.rotation=Quaternion.LookRotation(toward);
             float yaw=hero.Root.eulerAngles.y;
-            cameraRig.SetOrbitAngles(yaw,13);
-            input=Quaternion.Euler(0,yaw,0)*input;
+            cameraRig.SetOrbitAngles(yaw-10,13);
+            input=Quaternion.Euler(0,yaw-10,0)*input;
             TickPlayer(dt,input,k!=null&&k.spaceKey.wasPressedThisFrame,
                 (k!=null&&k.jKey.wasPressedThisFrame)||(m!=null&&m.leftButton.wasPressedThisFrame),
                 k!=null&&k.kKey.wasPressedThisFrame,k!=null&&k.lKey.isPressed);
@@ -108,7 +108,7 @@ namespace MidnightMusicRoom
                     var result=rules.ResolveSequencedAttack(1,heavy,false,false,hit,false);
                     if(hit)
                     {
-                        bossHP=Mathf.Max(0,bossHP-result.Damage); Signal(heavy?"重创":"中",3);
+                        enemy.Flinch(); bossHP=Mathf.Max(0,bossHP-result.Damage); Signal(heavy?"重创":"中",3);
                         if(bossHP==0) rules.MarkWon();
                     }
                 }
@@ -153,9 +153,9 @@ namespace MidnightMusicRoom
                             {
                                 bool parry=guardAge<=.2f;
                                 Signal(parry?"弹":"格",parry?5:4);
-                                if(parry) stateTime=2.05f;
+                                if(parry){enemy.Flinch(); stateTime=2.05f;}
                             }
-                            else {rules.Hurt(moveIndex==2?4:2);Signal(moveIndex==2?"破":"伤",7);}
+                            else {hero.Flinch(); rules.Hurt(moveIndex==2?4:2);Signal(moveIndex==2?"破":"伤",7);}
                         }
                     }
                     break;

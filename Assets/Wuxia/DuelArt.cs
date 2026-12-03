@@ -67,13 +67,13 @@ namespace MidnightMusicRoom
             for(int y=0;y<size;y++) for(int x=0;x<size;x++)
             {
                 float u=x*2*Mathf.PI/size,v=y*2*Mathf.PI/size;
-                float nx=.5f+.11f*Mathf.Cos(u+3*v+.6f*Mathf.Sin(u));
-                float ny=.5f+.15f*Mathf.Sin(v*4+Mathf.Cos(u));
+                float nx=.5f+.045f*Mathf.Cos(u+3*v+.6f*Mathf.Sin(u));
+                float ny=.5f+.055f*Mathf.Sin(v*4+Mathf.Cos(u));
                 colors[y*size+x]=new Color(nx,ny,1,nx);
             }
             normal.SetPixels(colors);normal.Apply(true,true);owned.Add(normal);
             water.EnableKeyword("_NORMALMAP"); water.SetTexture("_BumpMap",normal);
-            water.SetTextureScale("_BaseMap",new Vector2(22,22));
+            water.SetTextureScale("_BaseMap",new Vector2(5,5));
             Box("浅水庭",court,V(0,-.009f,-3.6f),V(13.9f,.025f,8.2f),water);
             mist=Mat("浮光","A4B1B1",.12f);
         }
@@ -105,6 +105,13 @@ namespace MidnightMusicRoom
                     rock.Rotate(0,i*63,i%3*9);
                 }
             }
+            for(int i=0;i<9;i++)
+            {
+                var ridge=Form("远岸",court,V((i-4)*7.3f,-1,26+i%3*2),slate,7,
+                    V(0,7,4),V(1.4f,6,3.6f),V(3.4f,3.2f,2.3f),V(4.7f,.7f,.5f));
+                ridge.localScale=V(1,.7f+(float)rng.NextDouble()*1.1f,1);
+                ridge.Rotate(0,i*27,i%2==0?12:-18);
+            }
             RenderSettings.fog=true; RenderSettings.fogMode=FogMode.ExponentialSquared;
             RenderSettings.fogDensity=.038f; RenderSettings.fogColor=Palette.Hex("A7ADB0");
             RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
@@ -135,8 +142,31 @@ namespace MidnightMusicRoom
                 var end=V(-side+Mathf.Cos(a)*r,4.2f+(float)rng.NextDouble()*1.5f,Mathf.Sin(a)*r);
                 var branch=Form("枝",tree,start,wood,7,V(0,.18f,.16f),V((end-start).magnitude,.05f,.05f));
                 branch.localRotation=Quaternion.FromToRotation(Vector3.up,end-start);
-                Form("枫叶簇",tree,end,i%3==0?red:leaves,9,V(-.36f,.6f,.7f),V(0,1.48f,1.25f),V(.28f,1.1f,1),V(.43f,.35f,.4f));
+                Canopy(tree,end,i%3==0?red:leaves,rng);
             }
+        }
+        void Canopy(Transform tree,Vector3 at,Material color,System.Random rng)
+        {
+            var points=new List<Vector3>(); var indices=new List<int>();
+            float Rand()=>(float)rng.NextDouble();
+            for(int i=0;i<440;i++)
+            {
+                float angle=Rand()*2*Mathf.PI, r=Mathf.Sqrt(Rand());
+                Vector3 center=V(Mathf.Cos(angle)*r*1.7f,(1-r)*.48f+(Rand()-.5f)*.55f,Mathf.Sin(angle)*r*1.4f);
+                float size=.08f+Rand()*.12f;
+                Vector3 axis=V(Mathf.Cos(angle),Rand()-.3f,Mathf.Sin(angle))*size;
+                Vector3 width=V(-Mathf.Sin(angle),.25f+Rand()*.6f,Mathf.Cos(angle))*size*.75f;
+                int n=points.Count;
+                points.AddRange(new[]{center-axis,center-width,center+axis,center+width,center+Vector3.up*size*.35f});
+                for(int j=0;j<4;j++) indices.AddRange(new[]{n+j,n+4,n+(j+1)%4,n+(j+1)%4,n+4,n+j});
+            }
+            var mesh=new Mesh{name="枫叶簇"}; mesh.SetVertices(points);mesh.SetTriangles(indices,0);
+            var normals=new Vector3[points.Count];
+            for(int i=0;i<normals.Length;i++) normals[i]=(Vector3.up+points[i]*.24f).normalized;
+            mesh.normals=normals;owned.Add(mesh);
+            var crown=Node("枫叶簇",tree,at);
+            crown.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+            crown.gameObject.AddComponent<MeshRenderer>().sharedMaterial=color;
         }
         void OnDestroy(){foreach(var obj in owned) if(obj) Destroy(obj);}
     }

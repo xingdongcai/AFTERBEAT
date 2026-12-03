@@ -14,7 +14,13 @@ namespace MidnightMusicRoom
         readonly LineRenderer ripple;
         Vector3 rippleOrigin;
         float rippleAt=-2;
-        float walkingDistance;
+        float walkingDistance, hurtTime=-1;
+        internal void Flinch(){hurtTime=Time.time;}
+        internal void ResetPose()
+        {
+            hurtTime=rippleAt=-2; walkingDistance=0; trail.Clear();
+            Pose(0,0,0,0,0);
+        }
         internal DuelFighter(DuelArt art,bool boss)
         {
             var root=Node(boss?"寒江客":"少年",art.transform,Vector3.zero);
@@ -43,12 +49,19 @@ namespace MidnightMusicRoom
             art.Form("面部",visual,V(0,1.55f,0),art.skin,16,V(0,.055f,.071f),V(.055f,.09f,.093f),V(.15f,.102f,.101f),V(.218f,.081f,.084f));
             art.Form("束发",visual,V(0,1.69f,-.014f),hair,16,V(0,.105f,.101f),V(.071f,.106f,.106f),V(.108f,.078f,.077f),V(.113f,.045f,.043f));
             art.Form("发髻",visual,V(0,1.8f,-.024f),hair,12,V(0,.056f,.055f),V(.05f,.066f,.069f),V(.099f,.035f,.034f));
+            var tie=Box("发绳",visual,V(0,1.81f,-.026f),V(.114f,.017f,.109f),art.red);
+            tie.Rotate(0,19,0);
+            for(int side=-1;side<=1;side+=2)
+            {
+                var panel=Box("开衩衣摆",visual,V(side*.117f,.72f,-.126f),V(.20f,.54f,.038f),coat);
+                panel.Rotate(-9,side*18,side*8);
+            }
             if(boss) art.Form("斗笠",visual,V(0,1.73f,0),art.wood,24,V(0,.36f,.36f),V(.035f,.35f,.35f),V(.19f,.067f,.067f),V(.195f,.033f,.033f));
             blade=Node("直剑 · 握持点",arms[1],V(0,-.55f,.015f));
             art.Form("柄",blade,Vector3.zero,art.wood,8,V(-.10f,.022f,.02f),V(.10f,.023f,.02f));
             Box("护手",blade,V(0,.11f,0),V(.16f,.028f,.044f),art.gold);
             art.Form("剑身",blade,Vector3.zero,art.steel,4,V(.12f,.037f,.012f),V(.85f,.027f,.009f),V(1,.001f,.001f));
-            blade.localRotation=Quaternion.Euler(68,0,0);
+            blade.localRotation=Quaternion.Euler(60,10,-43);
             trail=Node("剑光",blade,V(0,.94f,0)).gameObject.AddComponent<TrailRenderer>();
             trail.sharedMaterial=art.mist; trail.time=.105f; trail.startWidth=.07f; trail.endWidth=0;
             trail.emitting=false; trail.minVertexDistance=.04f;
@@ -89,7 +102,8 @@ namespace MidnightMusicRoom
             arms[0].localRotation=Quaternion.Euler(-16-stride*15-guard*45,0,-12);
             arms[1].localRotation=Quaternion.Euler(-25+stride*8-guard*52-swing*80,swing*55,12+swing*29);
             visual.localPosition=V(0,-crouch*.16f,0);
-            visual.localRotation=Quaternion.Euler(crouch*17,0,fall*83);
+            float recoil=Mathf.Clamp01(1-(Time.time-hurtTime)/.22f);
+            visual.localRotation=Quaternion.Euler(crouch*17-recoil*14,recoil*9,fall*83);
         }
     }
 }

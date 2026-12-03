@@ -44,6 +44,11 @@ namespace MidnightMusicRoom
             var shadow=rect; shadow.position+=Vector2.one*1.5f; GUI.Label(shadow,value,style);
             style.normal.textColor=color; GUI.Label(rect,value,style);
         }
+        static void Backing(Rect panel)
+        {
+            GUI.color=new Color(.07f,.085f,.095f,.78f);
+            GUI.DrawTexture(panel,Texture2D.whiteTexture); GUI.color=Color.white;
+        }
         void OnGUI()
         {
             if(hero==null) return;
@@ -51,6 +56,8 @@ namespace MidnightMusicRoom
             float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             float w=Screen.width/scale,h=Screen.height/scale;
+            Backing(new Rect(52,32,193,49)); Backing(new Rect(w/2-162,31,324,53));
+            Backing(new Rect(w-409,h-94,360,58));
             Label(new Rect(60,31,180,33),"少 年",19,Paper,TextAnchor.MiddleLeft);
             Bar(new Rect(60,68,178,9),(float)rules.Health/rules.MaxHealth,Paper);
             Label(new Rect(w/2-155,28,310,37),"寒 江 客",25,Paper,TextAnchor.MiddleCenter);

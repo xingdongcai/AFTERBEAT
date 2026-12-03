@@ -4,6 +4,8 @@ using MidnightMusicRoom.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Object=UnityEngine.Object;
 
 namespace MidnightMusicRoom.EditorTools
@@ -29,13 +31,19 @@ namespace MidnightMusicRoom.EditorTools
         static void Check()
         {
             if(!SessionState.GetBool(Active,false)||!EditorApplication.isPlaying||done||Time.frameCount<8)return;
-            done=true;
             try
             {
                 var game=Object.FindAnyObjectByType<WuxiaBossDuel>();
                 var t=typeof(WuxiaBossDuel);
                 T Get<T>(string name)=>(T)t.GetField(name,Private).GetValue(game);
                 void Call(string name,params object[] args)=>t.GetMethod(name,Private).Invoke(game,args);
+                done=true;
+                var keyboard=InputSystem.AddDevice<Keyboard>();
+                keyboard.MakeCurrent();
+                InputState.Change(keyboard,new KeyboardState(Key.L));
+                Call("Update");
+                Require(Get<bool>("guard"),"L holds guard through gameplay input");
+                InputSystem.RemoveDevice(keyboard);
                 var hero=game.transform.Find("少年"); var enemy=game.transform.Find("寒江客");
                 Require(hero&&enemy&&Camera.main,"actors and follow camera");
                 Require(game.GetComponents<AudioSource>()[0].clip!=null,"independent background score");
@@ -63,6 +71,15 @@ namespace MidnightMusicRoom.EditorTools
                 ResetClose(); Call("TickBoss",.01f);
                 Call("TickPlayer",.03f,Vector3.right,true,false,false,false); Call("TickBoss",.66f);
                 Require(rules.Health==10&&hero.position.x>.1f,"dodge movement and immunity");
+                ResetClose();
+                for(int i=0;i<2;i++)
+                {
+                    Call("TickBoss",.01f); Call("TickBoss",1.2f); Call("TickBoss",2f);
+                }
+                int before=rules.Health;
+                Call("TickBoss",.01f); Call("TickPlayer",.01f,Vector3.zero,false,false,false,true);
+                Call("TickBoss",1.17f);
+                Require(before-rules.Health==4,"charged slash penetrates guard");
                 ResetClose();
                 for(int i=0;i<7;i++){
                     Call("TickPlayer",.01f,Vector3.zero,false,false,true,false);

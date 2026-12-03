@@ -10,10 +10,16 @@ namespace MidnightMusicRoom.EditorTools
         [MenuItem("AFTERBEAT/Build Wuxia Boss Duel for macOS")]
         public static void Build()
         {
-            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-                scenes=new[]{Scene}, locationPathName="Builds/WuxiaBossDuel.app",
-                target=BuildTarget.StandaloneOSX,options=BuildOptions.None});
-            if(report.summary.result!=BuildResult.Succeeded) throw new Exception("Wuxia build failed");
+            string original=PlayerSettings.productName;
+            try
+            {
+                PlayerSettings.productName="AFTERBEAT - Water Court";
+                var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+                    scenes=new[]{Scene}, locationPathName="Builds/WuxiaBossDuel.app",
+                    target=BuildTarget.StandaloneOSX,options=BuildOptions.None});
+                if(report.summary.result!=BuildResult.Succeeded) throw new Exception("Wuxia build failed");
+            }
+            finally { PlayerSettings.productName=original; }
         }
     }
 }
