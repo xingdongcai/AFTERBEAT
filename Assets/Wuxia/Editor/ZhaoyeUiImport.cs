@@ -22,7 +22,8 @@ namespace MidnightMusicRoom.EditorTools
         sealed class Probe
         {
             public string stage, assetPath, resourcePath, guid, importer, mainAssetType, databaseType, resourceType, untypedResourceType, loadedResourcePath;
-            public bool sourceExists, passed;
+            public bool sourceExists, passed, textureSrgb;
+            public string textureType, textureShape, npotScale;
             public int width, height;
         }
         [Serializable]
@@ -53,14 +54,24 @@ namespace MidnightMusicRoom.EditorTools
         }
 
         [MenuItem("AFTERBEAT/Validate Zhaoye UI Resources")]
-        public static void ValidateResources()
+        public static void ValidateResources() => Validate(false);
+
+        [MenuItem("AFTERBEAT/Reimport Zhaoye UI Resources")]
+        public static void ReimportResources()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before reimporting Zhaoye UI resources.");
+            Validate(true);
+        }
+
+        static void Validate(bool forceUiReimport)
         {
             var report = new Report {
                 unityVersion = Application.unityVersion, projectPath = Application.dataPath,
                 checkedUtc = DateTime.UtcNow.ToString("o")
             };
             bool passed = ProbeAll("before", report);
-            if (!passed && !EditorApplication.isPlayingOrWillChangePlaymode)
+            if ((forceUiReimport || !passed) && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 // No global Refresh/StartAssetEditing: only this UI's concrete PNG/TTF paths.
                 report.forcedUiReimport = true;
@@ -108,6 +119,16 @@ namespace MidnightMusicRoom.EditorTools
             };
             if (runtime is Texture2D texture) { probe.width = texture.width; probe.height = texture.height; }
             probe.passed = direct && runtime && direct == runtime && string.Equals(probe.loadedResourcePath, path, StringComparison.Ordinal);
+            if (importer is TextureImporter textureImporter)
+            {
+                probe.textureType = textureImporter.textureType.ToString();
+                probe.textureShape = textureImporter.textureShape.ToString();
+                probe.textureSrgb = textureImporter.sRGBTexture;
+                probe.npotScale = textureImporter.npotScale.ToString();
+                probe.passed &= textureImporter.textureType == TextureImporterType.GUI
+                    && textureImporter.textureShape == TextureImporterShape.Texture2D
+                    && !textureImporter.sRGBTexture && textureImporter.npotScale == TextureImporterNPOTScale.None;
+            }
             report.probes.Add(probe);
             Debug.Log("ZHAOYE UI PROBE " + JsonUtility.ToJson(probe));
             return probe.passed;
