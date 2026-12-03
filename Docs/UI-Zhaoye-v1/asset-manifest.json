@@ -360,5 +360,16 @@
         0
       ]
     }
-  ]
+  ],
+  "runtimeImport": {
+    "textureType": "Default",
+    "textureShape": "Texture2D",
+    "npotScale": "None",
+    "sRGB": true,
+    "alphaIsTransparency": true,
+    "mipMaps": false,
+    "filter": "Bilinear",
+    "wrap": "Clamp",
+    "compression": "Uncompressed"
+  }
 }

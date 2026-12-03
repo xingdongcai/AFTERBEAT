@@ -1,5 +1,5 @@
 {
-  "status": "UI complete, host integration connected, waiting for coordinated Unity Play validation",
+  "status": "UI resources validated in Unity; host owns integrated gameplay Play/Build validation",
   "owner": "设计游戏 UI 与世界观",
   "gameTitle": "照夜",
   "chapter": "序章 · 水庭问剑",
@@ -66,7 +66,9 @@
     "localPreview": "mouse and keyboard/ESC navigation pass, 0 page errors",
     "isolatedCSharpCompile": "PASS: Unity 6000.6.12f1 Managed DLLs + Unity.InputSystem.dll, 0 warnings, 0 errors",
     "unityCompilation": "main thread owns Editor import and integrated Play/Build validation",
-    "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed"
+    "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed",
+    "uiImportRepair": "PASS in Unity 6000.6.12f1: all 21 Texture2D assets and 2 fonts load through AssetDatabase and Resources at identical paths. Correct importer versions, explicit Texture2D shape, NPOT None; original GUIDs retained.",
+    "unityResources": "PASS: source/unity-resource-validation.json"
   },
   "volumes": {
     "type": "WuxiaUiVolumes",

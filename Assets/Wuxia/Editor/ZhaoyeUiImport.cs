@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -8,14 +9,41 @@ namespace MidnightMusicRoom.EditorTools
     public sealed class ZhaoyeUiImport : AssetPostprocessor
     {
         const string Folder = "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/";
+        const string ResourceRoot = "Wuxia/UI/Zhaoye/";
+        const string ReportPath = "Docs/UI-Zhaoye-v1/source/unity-resource-validation.json";
+        static readonly string[] TextureNames = {
+            "title-background", "logo-zhaoye", "sword-seal", "menu-default", "menu-focus", "menu-pressed", "menu-disabled",
+            "panel-dark", "divider", "keycap", "icon-light", "icon-heavy", "icon-guard", "icon-dodge", "icon-sword", "icon-warning",
+            "health-frame", "health-fill", "boss-frame", "boss-fill", "gold-fill"
+        };
+        static readonly string[] FontNames = { "MaShanZheng-Regular", "NotoSansSC-Regular" };
+
+        [Serializable]
+        sealed class Probe
+        {
+            public string stage, assetPath, resourcePath, guid, importer, mainAssetType, databaseType, resourceType, untypedResourceType, loadedResourcePath;
+            public bool sourceExists, passed;
+            public int width, height;
+        }
+        [Serializable]
+        sealed class Report
+        {
+            public string unityVersion, projectPath, checkedUtc;
+            public bool passed, forcedUiReimport;
+            public List<string> importErrors = new List<string>();
+            public List<Probe> probes = new List<Probe>();
+        }
+
         void OnPreprocessTexture()
         {
             if (!assetPath.StartsWith(Folder, StringComparison.Ordinal)) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Default;
+            importer.textureShape = TextureImporterShape.Texture2D;
             importer.sRGBTexture = true;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
+            importer.npotScale = TextureImporterNPOTScale.None;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Bilinear;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
@@ -25,12 +53,62 @@ namespace MidnightMusicRoom.EditorTools
         [MenuItem("AFTERBEAT/Validate Zhaoye UI Resources")]
         public static void ValidateResources()
         {
-            string[] required = { "title-background", "logo-zhaoye", "sword-seal", "menu-default", "menu-focus", "menu-pressed", "menu-disabled", "panel-dark", "divider", "keycap", "icon-light", "icon-heavy", "icon-guard", "icon-dodge" };
-            foreach (var id in required)
-                if (!Resources.Load<Texture2D>("Wuxia/UI/Zhaoye/"+id)) throw new Exception("Missing Zhaoye UI texture: "+id);
-            foreach (var id in new[]{"MaShanZheng-Regular","NotoSansSC-Regular"})
-                if (!Resources.Load<Font>("Wuxia/UI/Zhaoye/"+id)) throw new Exception("Missing Zhaoye UI font: "+id);
-            Debug.Log("ZHAOYE UI PASS: 14 required textures and both Chinese fonts available. Controller integration and Play Mode flow must also be validated.");
+            var report = new Report {
+                unityVersion = Application.unityVersion, projectPath = Application.dataPath,
+                checkedUtc = DateTime.UtcNow.ToString("o")
+            };
+            bool passed = ProbeAll("before", report);
+            if (!passed && !EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                // No global Refresh/StartAssetEditing: only this UI's concrete PNG/TTF paths.
+                report.forcedUiReimport = true;
+                foreach (string id in TextureNames) Reimport(Folder + id + ".png", report);
+                foreach (string id in FontNames) Reimport(Folder + id + ".ttf", report);
+                passed = ProbeAll("after-synchronous-ui-import", report);
+            }
+            report.passed = passed && report.importErrors.Count == 0;
+            Directory.CreateDirectory(Path.GetDirectoryName(ReportPath));
+            File.WriteAllText(ReportPath, JsonUtility.ToJson(report, true));
+            if (!report.passed)
+                throw new InvalidOperationException("ZHAOYE UI resource validation failed. AssetDatabase and Resources results are in " + ReportPath + ". No editor-only loading fallback is accepted as a runtime pass.");
+            Debug.Log("ZHAOYE UI PASS: 21 textures and 2 Chinese fonts load through both AssetDatabase and Resources at matching paths. Report: " + ReportPath);
+        }
+
+        static void Reimport(string path, Report report)
+        {
+            if (!File.Exists(path)) { report.importErrors.Add("Missing source: " + path); return; }
+            try { AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport); }
+            catch (Exception ex) { report.importErrors.Add(path + ": " + ex.Message); }
+        }
+
+        static bool ProbeAll(string stage, Report report)
+        {
+            bool passed = true;
+            foreach (string id in TextureNames) passed &= ProbeAsset<Texture2D>(id, ".png", stage, report);
+            foreach (string id in FontNames) passed &= ProbeAsset<Font>(id, ".ttf", stage, report);
+            return passed;
+        }
+
+        static bool ProbeAsset<T>(string id, string extension, string stage, Report report) where T : UnityEngine.Object
+        {
+            string path = Folder + id + extension, resourcePath = ResourceRoot + id;
+            T direct = AssetDatabase.LoadAssetAtPath<T>(path);
+            T runtime = Resources.Load<T>(resourcePath);
+            UnityEngine.Object untyped = Resources.Load(resourcePath);
+            var importer = AssetImporter.GetAtPath(path);
+            var probe = new Probe {
+                stage = stage, assetPath = path, resourcePath = resourcePath, guid = AssetDatabase.AssetPathToGUID(path),
+                sourceExists = File.Exists(path), importer = importer ? importer.GetType().FullName : "null",
+                mainAssetType = AssetDatabase.GetMainAssetTypeAtPath(path)?.FullName ?? "null",
+                databaseType = direct ? direct.GetType().FullName : "null", resourceType = runtime ? runtime.GetType().FullName : "null",
+                untypedResourceType = untyped ? untyped.GetType().FullName : "null",
+                loadedResourcePath = runtime ? AssetDatabase.GetAssetPath(runtime) : untyped ? AssetDatabase.GetAssetPath(untyped) : "null"
+            };
+            if (runtime is Texture2D texture) { probe.width = texture.width; probe.height = texture.height; }
+            probe.passed = direct && runtime && direct == runtime && string.Equals(probe.loadedResourcePath, path, StringComparison.Ordinal);
+            report.probes.Add(probe);
+            Debug.Log("ZHAOYE UI PROBE " + JsonUtility.ToJson(probe));
+            return probe.passed;
         }
     }
 }
