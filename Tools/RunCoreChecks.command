@@ -1,6 +1,7 @@
 #!/bin/zsh
 prototype_root="${0:A:h:h}"
-prototype_sdk="/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet"
+prototype_version="$(awk '$1 == "m_EditorVersion:" {print $2}' "$prototype_root/ProjectSettings/ProjectVersion.txt")"
+prototype_sdk="/Applications/Unity/Hub/Editor/$prototype_version/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet"
 if [[ ! -x "$prototype_sdk" ]]; then
   prototype_sdk="$(command -v dotnet)"
 fi

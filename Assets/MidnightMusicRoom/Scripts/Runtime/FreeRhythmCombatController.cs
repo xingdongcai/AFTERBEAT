@@ -1612,12 +1612,12 @@ namespace MidnightMusicRoom
 
         Material Mat(string name, Color color, float emission = 0) { var mat = PrimitiveFactory.Material(name, color, emission); materials.Add(mat); return mat; }
         static GameObject Box(string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, bool solid = false) { return PrimitiveFactory.Create(name, PrimitiveType.Cube, parent, pos, scale, mat, solid); }
-        static CharacterController AddBody(GameObject go, float radius, float height)
+        internal static CharacterController AddBody(GameObject go, float radius, float height)
         {
             var cc = go.AddComponent<CharacterController>(); cc.radius = radius; cc.height = height; cc.center = Vector3.up * (height * .5f);
             cc.skinWidth = .025f; cc.stepOffset = .12f; cc.slopeLimit = 45; cc.minMoveDistance = 0; return cc;
         }
-        static void Teleport(CharacterController cc, Vector3 position) { cc.enabled = false; cc.transform.position = position; cc.enabled = true; }
+        internal static void Teleport(CharacterController cc, Vector3 position) { cc.enabled = false; cc.transform.position = position; cc.enabled = true; }
         static Transform FindChild(Transform parent, string name) { foreach (var t in parent.GetComponentsInChildren<Transform>(true)) if (t.name == name) return t; return null; }
         static LineRenderer MakeRing(string name, Transform parent, Material mat, float radius, float width)
         {
