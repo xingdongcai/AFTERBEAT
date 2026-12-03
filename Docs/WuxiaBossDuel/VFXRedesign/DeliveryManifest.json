@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "imageTool": "built-in imagegen",
+  "promptDirectory": "Docs/WuxiaBossDuel/VFXRedesign/Prompts",
+  "validationAssertions": 144,
+  "sha256": {
+    "Assets/Wuxia/WuxiaCombatEffects.cs": "dd225968e33e2b0944034a4831e1fdc746594b2aecf34bab59cd7860211f300d",
+    "Assets/Wuxia/Resources/Wuxia/VFX/Shaders/Ribbon.shader": "4e7327ed598bab05601e3a57a49add95702b1b04fea0ea6dcd39d84a25483d5b",
+    "Assets/Wuxia/Resources/Wuxia/VFX/Shaders/Particle.shader": "4c63c73233f5ec8aa6c2fdf315ea65b4d51bea599c2f111a3d25087bde0ef07d",
+    "Assets/Wuxia/Resources/Wuxia/VFX/WaterCourtVfxProfile.json": "d9e7fdf2d5e0cee8ea1992be7a21b7f052f6db9f36a91cf7c27438476281e894",
+    "Assets/Wuxia/Editor/WuxiaVfxValidation.cs": "e0ebe3f87caf8548adda2a6abf81358c3e01eba127d31caf91ee5b32498fa761",
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/01-ArtDirection.png": "846034f7e6b9c30a174ed63a6e13c4a03bf0d9184bbb14f14195d621db862d94",
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/02-ActionBreakdown.png": "03f7995e360cfb8ae3c0fb29d995d99a588f47c549fb389c81021d67e78dcd93",
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/03-TimingStoryboard.png": "6e5c7dc89c20165c28554b9ecdb914efd1d1c7cdb9204e16aa783046775e3447",
+    "Docs/WuxiaBossDuel/VFXRedesign/Validation/Validation.txt": "3c53efd68f0d3a8c36df8215bd39349ab4597737e35a7b3d2a09b475d1ecd659",
+    "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-Before.png": "1f0ead5e3bfa005c33c797efe7f04b8f9f4151e7f844725c935a6fa6cd8dfeaa",
+    "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-After.png": "5a24a789e66560633a7332ce9947b247ef06903cc6a1039cc19de98cee173b76",
+    "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-Diagnostics.json": "107d3338206b31b95c1e2c7d42557866eee0fe75c0a5ebfc379541438b2fe1ad",
+    "Docs/WuxiaBossDuel/VfxHandoff.json": "a68b7ad0c533d1598d6db8d3c0d628dbc706eb29578d2a7cbb26fcdb47c4bb05"
+  }
+}

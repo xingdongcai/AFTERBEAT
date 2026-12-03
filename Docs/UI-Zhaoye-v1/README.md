@@ -33,7 +33,7 @@
 
 运行时组件：`Assets/Wuxia/WuxiaGameUi.cs`。资源：`Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/`。导入器与资源检查菜单：`Assets/Wuxia/Editor/ZhaoyeUiImport.cs`。
 
-UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗真实相机画面。主对话负责战斗门禁、Time.timeScale、音频和回调；UI 不触碰既有战斗控制器或旧节奏场景。资源按无 mipmap、Clamp、Bilinear、Legacy IMGUI（关闭 sRGB 采样）导入；透明组件保留 alpha。PNG 的 Sprite 九宫格参数是未来迁移 Canvas 的参考，当前 IMGUI 导入类型是 GUI，形状必须显式设为 Texture2D，NPOT 缩放设为 None，避免导入成 Cubemap 或改变 UI 原比例。
+UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗真实相机画面。主对话负责战斗门禁、Time.timeScale、音频和回调；UI 不触碰既有战斗控制器或旧节奏场景。资源按 Default、sRGB 开启、无 mipmap、Clamp、Bilinear 导入；透明组件保留 alpha。PNG 的 Sprite 九宫格参数是未来迁移 Canvas 的参考，纹理形状必须显式设为 Texture2D，NPOT 缩放设为 None，避免导入成 Cubemap 或改变 UI 原比例。图片使用独立 Resources shader，原始 PNG 不作亮度补偿。
 
 ## 来源与生成记录
 
@@ -45,6 +45,8 @@ UI 采用 IMGUI，按 1920×1080 等比缩放并居中。运行时暂停罩暗�
 
 本地交互检查详见 `source/preview-verification.json`。Unity 资源与流程由主对话统一使用正在运行的编辑器验证，最终状态见 `UnityHandoff.json`。本包中的概念平面图不能作为真实场景美术验收证据。
 
-UI 资源检查菜单会逐项比较 AssetDatabase 与 Resources 的类型和实际路径；失败时只同步重导入本 UI 的 PNG/TTF，报告写入 `source/unity-resource-validation.json`。所有 21 张纹理与 2 份字体必须能按运行时类型加载才算通过。
+UI 资源检查菜单会逐项比较 AssetDatabase 与 Resources 的类型和实际路径；失败时只同步重导入本 UI 的 PNG/TTF/shader，报告写入 `source/unity-resource-validation.json`。所有 21 张纹理、2 份字体与 1 个 shader 必须能按运行时类型加载才算通过。
 
-Linear 项目中，IMGUI 图像采用 GUI 导入类型并关闭 sRGB 采样；纯色填充按 Linear 目标转换颜色，GUIStyle 字体保持设计颜色。全屏菜单遮罩在设计画布缩放前按窗口尺寸绘制，避免宽屏或高窗两侧漏出未遮罩的场景。颜色检查脚本 `source/check-runtime-colors.cjs` 对实际截图取样，和朱红标准值及标题源 PNG 比较；不改写图片。
+Linear 项目中，图片仅在 Repaint 事件通过 Graphics.DrawTexture 与 ZhaoyeUiTexture 独立材质绘制：sRGB 采样解码后乘线性顶点 tint，直接输出 linear RGB；不调用 Legacy GUI 图像材质。设计画布的缩放平移显式应用一次，标题保持居中裁切。纯色填充按 Linear 目标转换颜色，GUIStyle 字体保持设计颜色。全屏菜单遮罩在设计画布缩放前按窗口尺寸绘制，避免宽屏或高窗两侧漏出未遮罩的场景。颜色检查脚本 `source/check-runtime-colors.cjs` 对实际截图取样，和朱红标准值及标题源 PNG 比较；不改写图片。
+
+自定义图像绘制依据 [Unity Graphics.DrawTexture 文档](https://docs.unity3d.com/ScriptReference/Graphics.DrawTexture.html)。资源验收包含 21 张 Texture2D、2 套字体与 1 个 shader；shader 必须可支持且没有编译错误。最终 1600×900 实机复验通过：标题背景抽查 192000 个像素，最大通道误差 1；五个参考区域经同样的 sRGB 双线性缩放后均完全一致；朱红生命条最大误差 1。标题、战斗 HUD、暂停和操作指南均无缺字或裁切。报告见 `source/standalone-ui-review.json`；非 16:9 比例尚未在本轮重新截图。

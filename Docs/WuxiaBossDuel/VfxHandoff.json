@@ -1,0 +1,95 @@
+{
+  "status": "delivered_isolated_validation_and_full_scene_telegraph_review_passed",
+  "namespace": "MidnightMusicRoom",
+  "component": "WuxiaCombatEffects",
+  "ownership": [
+    "Assets/Wuxia/WuxiaCombatEffects.cs",
+    "Assets/Wuxia/Resources/Wuxia/VFX/**",
+    "Assets/Wuxia/Editor/WuxiaVfxValidation.cs"
+  ],
+  "sceneMutation": "Main integration chat owns gameplay hooks, actors, UI, Unity bridge and Play/Build.",
+  "designPreview": "Docs/WuxiaBossDuel/VFXRedesign/Concepts/01-ArtDirection.png",
+  "api": [
+    "public enum WuxiaStrikeKind { Light, Heavy, Thrust }",
+    "public enum WuxiaContactKind { Hit, HeavyHit, Guard, Parry, Hurt, GuardBreak }",
+    "public void BindFighter(bool isBoss, Transform root, Transform bladeBase, Transform bladeTip)",
+    "public void SetBladeWindow(bool isBoss, bool active, WuxiaStrikeKind kind = WuxiaStrikeKind.Light)",
+    "public void PlayContact(Vector3 point, Vector3 direction, WuxiaContactKind kind)",
+    "public void PlayStep(Vector3 point, bool heavy = false)",
+    "public void PlayDodge(Vector3 point, Vector3 direction)",
+    "public void PlayDeath(Vector3 point)",
+    "public void BeginTelegraph(Vector3 origin, Vector3 forward, float radius, float halfAngle, float duration, bool unblockable)",
+    "public void UpdateTelegraph(Vector3 origin, Vector3 forward)",
+    "public void ClearTelegraph()",
+    "public void ResetEffects()"
+  ],
+  "hooks": {
+    "startup": "Add WuxiaCombatEffects once. Bind each actor using actual blade world-space base/tip anchors. Disable old sword TrailRenderer and old actor ripple LineRenderer to avoid doubling.",
+    "blade": "Call SetBladeWindow every frame: player phase .30-.62 Light, .32-.66 Heavy as initial authored proposal (actual contact phase .48); boss only release window, never entire windup. Component samples in LateUpdate after bones settle.",
+    "contact": "Only authoritative confirmed damage/guard/parry branches. Guard/parry use closest points of both real blade segments. Body hits use blade-to-torso estimate with fallback. GuardBreak only on confirmed guard-break branch; plain damaging hits use Hurt. No rejudging collisions.",
+    "water": "PlayStep on actual grounded travel accumulation for both water and stone; component uses DuelArt.IsWaterAt exact polygon. PlayDodge once on dodge start. No collision damage.",
+    "telegraph": "Start once at Boss windup with exact radius/halfAngle/duration; update origin/forward per frame so cue follows actual strike center; gameplay owns Clear on contact/recovery/death/end and Reset on restart/title. Pause freezes effects. Duration controls opacity only: visual clock never clears the warning. Original gameplay geometry stays 2.1/2.0/2.5m and half angles 76/32/76 degrees. Original input origin is retained; displayed Y=max(origin.y+0.028,0.028), XZ unchanged. Telegraph renderQueue3100 and ripple3050 draw after transparent water3000 with normal depth testing.",
+    "restart": "ResetEffects on restart. Stops pooled effects and clears ribbon history. No global timeScale changes."
+  },
+  "acceptance": {
+    "menu": "AFTERBEAT/Validate Wuxia VFX (Isolated Preview)",
+    "entry": "MidnightMusicRoom.EditorTools.WuxiaVfxValidation.Run",
+    "mode": "Editor NewPreviewScene, no Play, no user-scene modification",
+    "output": "Docs/WuxiaBossDuel/VFXRedesign/Validation/",
+    "instructions": "Main integration thread owns Unity bridge. Script compile/runtime and rendered previews must pass before reporting verified."
+  },
+  "designPreviews": [
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/01-ArtDirection.png",
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/02-ActionBreakdown.png",
+    "Docs/WuxiaBossDuel/VFXRedesign/Concepts/03-TimingStoryboard.png"
+  ],
+  "integrationAnchors": {
+    "root": "DuelFighter.Root",
+    "bladeBase": "DuelFighter.BladeBase",
+    "bladeTip": "DuelFighter.SwordTip",
+    "disableLegacy": "DuelFighter.UseExternalEffects()"
+  },
+  "validationResult": {
+    "isolatedAssertions": 144,
+    "result": "PASS",
+    "utc": "2026-12-03T19:50:13.1208830Z",
+    "report": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Validation.txt",
+    "visualReview": "Docs/WuxiaBossDuel/VFXRedesign/VisualReview.md",
+    "captures": 9,
+    "scope": "Nine isolated Unity renders with actual Rodin actors, plus rebuilt 1600x900 full-game opening telegraph screenshot and same-frame diagnostics. Full gameplay regression and sustained combat performance remain with main integration thread."
+  },
+  "resources": [
+    "Assets/Wuxia/WuxiaCombatEffects.cs",
+    "Assets/Wuxia/Resources/Wuxia/VFX/Shaders/Ribbon.shader",
+    "Assets/Wuxia/Resources/Wuxia/VFX/Shaders/Particle.shader",
+    "Assets/Wuxia/Resources/Wuxia/VFX/WaterCourtVfxProfile.json"
+  ],
+  "fixedBudget": {
+    "materials": 9,
+    "meshes": 9,
+    "particleSystems": 5,
+    "particles": 736,
+    "ripples": 24,
+    "flashes": 16,
+    "bladeSamplesPerFighter": 36
+  },
+  "fullSceneTelegraphReview": {
+    "result": "PASS",
+    "localDateTime": "2026-12-04 03:53:31 Asia/Hong_Kong",
+    "before": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-Before.png",
+    "after": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-After.png",
+    "diagnostics": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Gameplay-Telegraph-Diagnostics.json",
+    "observed": "Opening blockable gray double arc is legible on shallow water/stone; center remains open and character legs correctly occlude the plane.",
+    "evidence": {
+      "active": true,
+      "rendererEnabled": true,
+      "planeY": 0.028,
+      "renderQueue": 3100,
+      "bossStateRemainingSeconds": 0.55,
+      "frameDeltaSeconds": 0.329,
+      "heroRootY": 0,
+      "bossRootY": 0
+    },
+    "limits": "Captured roots are zero; this confirms combined fixes, not a unique prior cause. Before/after are separate builds with concurrent environment and UI adjustments. No sustained combat performance claim."
+  }
+}

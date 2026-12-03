@@ -1,10 +1,26 @@
-# AFTERBEAT · 水庭决斗
+# 照夜 · 序章「水庭问剑」
 
-武侠演示场景为 `Assets/Scenes/WuxiaBossDuel.unity`。在 Unity 中打开后按 Play，少年剑客会在水庭迎战寒江客。WASD 相对锁敌镜头移动，J 或鼠标左键轻斩，K 重斩，空格闪避，按住 L 格挡。敌剑命中前 0.2 秒内起手格挡可触发弹反。朱红「危」字提示的重斩须闪避。R 可随时再战。
+基于 AFTERBEAT 自由战斗基座制作的独立 3D 武侠 Boss 战演示。用 Unity 6000.6.12f1 打开 `Assets/Scenes/WuxiaBossDuel.unity`，按 Play 后从标题选择「开始游戏」。少年沈照在水庭迎战寒江客，攻击、闪避和格挡使用游戏时间，与音乐节拍无关。原教学、节奏与自由战斗场景保留。
 
-选择 `AFTERBEAT → Build Wuxia Boss Duel for macOS` 可生成 `Builds/WuxiaBossDuel.app`。当前版本接入 Rodin Gen-2.5 生成的少年、黑衣剑客、古枫、宫灯、战旗、山石、石阶和独立直剑。角色使用 Humanoid 重定向，宫灯使用独立发光遮罩和 Point Light。运行画面见 [macOS 实机截图](Docs/WuxiaBossDuel/Standalone.png)。
+| 操作 | 实际绑定 |
+| --- | --- |
+| 移动 | WASD，相对锁敌镜头 |
+| 轻斩 / 三连 | J / 鼠标左键 |
+| 重斩 | K / 鼠标右键 |
+| 格挡 / 弹反 | L / 左 Shift，接触前 0.2 秒内起手为弹反 |
+| 闪避 | 空格，0.65 秒冷却 |
+| 暂停 / 返回 | Esc |
+| 再战 | R，或结果页「重新挑战」 |
 
-Rodin 原始参考裁图和生成任务记录位于 `Docs/WuxiaBossDuel/RodinSources/`。模型、材质、骨骼和预制体位于 `Assets/Wuxia/Resources/Wuxia/Rodin/`。Unity 菜单 `AFTERBEAT → Prepare Rodin Assets` 可重新导入，`Validate Rodin Character Poses` 可检查九类动作并输出预览。
+寒江客有横斩、突进斩、破势重斩三招。金白预警可格挡/弹反，朱红「危」提示必须闪避。标题含操作指南、江湖旧事与退出确认；暂停含继续、指南、五路音量与返回标题确认。音量设置会保存。
+
+选择 Unity 菜单 `AFTERBEAT → Build Wuxia Boss Duel for macOS` 生成 `Builds/WuxiaBossDuel.app`。实际运行截图与验收记录位于 `Docs/WuxiaBossDuel/`。
+
+模型逐件由 Rodin 生成：少年、Boss、独立直剑、古枫、宫灯、战旗、三种山石、石阶，共十类预制体。角色采用 Humanoid 重定向十类动作，剑挂在右手，留有腰侧剑鞘挂点。浅水、青石庭、天光、真实宫灯点光、雾与剑迹均在 Unity 中实时渲染。全部来源及许可记录见 [AssetProvenance.md](Docs/WuxiaBossDuel/AssetProvenance.md)。
+
+音效包含 30 类 / 70 个变体和 3 条环境循环，预留标题、战斗、胜利、失败四个音乐槽。按音效对话的要求，Suno 背景音乐等待用户提供，当前不播放替代曲；词包见 `Docs/WuxiaAudio/SunoPrompts.txt`。
+
+可复跑的 Unity 菜单：`Validate Duel in Play Mode`、`Validate Rodin Character Poses`、`Validate Wuxia VFX (Isolated Preview)`、`Audio/Validate Audio in Play Mode`、`Validate Zhaoye UI Resources`。`Prepare Rodin Assets` 重建模型与动作，`Prepare Rodin Animations` 只重建动作。预览使用独立场景，手动同帧蒙皮渲染启用了矩阵重算，避免旧姿态缓存。
 
 ## 午夜音乐室 · 基础灰盒
 

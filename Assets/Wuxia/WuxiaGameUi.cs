@@ -33,6 +33,8 @@ namespace MidnightMusicRoom
         readonly Dictionary<int, GUIStyle> typeStyles = new Dictionary<int, GUIStyle>();
         GUIStyle volumeTrack, volumeThumb;
         Font brush, sans;
+        Material imageMaterial;
+        bool imageMaterialChecked;
         Action start, returnTitle, restart;
         Action<bool> pause;
         Action<string> cue;
@@ -173,9 +175,42 @@ namespace MidnightMusicRoom
         }
         void Image(Rect r, string name, Color? tint = null, ScaleMode mode = ScaleMode.StretchToFill)
         {
+            if (Event.current.type != EventType.Repaint) return;
             var t = Texture(name); if (!t) return;
-            GUI.color = tint ?? Color.white; GUI.DrawTexture(r, t, mode, true); GUI.color = Color.white;
+            if (!imageMaterialChecked)
+            {
+                imageMaterialChecked = true;
+                var shader = Resources.Load<Shader>(Root + "ZhaoyeUiTexture");
+                if (shader && shader.isSupported)
+                    imageMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                else Debug.LogError("ZHAOYE UI: missing or unsupported ZhaoyeUiTexture shader.", this);
+            }
+            if (!imageMaterial || r.width <= 0 || r.height <= 0) return;
+            var uv = new Rect(0, 0, 1, 1);
+            float sourceAspect = (float)t.width / t.height, targetAspect = r.width / r.height;
+            if (mode == ScaleMode.ScaleAndCrop)
+            {
+                if (sourceAspect > targetAspect) { uv.width = targetAspect / sourceAspect; uv.x = (1 - uv.width) * .5f; }
+                else { uv.height = sourceAspect / targetAspect; uv.y = (1 - uv.height) * .5f; }
+            }
+            else if (mode == ScaleMode.ScaleToFit)
+            {
+                if (sourceAspect > targetAspect) { float height = r.width / sourceAspect; r.y += (r.height - height) * .5f; r.height = height; }
+                else { float width = r.height * sourceAspect; r.x += (r.width - width) * .5f; r.width = width; }
+            }
+            // Apply this UI's scale/translation exactly once. DrawTexture takes physical
+            // screen pixels; temporarily remove GUI.matrix to avoid an implicit second transform.
+            var matrix = GUI.matrix;
+            Vector3 min = matrix.MultiplyPoint3x4(new Vector3(r.xMin, r.yMin, 0));
+            Vector3 max = matrix.MultiplyPoint3x4(new Vector3(r.xMax, r.yMax, 0));
+            r = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            Color color = tint ?? Color.white;
+            if (QualitySettings.activeColorSpace == ColorSpace.Linear) color = color.linear;
+            GUI.matrix = Matrix4x4.identity;
+            try { Graphics.DrawTexture(r, t, uv, 0, 0, 0, 0, color, imageMaterial, 0); }
+            finally { GUI.matrix = matrix; }
         }
+        void OnDestroy() { if (imageMaterial) Destroy(imageMaterial); }
         static void Fill(Rect r, Color color)
         {
             // GUIStyle text already handles display color correctly; only the white-texture

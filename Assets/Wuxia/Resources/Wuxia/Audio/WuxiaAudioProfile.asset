@@ -1,0 +1,308 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6871ec524b665238ab488b813ea39ee3, type: 3}
+  m_Name: WuxiaAudioProfile
+  m_EditorClassIdentifier:
+  titleMusic: {fileID: 0}
+  battleMusic: {fileID: 0}
+  victoryMusic: {fileID: 0}
+  defeatMusic: {fileID: 0}
+  musicFadeSeconds: 1.2
+  masterVolume: 0.8
+  effectsVolume: 0.8
+  musicVolume: 0.4
+  ambienceVolume: 0.22
+  uiVolume: 0.55
+  waterLoop: {fileID: 8300000, guid: dce011e60ca45d9984b3ecd58c7b830e, type: 3}
+  windLoop: {fileID: 8300000, guid: e0728d83bc9b52d7ab916dd67e55a1d1, type: 3}
+  leavesLoop: {fileID: 8300000, guid: 4f22984b3d2d5fc8840070633d0a1be3, type: 3}
+  cues:
+  - id: 0
+    clips:
+    - {fileID: 8300000, guid: 18c8c0099b025a679ace5dcecf204936, type: 3}
+    - {fileID: 8300000, guid: ad8480e6d3ba5845a110733ce08a4bf0, type: 3}
+    - {fileID: 8300000, guid: 04cbafee584650ab93471ee34e6c0abb, type: 3}
+    volume: 0.61
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 110
+    ui: 0
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 722cd42c22d35e69a69ba26b0cdbe2ee, type: 3}
+    - {fileID: 8300000, guid: a6ca5064f104572892f763d553eb8a43, type: 3}
+    - {fileID: 8300000, guid: 4daff7afbfc85b758d13956455e9e628, type: 3}
+    volume: 0.71
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 100
+    ui: 0
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 0fe09ea0b76458fdb04f5b1a89e3cb8a, type: 3}
+    - {fileID: 8300000, guid: 6db998ab3f43530ebef8dea53a294c25, type: 3}
+    - {fileID: 8300000, guid: f8c5fee1b2f351c0a51eebeebeac4bc0, type: 3}
+    volume: 0.62
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 105
+    ui: 0
+  - id: 3
+    clips:
+    - {fileID: 8300000, guid: 36747956a9d859918d69173f5798c41c, type: 3}
+    - {fileID: 8300000, guid: b35fdbd7ea4952faa886b59996625760, type: 3}
+    - {fileID: 8300000, guid: 30736e99cf1a50c4936a4b41a0a332dc, type: 3}
+    volume: 0.64
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 105
+    ui: 0
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: ff5460bb40f55a49a8beaf31964a4a50, type: 3}
+    - {fileID: 8300000, guid: 6a2b0f74ff3156d9a3675c3daf7ab4ee, type: 3}
+    - {fileID: 8300000, guid: a77a1e05aa1e50de9dabf4afd1905caf, type: 3}
+    volume: 0.73
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 95
+    ui: 0
+  - id: 5
+    clips:
+    - {fileID: 8300000, guid: 36df83c22ee25fe2aee82345b81fb2b5, type: 3}
+    - {fileID: 8300000, guid: d447ef5de5f153138a56b1105922421d, type: 3}
+    - {fileID: 8300000, guid: d123cbabdd6f564abcf01c63ef47f0e3, type: 3}
+    volume: 0.76
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 85
+    ui: 0
+  - id: 6
+    clips:
+    - {fileID: 8300000, guid: 9dcf97dc77d05dc4813a3feb8e6aceca, type: 3}
+    - {fileID: 8300000, guid: 01cc18d8b30f5698834597d91f6260b8, type: 3}
+    - {fileID: 8300000, guid: e4593fafa36b5ebd98e97e011f424cf4, type: 3}
+    volume: 0.85
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 75
+    ui: 0
+  - id: 7
+    clips:
+    - {fileID: 8300000, guid: b25de19657275ff197d3019664e341f2, type: 3}
+    - {fileID: 8300000, guid: f2cef2b311635cd58650ab15a650ef2f, type: 3}
+    volume: 0.39
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 145
+    ui: 0
+  - id: 8
+    clips:
+    - {fileID: 8300000, guid: 137921f359b055df875b576c35439b3a, type: 3}
+    - {fileID: 8300000, guid: 973015481764552d95e71a7c6638c932, type: 3}
+    - {fileID: 8300000, guid: 8ea9336af3bd520c845ed46867672be6, type: 3}
+    - {fileID: 8300000, guid: e6054cec60b1564d9f7f246cb3dd8d59, type: 3}
+    volume: 0.8
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 60
+    ui: 0
+  - id: 9
+    clips:
+    - {fileID: 8300000, guid: 27ca547b51fb5c8bb1d791cae22d0f30, type: 3}
+    - {fileID: 8300000, guid: 8e9c1a4a46f158f394418030e8de27b1, type: 3}
+    - {fileID: 8300000, guid: b892226d483e51679751a2d9750df3ab, type: 3}
+    - {fileID: 8300000, guid: 8eb64762d3985fdbb35793e3cdf39ec7, type: 3}
+    volume: 0.88
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 25
+    ui: 0
+  - id: 10
+    clips:
+    - {fileID: 8300000, guid: 6e403ee476e453018cecfdd6535a1d86, type: 3}
+    - {fileID: 8300000, guid: 8f65ae6c85fc573d9b745e5bddb6e053, type: 3}
+    - {fileID: 8300000, guid: 30b4bbd629445b6b83b4e07165d12af0, type: 3}
+    volume: 0.88
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 30
+    ui: 0
+  - id: 11
+    clips:
+    - {fileID: 8300000, guid: 0f9c8a2b3a855c7c9eda8a41c4edfb45, type: 3}
+    - {fileID: 8300000, guid: d0e8af6492bf5ffb802fb921e8c0d096, type: 3}
+    - {fileID: 8300000, guid: ae860fc2920c5adf8fa1723b83098567, type: 3}
+    volume: 0.51
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 120
+    ui: 0
+  - id: 12
+    clips:
+    - {fileID: 8300000, guid: 20ae9b98f7f65908b5b25182dc4d8804, type: 3}
+    - {fileID: 8300000, guid: 52da2800da5c504db2211c8bb449dfb9, type: 3}
+    - {fileID: 8300000, guid: fc81e29801755778b09d78109bab07c3, type: 3}
+    volume: 0.41
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 140
+    ui: 0
+  - id: 13
+    clips:
+    - {fileID: 8300000, guid: 7769873304215d5785d333a2f86ce15e, type: 3}
+    - {fileID: 8300000, guid: c558cf904da95b4cbaa3604cf56df074, type: 3}
+    - {fileID: 8300000, guid: 6a387c9b3f8a56c99d9e300087c43211, type: 3}
+    - {fileID: 8300000, guid: ba56b114c2a35d71ba65e412f396031b, type: 3}
+    volume: 0.31
+    pitchVariation: 0.045
+    cooldown: 0.12
+    priority: 190
+    ui: 0
+  - id: 14
+    clips:
+    - {fileID: 8300000, guid: 6985ef5ed7d75a54ab015a160f873352, type: 3}
+    - {fileID: 8300000, guid: a473c196d96258b2b1a63042f69f5af2, type: 3}
+    - {fileID: 8300000, guid: 66526c804fea5777b16287e2ab59d516, type: 3}
+    - {fileID: 8300000, guid: 2e3ff839351e51659829a5773915b97f, type: 3}
+    volume: 0.26
+    pitchVariation: 0.045
+    cooldown: 0.12
+    priority: 190
+    ui: 0
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: 74ce7f33949a598197136602edf1f67d, type: 3}
+    - {fileID: 8300000, guid: 87fbbf2cdfcf57b98b3bbf91ead2eeb5, type: 3}
+    - {fileID: 8300000, guid: 6158ce9646a9533795fd3b0fc0d51a4f, type: 3}
+    volume: 0.74
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 65
+    ui: 0
+  - id: 16
+    clips:
+    - {fileID: 8300000, guid: 8058e10246e9568b9985ff92e479c0d2, type: 3}
+    volume: 0.28
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 160
+    ui: 0
+  - id: 17
+    clips:
+    - {fileID: 8300000, guid: 10618b7fd26c58c19c028f456b42da62, type: 3}
+    volume: 0.75
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 25
+    ui: 0
+  - id: 18
+    clips:
+    - {fileID: 8300000, guid: 3de861865fb05d0daac40c44cad0afb6, type: 3}
+    volume: 0.75
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 25
+    ui: 0
+  - id: 19
+    clips:
+    - {fileID: 8300000, guid: 32cdd90ca8345eb6b5abd1d9efb88e23, type: 3}
+    - {fileID: 8300000, guid: 8a0c42adafab50f8b9af732bb6d959c0, type: 3}
+    volume: 0.39
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 70
+    ui: 0
+  - id: 20
+    clips:
+    - {fileID: 8300000, guid: f0d0892cd47657e6934af43aff70a305, type: 3}
+    - {fileID: 8300000, guid: 03cfab2ebcb157aca1fd3113e6035dc9, type: 3}
+    volume: 0.64
+    pitchVariation: 0.045
+    cooldown: 0.045
+    priority: 45
+    ui: 0
+  - id: 21
+    clips:
+    - {fileID: 8300000, guid: 2326b715ca6b5e239125d8d11bde8a0e, type: 3}
+    volume: 0.57
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 55
+    ui: 0
+  - id: 22
+    clips:
+    - {fileID: 8300000, guid: d981f049bff45df4a469f2eb15903fca, type: 3}
+    volume: 0.48
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 65
+    ui: 0
+  - id: 23
+    clips:
+    - {fileID: 8300000, guid: 98f003140f46591d910d08bb391f19c3, type: 3}
+    volume: 0.57
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 25
+    ui: 0
+  - id: 24
+    clips:
+    - {fileID: 8300000, guid: 35b5d0b1a2b65027ba96fa5f6131e1d9, type: 3}
+    volume: 0.52
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 25
+    ui: 0
+  - id: 25
+    clips:
+    - {fileID: 8300000, guid: c3e2f2a71de957798d87a90596c3ccfb, type: 3}
+    - {fileID: 8300000, guid: 66138c75ae7e53d6b901c3ca2f842a4d, type: 3}
+    volume: 0.32
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 160
+    ui: 1
+  - id: 26
+    clips:
+    - {fileID: 8300000, guid: adbebcf1efc85883aeea9f32c081641b, type: 3}
+    - {fileID: 8300000, guid: e7b2cd85e6115fe79bd8800385282aa8, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 70
+    ui: 1
+  - id: 27
+    clips:
+    - {fileID: 8300000, guid: 9caa9ee2cbdd54c784e8f12c0e13d037, type: 3}
+    - {fileID: 8300000, guid: 45cb80076bee52b6aee356fbf8955452, type: 3}
+    volume: 0.43
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 80
+    ui: 1
+  - id: 28
+    clips:
+    - {fileID: 8300000, guid: add589f80e635b9d801f5aa97a7aaa14, type: 3}
+    volume: 0.45
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 60
+    ui: 1
+  - id: 29
+    clips:
+    - {fileID: 8300000, guid: b9f4f3f9eb085040ba9b423a939db55f, type: 3}
+    volume: 0.4
+    pitchVariation: 0
+    cooldown: 0.045
+    priority: 60
+    ui: 1

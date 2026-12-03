@@ -22,7 +22,7 @@ namespace MidnightMusicRoom.EditorTools
         sealed class Probe
         {
             public string stage, assetPath, resourcePath, guid, importer, mainAssetType, databaseType, resourceType, untypedResourceType, loadedResourcePath;
-            public bool sourceExists, passed, textureSrgb;
+            public bool sourceExists, passed, textureSrgb, shaderSupported, shaderHasErrors;
             public string textureType, textureShape, npotScale;
             public int width, height;
         }
@@ -39,11 +39,11 @@ namespace MidnightMusicRoom.EditorTools
         {
             if (!assetPath.StartsWith(Folder, StringComparison.Ordinal)) return;
             var importer = (TextureImporter)assetImporter;
-            // Legacy IMGUI textures are consumed in gamma space. Keep source PNG bytes intact.
-            // https://docs.unity3d.com/ScriptReference/TextureImporter-sRGBTexture.html
-            importer.textureType = TextureImporterType.GUI;
+            // The explicit UI shader samples sRGB PNGs into linear RGB. Do not use
+            // the legacy GUI texture importer or its implicit gamma conversion.
+            importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
-            importer.sRGBTexture = false;
+            importer.sRGBTexture = true;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
             importer.npotScale = TextureImporterNPOTScale.None;
@@ -77,6 +77,7 @@ namespace MidnightMusicRoom.EditorTools
                 report.forcedUiReimport = true;
                 foreach (string id in TextureNames) Reimport(Folder + id + ".png", report);
                 foreach (string id in FontNames) Reimport(Folder + id + ".ttf", report);
+                Reimport(Folder + "ZhaoyeUiTexture.shader", report);
                 passed = ProbeAll("after-synchronous-ui-import", report);
             }
             report.passed = passed && report.importErrors.Count == 0;
@@ -84,7 +85,7 @@ namespace MidnightMusicRoom.EditorTools
             File.WriteAllText(ReportPath, JsonUtility.ToJson(report, true));
             if (!report.passed)
                 throw new InvalidOperationException("ZHAOYE UI resource validation failed. AssetDatabase and Resources results are in " + ReportPath + ". No editor-only loading fallback is accepted as a runtime pass.");
-            Debug.Log("ZHAOYE UI PASS: 21 textures and 2 Chinese fonts load through both AssetDatabase and Resources at matching paths. Report: " + ReportPath);
+            Debug.Log("ZHAOYE UI PASS: 21 textures, 2 Chinese fonts and the explicit UI shader load through both AssetDatabase and Resources at matching paths. Report: " + ReportPath);
         }
 
         static void Reimport(string path, Report report)
@@ -99,6 +100,7 @@ namespace MidnightMusicRoom.EditorTools
             bool passed = true;
             foreach (string id in TextureNames) passed &= ProbeAsset<Texture2D>(id, ".png", stage, report);
             foreach (string id in FontNames) passed &= ProbeAsset<Font>(id, ".ttf", stage, report);
+            passed &= ProbeAsset<Shader>("ZhaoyeUiTexture", ".shader", stage, report);
             return passed;
         }
 
@@ -125,9 +127,15 @@ namespace MidnightMusicRoom.EditorTools
                 probe.textureShape = textureImporter.textureShape.ToString();
                 probe.textureSrgb = textureImporter.sRGBTexture;
                 probe.npotScale = textureImporter.npotScale.ToString();
-                probe.passed &= textureImporter.textureType == TextureImporterType.GUI
+                probe.passed &= textureImporter.textureType == TextureImporterType.Default
                     && textureImporter.textureShape == TextureImporterShape.Texture2D
-                    && !textureImporter.sRGBTexture && textureImporter.npotScale == TextureImporterNPOTScale.None;
+                    && textureImporter.sRGBTexture && textureImporter.npotScale == TextureImporterNPOTScale.None;
+            }
+            if (runtime is Shader shader)
+            {
+                probe.shaderSupported = shader.isSupported;
+                probe.shaderHasErrors = ShaderUtil.ShaderHasError(shader);
+                probe.passed &= probe.shaderSupported && !probe.shaderHasErrors;
             }
             report.probes.Add(probe);
             Debug.Log("ZHAOYE UI PROBE " + JsonUtility.ToJson(probe));

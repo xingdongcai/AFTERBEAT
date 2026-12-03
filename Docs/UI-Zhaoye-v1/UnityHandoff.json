@@ -1,5 +1,5 @@
 {
-  "status": "UI resources validated in Unity; host owns integrated gameplay Play/Build validation",
+  "status": "Ready for host delivery: standalone UI colors and layout PASS at 1600x900",
   "owner": "设计游戏 UI 与世界观",
   "gameTitle": "照夜",
   "chapter": "序章 · 水庭问剑",
@@ -67,9 +67,11 @@
     "isolatedCSharpCompile": "PASS: Unity 6000.6.12f1 Managed DLLs + Unity.InputSystem.dll, 0 warnings, 0 errors",
     "unityCompilation": "main thread owns Editor import and integrated Play/Build validation",
     "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed",
-    "uiImportRepair": "PASS in Unity 6000.6.12f1: all 21 Texture2D assets and 2 fonts load through AssetDatabase and Resources at identical paths. Correct importer versions, explicit Texture2D shape, NPOT None; original GUIDs retained.",
+    "uiImportRepair": "PASS: 21 Texture2D assets + 2 fonts + explicit UI shader dual-load through AssetDatabase and Resources at identical paths; Default+sRGB, explicit Texture2D, NPOT None; shader supported with no compilation errors.",
     "unityResources": "PASS: source/unity-resource-validation.json",
-    "uiRenderFix": "Testable revision: legacy GUI textures with sRGB sampling disabled; Fill colors converted to linear only in Linear projects; font colors unchanged. Full-window masks before design transform. Isolated C# compile passes; standalone pixel comparison pending coordinated rebuild."
+    "uiRenderFix": "PASS: standalone title background 192000 sampled pixels, maximum channel error 1; all 5 filtered reference patches match exactly; boss red maximum channel error 1. Title/Gameplay/Pause/Controls visually reviewed at 1600x900, no missing glyphs or clipping. Report: source/standalone-ui-review.json",
+    "originalPngIntegrity": "PASS: all 21 original PNG SHA256 values unchanged",
+    "non16x9Runtime": "Full-window backing implemented; non-16:9 capture not repeated in final round"
   },
   "volumes": {
     "type": "WuxiaUiVolumes",

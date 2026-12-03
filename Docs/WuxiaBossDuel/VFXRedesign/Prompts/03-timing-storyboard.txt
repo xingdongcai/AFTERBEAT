@@ -1,0 +1,17 @@
+Use case: stylized-concept
+Asset type: flat animation keyframe timing storyboard for a realistic 3D Chinese wuxia game's VFX, landscape 16:9.
+Create a premium production storyboard with 2 rows of 4 panels, eight large panels, precise locked camera continuity within each row. Charcoal blue-grey studio water-court background, reserved elegant thin rules and pale Chinese captions. Match reference image's restrained paper-white sword ribbons, warm gold metal contact sparks and shallow water. Image is a DESIGN STORYBOARD, not a screenshot.
+Header title exactly "水庭 · 蓄、触、散". Upper-right "VFX TIMING / 03".
+First row label "轻斩 · 动作时间". Four panels, same slim Chinese male teen in white ivory wrap jacket, short dark hair topknot, dark trousers and boots, maroon waist sash, holding a straight steel jian, same three-quarter back full-body camera and same black-robed sword master position:
+A "0.00s 起手": hero prepares lateral sword cut; no trail and no glow.
+B "0.12s 出锋": hero begins cut, narrow translucent grey-white ribbon just forming behind actual sword blade; foreground weapon readable.
+C "0.19s 接触": blade reaches opponent's side; maximum but still compact thin grey-white blade trace, few tiny cinnabar-black fabric dust fragments and small white contact edge; no gold parry sparks since this is a body hit. Opponent intact, no blood, no gore.
+D "0.39s 收势": hero completes cut, sword settles; trail completely gone, only tiny settling water droplets near his foot.
+Second row label "弹反 · 接触后时间". Four panels show identically placed crossing straight steel swords and visible gloved or wrapped hands at a close-up angle, realistic metal and dark/ivory sleeves, no faces needed:
+A "0.00s 触刃": tiny white-gold light precisely at crossed sword contact, only 3 nascent sparks.
+B "0.04s 金锋": compact intense white-gold impact with 18 sharp directional irregular golden sparks, highest brightness, not firework-size, no shockwave ring.
+C "0.12s 余屑": swords deflect a little apart, bright core gone, 8 dim smaller gold motes arcing slightly downward, no renewed pulse.
+D "0.28s 消散": separated steel blades with virtually all effects faded, at most 2 dim small falling particles; combat silhouettes readable.
+Rows have strong visual evolution, no repeated static panel, no giant glow, no runes, no full-screen ink wash, no comic motion stripes. Top row full-body poses in clear negative space. Bottom row close-up particle life evolution with same framing. Render materials as cinematic AAA Chinese wuxia realism, not 2D ink painting or cel shading. Avoid clutter and excessive fog.
+Footer exactly "轻斩接触点沿用现有判定；弹反衰减为视觉提案。平面分镜，非实机截图。"
+All timing labels must be legible, small, consistently positioned underneath respective panels. Exact text as given, no extra body text or HUD.

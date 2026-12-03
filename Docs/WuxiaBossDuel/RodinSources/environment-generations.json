@@ -1,0 +1,20 @@
+{
+  "RocksWide": {
+    "generation_id": "78968876-dc9c-455e-a0a4-1d7e241a9747",
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad, FBX",
+    "polygon_target": 10000,
+    "source": "Docs/WuxiaBossDuel/RodinSources/RocksWide.png",
+    "reference_document": "指南.docx, word/media/image3.png, separately cropped rock formation",
+    "target_height_metres": 1.1
+  },
+  "RocksTall": {
+    "generation_id": "4ef54221-00a9-480f-8799-6f44c38c84d2",
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad, FBX",
+    "polygon_target": 10000,
+    "source": "Docs/WuxiaBossDuel/RodinSources/RocksTall.png",
+    "reference_document": "指南.docx, word/media/image3.png, separately cropped rock formation",
+    "target_height_metres": 2.8
+  }
+}

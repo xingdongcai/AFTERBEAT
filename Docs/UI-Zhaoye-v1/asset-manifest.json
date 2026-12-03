@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "designResolution": [
     1920,
     1080
@@ -17,7 +17,8 @@
     "mipMaps": false,
     "filter": "Bilinear",
     "compression": "None for text/logo; normal for panels",
-    "pixelsPerUnit": 100
+    "pixelsPerUnit": 100,
+    "scope": "Future Canvas/Sprite migration reference only; current runtime uses runtimeImport below"
   },
   "assets": [
     {
@@ -335,7 +336,7 @@
         56
       ],
       "alpha": true,
-      "purpose": "按键框；文字由 TMP 绘制",
+      "purpose": "按键框；文字由运行时 UI 根据当前绑定绘制",
       "unityBorder": [
         10,
         10,
@@ -362,14 +363,30 @@
     }
   ],
   "runtimeImport": {
-    "textureType": "GUI (legacy IMGUI)",
+    "textureType": "Default",
     "textureShape": "Texture2D",
     "npotScale": "None",
-    "sRGB": false,
+    "sRGB": true,
     "alphaIsTransparency": true,
     "mipMaps": false,
     "filter": "Bilinear",
     "wrap": "Clamp",
     "compression": "Uncompressed"
+  },
+  "runtimeRenderer": {
+    "method": "Graphics.DrawTexture, EventType.Repaint only",
+    "shaderResource": "Wuxia/UI/Zhaoye/ZhaoyeUiTexture",
+    "shaderAsset": "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeUiTexture.shader",
+    "colorPipeline": "sRGB texture decode -> linear sample multiplied by linear tint -> framebuffer sRGB encode; alpha unchanged",
+    "canvasTransform": "1920x1080 design Rect transformed to physical pixels once; centered ScaleAndCrop UV",
+    "solidFillAndText": "Fill linear tint and GUIStyle display colors preserved"
+  },
+  "verification": {
+    "status": "PASS at 1600x900",
+    "report": "source/standalone-ui-review.json",
+    "pixelReport": "source/standalone-color-check.json",
+    "resourceReport": "source/unity-resource-validation.json",
+    "pngSha256": "source/png-source-sha256.json",
+    "runtimeResourceCount": 24
   }
 }

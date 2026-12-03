@@ -1,0 +1,31 @@
+{
+    "width": 1600,
+    "height": 900,
+    "samples": 745,
+    "averageFps": 337.2829284667969,
+    "p95FrameMilliseconds": 3.7886691093444824,
+    "graphicsDevice": "Apple M4",
+    "unity": "6000.6.12f1",
+    "note": "Short standalone approach-scene sample; not a sustained combat benchmark.",
+    "heroRoot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -3.5
+    },
+    "bossRoot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.7545777559280396
+    },
+    "telegraphOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.7545777559280396
+    },
+    "telegraphActive": true,
+    "telegraphRendererEnabled": true,
+    "telegraphPlaneY": 0.02800000086426735,
+    "bossStateRemaining": 0.5500000715255737,
+    "frameDelta": 0.3288348317146301,
+    "telegraphRenderQueue": 3100
+}

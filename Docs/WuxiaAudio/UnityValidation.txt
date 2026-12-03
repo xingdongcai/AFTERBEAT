@@ -1,0 +1,56 @@
+PASS audio profile loads
+PASS every cue has exactly one bank entry
+PASS SlashLight has no missing variants
+PASS SlashHeavy has no missing variants
+PASS EnemySlash has no missing variants
+PASS EnemyThrust has no missing variants
+PASS EnemyHeavy has no missing variants
+PASS HitLight has no missing variants
+PASS HitHeavy has no missing variants
+PASS GuardRaise has no missing variants
+PASS BladeClash has no missing variants
+PASS PerfectParry has no missing variants
+PASS GuardBreak has no missing variants
+PASS Dodge has no missing variants
+PASS DodgeLand has no missing variants
+PASS StepWater has no missing variants
+PASS StepStone has no missing variants
+PASS Hurt has no missing variants
+PASS LowHealth has no missing variants
+PASS PlayerDeath has no missing variants
+PASS BossDeath has no missing variants
+PASS AttackWarning has no missing variants
+PASS DangerWarning has no missing variants
+PASS DuelStart has no missing variants
+PASS Restart has no missing variants
+PASS Victory has no missing variants
+PASS Defeat has no missing variants
+PASS UiHover has no missing variants
+PASS UiConfirm has no missing variants
+PASS UiCancel has no missing variants
+PASS PauseOpen has no missing variants
+PASS PauseClose has no missing variants
+PASS UI cues bypass gameplay pause
+PASS duel initializes audio integration
+PASS runtime loads all cues and independent music sources
+PASS clash plays
+PASS duplicate contact cooldown suppresses double playback
+PASS clash plays after cooldown
+PASS successive clash uses another asset variant
+PASS voice pool stays bounded and prioritizes parry
+PASS pause suppresses combat while UI remains audible
+PASS reset clears stopped voice gains as well as playback
+PASS return-to-title reset clears heartbeat and combat tails
+PASS restart restores battle audio state
+PASS victory changes cue and music state
+PASS defeat changes cue and music state
+PASS UI voice participates in live mute check
+PASS mute fixture contains audible music, effects and ambience
+PASS master mute applies immediately to active and idle sources
+PASS master mute reaches effects, UI, music and ambience
+PASS unmute restores music without restarting it
+PASS music crossfade stops outgoing track
+PASS empty future music slot fades to silence safely
+PASS timeScale pause keeps menu sound functional
+PASS scene teardown stops every audio source
+Audio bank and runtime checks passed.

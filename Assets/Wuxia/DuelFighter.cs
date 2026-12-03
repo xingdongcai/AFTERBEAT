@@ -7,6 +7,12 @@ namespace MidnightMusicRoom
     {
         internal readonly CharacterController body;
         internal Transform Root => body.transform;
+        internal Transform SwordRoot => blade;
+        internal Transform SwordTip { get; private set; }
+        internal Transform BladeBase { get; private set; }
+        internal Transform ScabbardMount { get; private set; }
+        internal Transform WeaponHand => rodin ? rodin.Hand : arms[1];
+        internal TrailRenderer ExistingSwordTrail => trail;
         internal readonly Transform ground,visual;
         readonly Transform[] legs=new Transform[2],arms=new Transform[2];
         readonly Transform blade;
@@ -16,15 +22,25 @@ namespace MidnightMusicRoom
         Vector3 rippleOrigin;
         float rippleAt=-2;
         float walkingDistance, hurtTime=-1;
-        bool movedSincePose;
+        Vector3 movedSincePose;
+        bool externalEffects;
+        internal void UseExternalEffects()
+        {
+            externalEffects=true;
+            trail.emitting=false;
+            trail.enabled=false;
+            trail.Clear();
+            ripple.enabled=false;
+        }
+        internal void Parry(){if(rodin)rodin.Parry();}
         internal void Flinch(){hurtTime=Time.time; if(rodin)rodin.Flinch();}
         internal void SetAction(DuelAction action,float phase){if(rodin)rodin.SetAction(action,phase);}
         internal void ResetPose()
         {
             hurtTime=rippleAt=-2; walkingDistance=0; trail.Clear();
-            movedSincePose=false;
+            movedSincePose=Vector3.zero;
             if(rodin)rodin.ResetPose();
-            Pose(0,0,0,0,0);
+            Pose(0,0,0,0,0,0);
         }
         internal DuelFighter(DuelArt art,bool boss)
         {
@@ -78,7 +94,10 @@ namespace MidnightMusicRoom
                 art.Form("剑身",blade,Vector3.zero,art.steel,4,V(.12f,.037f,.012f),V(.85f,.027f,.009f),V(1,.001f,.001f));
                 blade.localRotation=Quaternion.Euler(60,10,-43);
             }
-            trail=Node("剑光",blade,V(0,.94f,0)).gameObject.AddComponent<TrailRenderer>();
+            ScabbardMount=rodin?rodin.ScabbardMount:Node("ScabbardMount",visual,V(-.19f,.98f,-.05f));
+            BladeBase=Node("BladeBase",blade,V(0,.12f,0));
+            SwordTip=Node("SwordTip",blade,V(0,.90f,0));
+            trail=SwordTip.gameObject.AddComponent<TrailRenderer>();
             trail.sharedMaterial=art.mist; trail.time=.105f; trail.startWidth=.07f; trail.endWidth=0;
             trail.emitting=false; trail.minVertexDistance=.04f;
             ripple=Node("水纹",root,Vector3.zero).gameObject.AddComponent<LineRenderer>();
@@ -95,31 +114,35 @@ namespace MidnightMusicRoom
             body.Move(next-before);
             float travelled=Vector3.Distance(before,Root.position);
             walkingDistance+=travelled;
-            movedSincePose|=travelled>.00001f;
+            movedSincePose+=Root.position-before;
             if(walkingDistance>.78f && Root.position.z<.5f && Root.position.z>-7.7f)
             {
                 walkingDistance=0; rippleOrigin=Root.position+Vector3.up*.025f; rippleAt=Time.time;
             }
         }
-        internal void Pose(float stride,float swing,float guard,float crouch,float fall)
+        internal void Pose(float stride,float swing,float guard,float crouch,float fall,float simulationDelta=-1)
         {
-            bool moving=movedSincePose;
-            movedSincePose=false;
-            trail.emitting=Mathf.Abs(swing)>.4f;
-            float age=(Time.time-rippleAt)/.6f;
-            ripple.enabled=age>=0 && age<1;
-            if(ripple.enabled)
+            bool moving=movedSincePose.sqrMagnitude>.00000001f;
+            Vector3 localMovement=Root.InverseTransformDirection(movedSincePose);
+            movedSincePose=Vector3.zero;
+            if(!externalEffects)
             {
-                ripple.startWidth=ripple.endWidth=(1-age)*.018f;
-                for(int i=0;i<ripple.positionCount;i++)
+                trail.emitting=Mathf.Abs(swing)>.4f;
+                float age=(Time.time-rippleAt)/.6f;
+                ripple.enabled=age>=0 && age<1;
+                if(ripple.enabled)
                 {
-                    float angle=i*2*Mathf.PI/ripple.positionCount;
-                    ripple.SetPosition(i,rippleOrigin+V(Mathf.Cos(angle),0,Mathf.Sin(angle))*(.1f+.42f*age));
+                    ripple.startWidth=ripple.endWidth=(1-age)*.018f;
+                    for(int i=0;i<ripple.positionCount;i++)
+                    {
+                        float angle=i*2*Mathf.PI/ripple.positionCount;
+                        ripple.SetPosition(i,rippleOrigin+V(Mathf.Cos(angle),0,Mathf.Sin(angle))*(.1f+.42f*age));
+                    }
                 }
             }
             if(rodin)
             {
-                rodin.Pose(stride,swing,guard,crouch,fall,moving);
+                rodin.Pose(stride,swing,guard,crouch,fall,moving,simulationDelta,localMovement);
                 return;
             }
             legs[0].localRotation=Quaternion.Euler(stride*23-crouch*18,0,0);

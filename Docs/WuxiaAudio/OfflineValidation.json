@@ -1,0 +1,609 @@
+{
+  "result": "PASS",
+  "checks": [
+    "73 WAV assets are audible, 48 kHz 16-bit PCM, unclipped",
+    "70 mono SFX have zero-valued boundary samples",
+    "3 stereo loops have no abnormal seam jump",
+    "73 unique profile clip GUIDs resolve to assets",
+    "4 future music slots intentionally empty",
+    "4 representative overlapping combat/result mixes retain headroom"
+  ],
+  "assets": [
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/Ambience/LeavesLoop.wav",
+      "seconds": 12.0,
+      "channels": 2,
+      "peak_dbfs": -12.77,
+      "rms_dbfs": -27.76,
+      "sha256": "5a5e0fa9de23bd0e16fde55bbb348349ddfe882687d218a677c48666681979c4",
+      "loop_seam_delta": 0.001984,
+      "natural_sample_delta_999": 0.132813
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/Ambience/WaterLoop.wav",
+      "seconds": 12.0,
+      "channels": 2,
+      "peak_dbfs": -8.4,
+      "rms_dbfs": -23.11,
+      "sha256": "7b6ebc8b0b65cd1bf89a7478b9de2fb1c5e0c6d8bc71a1bb1eb90274bf0ec3e0",
+      "loop_seam_delta": 0.102966,
+      "natural_sample_delta_999": 0.160187
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/Ambience/WindLoop.wav",
+      "seconds": 12.0,
+      "channels": 2,
+      "peak_dbfs": -10.46,
+      "rms_dbfs": -24.65,
+      "sha256": "41ba4174c32d6fb7748ed0ee0daa4fbbd0a5abf7132bf1b500f74cfc804d87de",
+      "loop_seam_delta": 0.006897,
+      "natural_sample_delta_999": 0.027191
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/AttackWarning_01.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.71,
+      "sha256": "135556693b12997445b041618d68a6fd1fa6ce7e858a6813d44eca6c86d08dff"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/AttackWarning_02.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.82,
+      "sha256": "cb00e75e1f608fcb5d1265831a48039de34df146d9efdb854939027414612646"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/BladeClash_01.wav",
+      "seconds": 0.6,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -25.95,
+      "sha256": "82ac3b791e38cf582617bdaf597e0f7c0bbaa22ac4791e7dc8c9e800fefadec4"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/BladeClash_02.wav",
+      "seconds": 0.6,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.48,
+      "sha256": "68f4d1b5be6a1ffd39052e2875e5925838a60502f3c8f50d902da48cc11db76a"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/BladeClash_03.wav",
+      "seconds": 0.6,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -25.99,
+      "sha256": "9f22c35ae5e9971cd97389a70935705c7f29f5018a32bd8a1452ae377e85df7a"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/BladeClash_04.wav",
+      "seconds": 0.6,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.97,
+      "sha256": "fd11f11c9655091693c43b93ef82c567a04b1952a8876f5ea6b85ea8e2193d42"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/BossDeath_01.wav",
+      "seconds": 1.3,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -27.39,
+      "sha256": "810feaa0a1eb33a183f6a8549e1d3cd98d309f9220a569c46f639278c75683be"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DangerWarning_01.wav",
+      "seconds": 0.82,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -12.72,
+      "sha256": "8f63d40790de59a280c3988055bb3a5597aef2cd68b5922ea6395c37b06bc284"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DangerWarning_02.wav",
+      "seconds": 0.82,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -11.64,
+      "sha256": "4651581584fc7a15cd8e4f0daeb63c55f78aa5672b0069aa4c2a95f41ad819d6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Defeat_01.wav",
+      "seconds": 2.2,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -16.48,
+      "sha256": "907363677ff0ac2f6185de98c818a1f5e39127e47c4fe8b68513a6eb72be10a9"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DodgeLand_01.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -21.18,
+      "sha256": "b20cccdbb52853cc76bccd9e6f2d98f35cd413bb9dad642d9c5366accdd13a08"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DodgeLand_02.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.53,
+      "sha256": "359b836eab82c9e99c04f530fe84b2662a98bc5aba566c4c6cbc7306328635b6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DodgeLand_03.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.19,
+      "sha256": "322089fd9c017732a62db538456048e5819a8cea0e2ae5842a98d380ed2a96d8"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Dodge_01.wav",
+      "seconds": 0.37,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.36,
+      "sha256": "e77960aa5eda28ddbe43307f8a07fca8d8f18f26936a9df6f97aa2733ab71811"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Dodge_02.wav",
+      "seconds": 0.37,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.49,
+      "sha256": "82bbd2135c453d2d15913dd73654e1195c8dc8def34926009f9c87f88e9c3dcc"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Dodge_03.wav",
+      "seconds": 0.37,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.96,
+      "sha256": "1d1d5d9b97fd77cb6d2bded373baf65f870c5d6f5f31a5b491dfb43729c543cb"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/DuelStart_01.wav",
+      "seconds": 0.85,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -20.07,
+      "sha256": "45dab09cd90eb6e7f1303857ef944ccc9d24043547e174c5b56919ab9a096c3f"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyHeavy_01.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.64,
+      "sha256": "b6b889cb2a4e29b53b5dfac0edbe63173a5f33e44346c1f84529df87d69209f6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyHeavy_02.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.41,
+      "sha256": "868096227ce179de9eac1e9d1d4a6a34f44d51d472c9edc842d98a29366f17a7"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyHeavy_03.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -19.53,
+      "sha256": "b8816b4ad47650aa113675313262ef7ed6ecd52e2fdf2766d28d04b99e8d1c8b"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemySlash_01.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.9,
+      "sha256": "118f09d1f3e29f6dbaf3ae706f427aded478e7616a6b202462c876e909a5771a"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemySlash_02.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.78,
+      "sha256": "a07c55a4ac9415407066dab66de8aab67bc28a3f9f177e9cbdec718d00fda7f7"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemySlash_03.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.85,
+      "sha256": "a30aaf7af47156305ddc964baf8fd830a0c0c33cfa84fc2b84f6afc1087aa00e"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyThrust_01.wav",
+      "seconds": 0.23,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -19.89,
+      "sha256": "04bb738dd7ec20faedcc4e690e91378801c49f0b7b903237272032ebb0ff53a4"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyThrust_02.wav",
+      "seconds": 0.23,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.44,
+      "sha256": "b4a47b0adcf52f6f709e9a6b8c5e5cba6cbcb890df074828654b8121602006c2"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/EnemyThrust_03.wav",
+      "seconds": 0.23,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -19.54,
+      "sha256": "765e01daae6e50eac4b2e90cc5736578cb039f6894a16d5f0b253e1817da1a01"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/GuardBreak_01.wav",
+      "seconds": 0.9,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -25.73,
+      "sha256": "2384ac1ec02a7317531584b0a116da8ca0f924c19a37d18e2f2ab5ee277bf460"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/GuardBreak_02.wav",
+      "seconds": 0.9,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -25.2,
+      "sha256": "37ec7a9805047f72dc9fc2a67b0489928db58fed86a8fa9c1d816ee6950ad7f2"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/GuardBreak_03.wav",
+      "seconds": 0.9,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.41,
+      "sha256": "ea06342abee22890b061de22f5cec3c39f51f80f165f0a3604efb75aa21dfe71"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/GuardRaise_01.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.98,
+      "sha256": "93aeabd4d5df19ac4cb32919721a4a6447c9831fd2ecbb85cf7e1ed0060beab9"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/GuardRaise_02.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.43,
+      "sha256": "0c12ce19ccadba6f811fe885d04cfe834449eeba0dce50258b71bf2b48924cc9"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitHeavy_01.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.8,
+      "sha256": "c9d00eb8a43ad3b23008693131aaa68d536bae0015700fe7ce69b2f4f3fab124"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitHeavy_02.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.13,
+      "sha256": "06eb5ee02f1bf1c34f0c4a4f50edda5f0c80bb0c220a880b22b68abcd9d240e6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitHeavy_03.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.34,
+      "sha256": "4a1eba77f14285b9023d7ab0a97fde87d3e568f5a49f2b8c26f92bebb56ea7c5"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitLight_01.wav",
+      "seconds": 0.38,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.17,
+      "sha256": "f2b3c83f2defe45378fd167b45829f447edae9b521f12e89d2b3a8ba4a31a73c"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitLight_02.wav",
+      "seconds": 0.38,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.66,
+      "sha256": "1e65feb807f5c42bd10914d30e7261d99d19d71b62fd2657fe558a312af7b195"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/HitLight_03.wav",
+      "seconds": 0.38,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -25.09,
+      "sha256": "e58eee845e6fc7ae55767a79f42e8b593ad6a9de4d318194b4e55cd59b19db2b"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Hurt_01.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.58,
+      "sha256": "3d787fa9f7bae8c686da1dba4bc5ccbd238557ab20d06bcc59c020b8158044b9"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Hurt_02.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.19,
+      "sha256": "e2032f79aa1f47a5130f935a1ccc642f0030b62ce50ecc7efbc963608b236e8b"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Hurt_03.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.42,
+      "sha256": "89941a15957a0056168106d660fe2ba48cc743acbbecea7310cee71a47833a55"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/LowHealth_01.wav",
+      "seconds": 0.65,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.29,
+      "sha256": "50d222abc805efc5d2704b218e1d27bffd7fc9026532f583a908a08d4e03a5d3"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PauseClose_01.wav",
+      "seconds": 0.4,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.87,
+      "sha256": "18bb99ec7cd95b3d6d01e57fba83e120131132da0919a1ce46db6af42d9d70d5"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PauseOpen_01.wav",
+      "seconds": 0.4,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.27,
+      "sha256": "70f0cf191a4f1bcb55fdee098f3a5b9b7d7df8b139eab8a0ba3bb2428ba25852"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PerfectParry_01.wav",
+      "seconds": 1.05,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.84,
+      "sha256": "c2c74b45e2e79130d5109c5c9301d2516a1eb008f6314c2197655687d2c499b2"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PerfectParry_02.wav",
+      "seconds": 1.05,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.48,
+      "sha256": "a3921bc592a3a1f325669e1729fef093b604f223c9a6583c9d9b9c171bb97364"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PerfectParry_03.wav",
+      "seconds": 1.05,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.59,
+      "sha256": "27311dfcc0b3e3d5be634ba54267bbf1a985fbb01ef2f6540bfde85a6bb299d6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PerfectParry_04.wav",
+      "seconds": 1.05,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.34,
+      "sha256": "c07ae4f8918118d614a4b51daea8a4050d2d9948dc064271223547a442b53230"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/PlayerDeath_01.wav",
+      "seconds": 1.3,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -26.62,
+      "sha256": "634176b16d15f614e0a799299b7d6633073a331772c25a1636c8ef5276581152"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Restart_01.wav",
+      "seconds": 0.85,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -19.93,
+      "sha256": "24ce52056865734efe002dab1a03b22da87cd9c8ad3039517621a9468c7cdf02"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashHeavy_01.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.13,
+      "sha256": "d2372ca6aa366fdd1873a83f436a04a3c49d08baf5954361fdeefffa6ea629d2"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashHeavy_02.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.65,
+      "sha256": "619194147c101804d2dd7528850d55472bd4a92883f693b86b6da7ed22a1b35f"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashHeavy_03.wav",
+      "seconds": 0.48,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.85,
+      "sha256": "2744ec49906cc931c7f134aa0607ec0b886a7230e230cfa525d0a159d35932b1"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashLight_01.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.8,
+      "sha256": "55bbb95030441dba63bc06e9172be1f66689e92a267e28675f681d8470dc4e3d"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashLight_02.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.93,
+      "sha256": "fe2a240d2296eae414448df7780fd873b92315ccc17ff5b85ba63cf0d34a6097"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/SlashLight_03.wav",
+      "seconds": 0.31,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -17.95,
+      "sha256": "f02b25ee28816cde643d77a2bd8c16a66c4d37c5eb9808a06b22441339cd22c8"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepStone_01.wav",
+      "seconds": 0.22,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.5,
+      "sha256": "9d7126c1b7120db3b26cffb92da060ee2154a4d128287ce1551418aebec5f94a"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepStone_02.wav",
+      "seconds": 0.22,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.11,
+      "sha256": "f9c6852757c838a07c16da036f0d6593efbc2b5bd1dff24c2cbd908037135292"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepStone_03.wav",
+      "seconds": 0.22,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.4,
+      "sha256": "dfcd672b603298e78a41982501f7fb97a787a29cf9e3cb79127702873b6b5a59"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepStone_04.wav",
+      "seconds": 0.22,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -24.28,
+      "sha256": "a03fb46cbfb4fc70836a96a3c99474724e8c8b0a326a3424e69da19c8f5805c3"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepWater_01.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -20.45,
+      "sha256": "1af7bbaa8da6f7434a03cf353791bb6fff8466868ab63bd988164399adf3e505"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepWater_02.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -21.37,
+      "sha256": "468232e605a86f07f24d1eb23f83944e6aa957fe46c43ff1eb74fe0d67ff0387"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepWater_03.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -22.14,
+      "sha256": "ae968374a7c52c88966b541de16b7dfbda54fbd060b3314f7ce62f5ac6d0f427"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/StepWater_04.wav",
+      "seconds": 0.43,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.7,
+      "sha256": "5f1ba39fc509a021b1b35599ed58578cae771ecb50e99d524bea93e346dc1ab9"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiCancel_01.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.46,
+      "sha256": "8548aad65320ab23a4277fab94d4cfdadedcad6aec45d08a5b4814259a4cb146"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiCancel_02.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -21.8,
+      "sha256": "10b27933aedeefc9347d64d903dbb737554b5dbb2fef201abf40587b01657f21"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiConfirm_01.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -21.6,
+      "sha256": "4dab8a899d14fae40e2c7264e13b753fba505563d3a3ecbae87f4577c3badeb6"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiConfirm_02.wav",
+      "seconds": 0.32,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -23.51,
+      "sha256": "dc773660e812702df8a1cf01e76920249861ab8f84fcaa3ed788fa482cd76b9d"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiHover_01.wav",
+      "seconds": 0.19,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.63,
+      "sha256": "c9ccef550d12a1ce8ce66fd70be7163580a75e6da954693971ab96e89fa7ed30"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/UiHover_02.wav",
+      "seconds": 0.19,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -18.86,
+      "sha256": "9226b08492fdd01efb51bdfa751c662b724858f3fcabfceb0faa04b5c38cf27b"
+    },
+    {
+      "file": "Assets/Wuxia/Resources/Wuxia/Audio/SFX/Victory_01.wav",
+      "seconds": 2.2,
+      "channels": 1,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -16.42,
+      "sha256": "4cb15977bc1fed360f7a79a3f1e50be675f135034f14aea292582ef078a398d4"
+    }
+  ],
+  "overlap_peak_dbfs": {
+    "EnemySlash + PerfectParry + StepWater": -5.63,
+    "EnemyHeavy + GuardBreak + StepWater": -5.79,
+    "HitHeavy + BossDeath + Victory": -5.22,
+    "EnemyHeavy + Hurt + PlayerDeath + Defeat": -5.84
+  }
+}

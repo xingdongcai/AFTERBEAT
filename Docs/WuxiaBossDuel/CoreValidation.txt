@@ -1,0 +1,12 @@
+PASS — 2568 assertions across 8 suites
+Run: ./Tools/RunCoreChecks.command
+Date: 2026-12-04 Asia/Hong_Kong
+Domain: 1929
+Guided routes: 155
+Rear-follow/free-grid: 60
+Camera heading: 63
+Free rhythm combat: 81
+Rhythm scheduler: 134
+Music blend: 34
+Groove resources/movement: 112
+Existing core behavior preserved.

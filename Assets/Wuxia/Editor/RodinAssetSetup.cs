@@ -15,8 +15,8 @@ namespace MidnightMusicRoom.EditorTools
         public const string Root = "Assets/Wuxia/Resources/Wuxia/Rodin";
         const string CommandPath = "/tmp/afterbeat-rodin-command.json";
         const string ResultPath = "/tmp/afterbeat-rodin-result.json";
-        static readonly string[] Roles = { "Hero", "Boss", "Maple", "Lantern", "Flag", "Rocks", "Steps", "Sword" };
-        static readonly float[] Heights = { 1.78f, 1.87f, 5.8f, 2f, 3.8f, 2.2f, .65f, 1.06f };
+        static readonly string[] Roles = { "Hero", "Boss", "Maple", "Lantern", "Flag", "Rocks", "Steps", "Sword", "RocksWide", "RocksTall" };
+        static readonly float[] Heights = { 1.78f, 1.87f, 5.8f, 2f, 3.8f, 2.2f, .65f, 1.06f, 1.1f, 2.8f };
         static double nextCheck;
         [Serializable] sealed class Command { public string action; public string menuPath; }
         [Serializable] sealed class Result { public bool success; public string action; public string message; }
@@ -32,6 +32,12 @@ namespace MidnightMusicRoom.EditorTools
             File.Delete(CommandPath);
             try
             {
+                if(command.action=="stop")
+                {
+                    EditorApplication.ExitPlaymode();
+                    File.WriteAllText(ResultPath, JsonUtility.ToJson(new Result {success=true,action="stop",message="Exiting Play Mode"},true));
+                    return;
+                }
                 if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before preparing assets.");
                 switch (command.action)
                 {

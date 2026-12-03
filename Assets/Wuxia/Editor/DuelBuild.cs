@@ -21,7 +21,7 @@ namespace MidnightMusicRoom.EditorTools
             string original=PlayerSettings.productName;
             try
             {
-                PlayerSettings.productName="AFTERBEAT - Water Court";
+                PlayerSettings.productName="Zhaoye - Water Court";
                 var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
                     scenes=new[]{Scene}, locationPathName="Builds/WuxiaBossDuel.app",
                     target=BuildTarget.StandaloneOSX,options=BuildOptions.None});

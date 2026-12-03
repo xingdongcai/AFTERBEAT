@@ -1,0 +1,22 @@
+AFTERBEAT Wuxia animation sources
+Verified 2026-12-04
+
+Kay Lousberg, KayKit Character Animations
+The author's official product page identifies the animation pack as CC0 and permits personal and commercial use. It also describes humanoid retargeting for other character rigs.
+https://kaylousberg.com/game-assets/character-animations
+https://kaylousberg.itch.io/kaykit-character-animations
+Local source is Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/KayKit_Medium_Combat.fbx.
+Used clips are Melee_1H_Attack_Slice_Horizontal (Light), Melee_1H_Attack_Slice_Diagonal (Heavy), Melee_1H_Attack_Stab (Thrust), Melee_Blocking (Guard), and Melee_Block_Hit (Parry).
+A separate KayKit package LICENSE file was not present alongside the existing FBX. The official author's declaration above was checked directly.
+
+Paul Laulhe, Quaternius Universal Animation Library Standard
+The official product page labels the library CC0 and permits personal, educational and commercial use.
+https://quaternius.com/packs/universalanimationlibrary.html
+Local source is Assets/MidnightMusicRoom/Editor/AnimationSourcesV32/Quaternius_UAL1_Standard.fbx.
+Used clips are Armature|Idle_Loop (Idle), Armature|Jog_Fwd_Loop (Walk), Armature|Roll (Dodge), Armature|Hit_Chest (Hurt), and Armature|Death01 (Death).
+The existing project source record is Assets/MidnightMusicRoom/Resources/Animation/CombatReadabilityV47/SOURCE-LICENSE.txt.
+
+CC0 1.0 legal text
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Adaptations include Unity Humanoid retargeting onto the generated Rodin models, Quaternius forward-axis correction, gameplay-time contact remapping, hand-mounted independent sword, root-origin correction, and per-character grounding. Character models were separately generated with the user's Rodin account.

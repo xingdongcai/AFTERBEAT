@@ -36,8 +36,8 @@ namespace MidnightMusicRoom.EditorTools
                     catch (Exception exception) { Debug.LogException(exception); failure = exception; }
                 }
                 if (failure != null) throw failure;
-                Debug.Log("RODIN PASS both Humanoid avatars and nine animated poses, swords follow hands.");
-                File.WriteAllText(Path.Combine(output, "Validation.txt"), "PASS Hero and Boss Humanoid avatars, mapped arms and legs, nine retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.\n");
+                Debug.Log("RODIN PASS both Humanoid avatars and ten animated poses, swords follow hands.");
+                File.WriteAllText(Path.Combine(output, "Validation.txt"), "PASS Hero and Boss Humanoid avatars, mapped arms and legs, ten retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.\n");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); Object.DestroyImmediate(floorMaterial); }
         }
@@ -57,6 +57,9 @@ namespace MidnightMusicRoom.EditorTools
             var actionType = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.DuelAction");
             var visual = actor.AddComponent(type);
             type.GetMethod("Initialize", Internal).Invoke(visual, new object[] { prefab, actor.transform });
+            // These poses render repeatedly within one editor update; refresh skin matrices for each render.
+            foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>())
+                skin.forceMatrixRecalculationPerRender = true;
             var animator = actor.GetComponentInChildren<Animator>();
             Require(animator && animator.avatar.isHuman && animator.avatar.isValid, role + " Avatar invalid");
             foreach (var bone in new[] { HumanBodyBones.Hips, HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm,
@@ -108,15 +111,25 @@ namespace MidnightMusicRoom.EditorTools
                 Object.DestroyImmediate(reference);
                 actor.SetActive(true);
                 camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
-                foreach (string action in new[] { "Idle", "Walk", "Light", "Heavy", "Thrust", "Guard", "Dodge", "Hurt", "Death" })
+                foreach (string action in new[] { "Idle", "Walk", "Light", "Heavy", "Thrust", "Guard", "Parry", "Dodge", "Hurt", "Death" })
                 {
                     object kind = Enum.Parse(actionType, action);
                     var sample = type.GetMethod("SamplePose", Internal);
                     sample.Invoke(visual, new object[] { kind, .05f });
                     var firstHand = hand.position;
                     var firstFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
-                    sample.Invoke(visual, new object[] { kind, action == "Death" ? .95f : .5f });
+                    float phase = action == "Death" ? .95f : .5f;
+                    if (action == "Light" || action == "Heavy" || action == "Thrust")
+                        phase = (float)type.GetMethod("MapAttackPhase", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { kind, .48f });
+                    sample.Invoke(visual, new object[] { kind, phase });
                     Require(grip.parent == hand && (grip.localPosition - gripPosition).sqrMagnitude < .0001f, role + " sword detached in " + action);
+                    object[] palmArguments = { hand, Vector3.zero };
+                    bool hasPalm = (bool)type.GetMethod("TrySkinBoneCenter", Internal).Invoke(visual, palmArguments);
+                    if (hasPalm)
+                    {
+                        float palmDistance = Vector3.Distance(grip.position, (Vector3)palmArguments[1]);
+                        Require(palmDistance < .09f, role + " hilt offset from skinned palm in " + action + " by " + palmDistance);
+                    }
                     var bounds = renderers[0].bounds;
                     foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
                     float minimumY = float.PositiveInfinity;

@@ -1,74 +1,156 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace MidnightMusicRoom
 {
     public sealed partial class WuxiaBossDuel
     {
-        AudioSource effects;
-        readonly AudioClip[] cues=new AudioClip[8];
-        [SerializeField] Font hudFont;
-        static readonly Color Paper=Palette.Hex("D9D5CB"), Ink=Palette.Hex("25282D"),
-            Red=Palette.Hex("982F31"), Gold=Palette.Hex("D99A4B");
-        void InitAudio()
+        WuxiaGameUi ui;
+        WuxiaUiVolumes volumes;
+        bool duelStarted, paused;
+        const string VolumeKey = "Zhaoye.Audio.";
+
+        void InitializeFlow()
         {
-            var music=gameObject.AddComponent<AudioSource>();
-            music.clip=Resources.Load<AudioClip>("Wuxia/WaterCourt"); music.loop=true; music.volume=.43f; music.Play();
-            effects=gameObject.AddComponent<AudioSource>();
-            var random=new System.Random(12);
-            int[] pitches={180,660,360,160,830,1250,115,90};
-            for(int c=0;c<cues.Length;c++)
+            volumes = WuxiaUiVolumes.Default;
+            volumes.master = PlayerPrefs.GetFloat(VolumeKey + "Master", 1);
+            volumes.effects = PlayerPrefs.GetFloat(VolumeKey + "Effects", 1);
+            volumes.music = PlayerPrefs.GetFloat(VolumeKey + "Music", 1);
+            volumes.ambience = PlayerPrefs.GetFloat(VolumeKey + "Ambience", 1);
+            volumes.ui = PlayerPrefs.GetFloat(VolumeKey + "Ui", 1);
+            ApplyVolumes(volumes, false);
+            Audio.SetMusic(WuxiaMusicState.Title);
+            ui = gameObject.AddComponent<WuxiaGameUi>();
+            ui.Initialize(Restart, SetPaused, ReturnToTitle, Restart, ReadUiSnapshot,
+                PlayUiCue, input.Hint, () => volumes, value => ApplyVolumes(value, true));
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCapture") >= 0)
+                StartCoroutine(CaptureReleaseScreens());
+        }
+
+        WuxiaUiSnapshot ReadUiSnapshot() => new WuxiaUiSnapshot
+        {
+            health = rules.Health, maxHealth = rules.MaxHealth,
+            bossHealth = bossHP, bossMaxHealth = MaxBossHP,
+            won = rules.Won, dead = rules.Dead,
+            bossTelegraph = state == BossState.Windup && !rules.Won && !rules.Dead,
+            bossUnblockable = moveIndex == 2,
+            bossMoveName = Names[moveIndex], transientFeedback = feedback,
+            feedbackRemaining = feedbackTime
+        };
+
+        void SetPaused(bool value)
+        {
+            // Results block input, while death animation and its audio finish normally.
+            bool result = duelStarted && (rules.Won || rules.Dead);
+            paused = value && !result;
+            Time.timeScale = paused ? 0 : 1;
+            if (cameraRig) cameraRig.SetPaused(paused);
+            if (Audio) Audio.SetPaused(paused);
+        }
+
+        void ReturnToTitle()
+        {
+            duelStarted = false;
+            attackTime = dodgeTime = bufferedAttackTime = 0;
+            guard = false;
+            effects.ResetEffects();
+            Audio.ResetDuelEffects();
+            Audio.SetMusic(WuxiaMusicState.Title);
+            SetPaused(true);
+        }
+
+        void PlayUiCue(string cue)
+        {
+            var id = cue == "navigate" ? DuelCue.UiHover : cue == "back" ? DuelCue.UiCancel :
+                cue == "pause" ? DuelCue.PauseOpen : cue == "resume" ? DuelCue.PauseClose : DuelCue.UiConfirm;
+            Audio.Play(id);
+        }
+
+        void ApplyVolumes(WuxiaUiVolumes value, bool persist)
+        {
+            volumes = value;
+            Audio.SetVolumes(value.master, value.effects, value.music, value.ambience, value.ui);
+            if (!persist) return;
+            PlayerPrefs.SetFloat(VolumeKey + "Master", value.master);
+            PlayerPrefs.SetFloat(VolumeKey + "Effects", value.effects);
+            PlayerPrefs.SetFloat(VolumeKey + "Music", value.music);
+            PlayerPrefs.SetFloat(VolumeKey + "Ambience", value.ambience);
+            PlayerPrefs.SetFloat(VolumeKey + "Ui", value.ui);
+            PlayerPrefs.Save();
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused && duelStarted && !rules.Won && !rules.Dead && ui)
+                ui.ShowPause();
+        }
+
+        [Serializable]
+        sealed class CaptureReport
+        {
+            public int width, height, samples;
+            public float averageFps, p95FrameMilliseconds;
+            public string graphicsDevice, unity, note;
+            public Vector3 heroRoot, bossRoot, telegraphOrigin;
+            public bool telegraphActive, telegraphRendererEnabled;
+            public float telegraphPlaneY, bossStateRemaining, frameDelta;
+            public int telegraphRenderQueue;
+        }
+
+        IEnumerator CaptureReleaseScreens()
+        {
+            string folder = Path.Combine(Application.persistentDataPath, "ReleaseScreens");
+            Directory.CreateDirectory(folder);
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Title.png"));
+            yield return new WaitForSecondsRealtime(.5f);
+            Restart();
+            yield return new WaitForSecondsRealtime(.6f);
+            var frameTimes = new List<float>();
+            float sampleUntil = Time.unscaledTime + 2.4f;
+            while (Time.unscaledTime < sampleUntil)
             {
-                var samples=new float[5500];
-                for(int i=0;i<samples.Length;i++)
-                {
-                    float t=i/22050f;
-                    float noise=(float)random.NextDouble()*2-1;
-                    samples[i]=Mathf.Exp(-t*(c==5?15:23))*(.18f*noise+.25f*Mathf.Sin(2*Mathf.PI*pitches[c]*t*(1-t)));
-                }
-                cues[c]=AudioClip.Create("剑声 "+c,samples.Length,1,22050,false);
-                cues[c].SetData(samples,0);
+                frameTimes.Add(Time.unscaledDeltaTime);
+                yield return null;
             }
-        }
-        void Sound(int cue){effects.PlayOneShot(cues[cue],.55f);}
-        void OnDestroy(){foreach(var clip in cues) if(clip) Destroy(clip);}
-        void Bar(Rect rect,float ratio,Color color)
-        {
-            GUI.color=Ink; GUI.DrawTexture(rect,Texture2D.whiteTexture);
-            rect.x+=2; rect.y+=2; rect.height-=4; rect.width=(rect.width-4)*Mathf.Clamp01(ratio);
-            GUI.color=color; GUI.DrawTexture(rect,Texture2D.whiteTexture); GUI.color=Color.white;
-        }
-        void Label(Rect rect,string value,int size,Color color,TextAnchor anchor)
-        {
-            var style=new GUIStyle(GUI.skin.label){font=hudFont,fontSize=size,alignment=anchor};
-            style.normal.textColor=Ink;
-            var shadow=rect; shadow.position+=Vector2.one*1.5f; GUI.Label(shadow,value,style);
-            style.normal.textColor=color; GUI.Label(rect,value,style);
-        }
-        static void Backing(Rect panel)
-        {
-            GUI.color=new Color(.07f,.085f,.095f,.78f);
-            GUI.DrawTexture(panel,Texture2D.whiteTexture); GUI.color=Color.white;
-        }
-        void OnGUI()
-        {
-            if(hero==null) return;
-            var matrix=GUI.matrix;
-            float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
-            GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
-            float w=Screen.width/scale,h=Screen.height/scale;
-            Backing(new Rect(52,32,193,49)); Backing(new Rect(w/2-162,31,324,53));
-            Backing(new Rect(w-409,h-94,360,58));
-            Label(new Rect(60,31,180,33),"少 年",19,Paper,TextAnchor.MiddleLeft);
-            Bar(new Rect(60,68,178,9),(float)rules.Health/rules.MaxHealth,Paper);
-            Label(new Rect(w/2-155,28,310,37),"寒 江 客",25,Paper,TextAnchor.MiddleCenter);
-            Bar(new Rect(w/2-155,69,310,10),(float)bossHP/MaxBossHP,Red);
-            if(state==BossState.Windup&&!rules.Dead&&!rules.Won)
-                Label(new Rect(w/2-150,88,300,40),(moveIndex==2?"危 · 闪避":"◇ · 可弹")+"   "+Names[moveIndex],22,moveIndex==2?Red:Gold,TextAnchor.MiddleCenter);
-            if(feedbackTime>0) Label(new Rect(w/2-75,h*.38f,150,65),feedback,32,Gold,TextAnchor.MiddleCenter);
-            Label(new Rect(w-520,h-96,460,58),"WASD  移动      空格  闪避\nJ / 左键  轻斩      K  重斩      L  格挡 / 弹反",17,Paper,TextAnchor.MiddleRight);
-            if(rules.Won||rules.Dead)
-                Label(new Rect(w/2-180,h/2-60,360,120),(rules.Won?"胜  ·  剑定寒江":"败  ·  再试锋芒")+"\nR   再战",32,Paper,TextAnchor.MiddleCenter);
-            GUI.matrix=matrix;
+            float total = 0;
+            foreach (float sample in frameTimes) total += sample;
+            frameTimes.Sort();
+            var report = new CaptureReport
+            {
+                width = Screen.width, height = Screen.height,
+                samples = frameTimes.Count,
+                averageFps = frameTimes.Count / Mathf.Max(.001f, total),
+                p95FrameMilliseconds = frameTimes.Count > 0 ? frameTimes[Mathf.Min(frameTimes.Count - 1, Mathf.FloorToInt(frameTimes.Count * .95f))] * 1000 : 0,
+                graphicsDevice = SystemInfo.graphicsDeviceName,
+                heroRoot = hero.Root.position, bossRoot = enemy.Root.position,
+                telegraphOrigin = effects.TelegraphOrigin, telegraphActive = effects.TelegraphActive,
+                bossStateRemaining = stateTime, frameDelta = Time.deltaTime,
+                telegraphRendererEnabled = transform.Find("AttackTelegraph") && transform.Find("AttackTelegraph").GetComponent<Renderer>().enabled,
+                telegraphRenderQueue = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").GetComponent<Renderer>().sharedMaterial.renderQueue : -1,
+                telegraphPlaneY = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").position.y : -999,
+                unity = Application.unityVersion,
+                note = "Short standalone approach-scene sample; not a sustained combat benchmark."
+            };
+            File.WriteAllText(Path.Combine(folder, "CaptureReport.json"), JsonUtility.ToJson(report, true));
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Gameplay.png"));
+            yield return new WaitForSecondsRealtime(.3f);
+            ui.ShowPause();
+            yield return new WaitForSecondsRealtime(.3f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Pause.png"));
+            yield return new WaitForSecondsRealtime(.3f);
+            ui.ShowControls();
+            yield return new WaitForSecondsRealtime(.3f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Controls.png"));
+            yield return new WaitForSecondsRealtime(.4f);
+            ReturnToTitle();
+            ui.ShowTitle();
+            Debug.Log("WUXIA_CAPTURE_COMPLETE " + folder);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCaptureExit") >= 0)
+                Application.Quit();
         }
     }
 }

@@ -1,0 +1,71 @@
+{
+  "status": "audio_package_ready; unity_audio_validation_passed",
+  "game": "照夜 / 水庭问剑",
+  "shared_files_finalized": [
+    "Assets/Wuxia/WuxiaBossDuel.cs",
+    "Assets/Wuxia/WuxiaBossDuel.Presentation.cs",
+    "Assets/Wuxia/Editor/DuelPlayCheck.cs"
+  ],
+  "ownership": "主对话可立即独占并修改上述共享文件；音效对话后续只改音效模块、专属测试与文档。未调用 Unity 命令桥或切换 Play/Build。",
+  "profile": "Assets/Wuxia/Resources/Wuxia/Audio/WuxiaAudioProfile.asset",
+  "assets": {
+    "cue_types": 30,
+    "sfx_variants": 70,
+    "stereo_ambience_loops": 3,
+    "sample_rate": 48000,
+    "encoding": "16-bit PCM"
+  },
+  "music": "titleMusic/battleMusic/victoryMusic/defeatMusic 均留空。用户提供一首后优先赋给 battleMusic；titleMusic 可以选用同一首。不再自动播放 WaterCourt.wav。",
+  "api": {
+    "gameplay": "WuxiaBossDuel.Audio 是场景中的 WuxiaAudio 实例；Initialize(audioProfile) 默认加载 Resources/Wuxia/Audio/WuxiaAudioProfile。",
+    "play": "Audio.Play(DuelCue.XXX, optionalWorldPosition)，无位置则居中；自动变体、轻微变调、冷却与20路优先级声部池。",
+    "title": "Audio.ResetDuelEffects(); Audio.SetMusic(WuxiaMusicState.Title); 停止残留SFX和低血量心跳、清冷却并清显式音频暂停，不额外播放再战音。主控制器自行管理 Time.timeScale。",
+    "new_duel": "Audio.BeginDuel(false)；重开用 Audio.BeginDuel(true)。均清理上一局声音并切 Battle。",
+    "pause": "Audio.Play(DuelCue.PauseOpen); Audio.SetPaused(true); 继续用 SetPaused(false) 和 PauseClose。Time.timeScale=0 也自动暂停战斗声部，音乐与环境声降音量，UI声音仍可播放。",
+    "ui": "DuelCue.UiHover/UiConfirm/UiCancel/PauseOpen/PauseClose；请只在状态改变或点击时播放，避免 OnGUI 每帧触发。",
+    "volumes": "Audio.SetVolumes(master,effects,music,ambience,ui)，每项0..1，是相对 Profile 默认混音值的乘数。master=0 可静音；持久化由设置UI负责。",
+    "end": "Audio.EndDuel(won) 播放死亡和胜负短音、清除心跳，并切换胜负音乐槽位。主控制器应仅在状态首次改变时调用。"
+  },
+  "connected_events": [
+    "轻重斩",
+    "敌方三种出招",
+    "轻重命中",
+    "起手格挡",
+    "拼刀格挡",
+    "完美弹反",
+    "破防",
+    "闪避及落地",
+    "双方水面/石面脚步",
+    "普通/危险预警",
+    "玩家受击与低血量",
+    "玩家/Boss死亡",
+    "胜负",
+    "开局与再战"
+  ],
+  "ui_integration_pending": [
+    "标题音乐状态",
+    "按钮悬停/确认/取消",
+    "暂停/继续",
+    "返回标题清残留",
+    "设置音量"
+  ],
+  "preview": "Docs/WuxiaAudio/Wuxia_SFX_Preview.wav",
+  "validation": {
+    "offline": "PASS：73 WAV格式/削波/静音/首尾/循环接缝/73资源GUID/4空音乐槽位；4种代表性叠音峰值 -5.22 至 -5.84 dBFS，详见 Docs/WuxiaAudio/OfflineValidation.json。",
+    "unity": "PASS：主对话统一运行音效Play验收，55项通过。覆盖实际播放的音乐/SFX/UI/环境静音、立即生效与恢复、空闲声部清零、交叉淡化、空槽位及退出清理。报告 Docs/WuxiaAudio/UnityValidation.txt。",
+    "compile": "PASS：使用 Unity 6000.6.12f1 自带 Roslyn 与工程实际 Unity 引用，独立编译 WuxiaAudio.cs + WuxiaAudioProfile.cs 成功；不修改工程程序集或切换Unity状态。",
+    "mute_fix": {
+      "status": "PASS: Unity runtime retest completed by main thread",
+      "root_cause": "ResetDuelEffects stopped sources and cleared cue but retained volume; Update skipped null cues. All-sources mute assertion observed stale gain on stopped voices, not continued playback.",
+      "changes": [
+        "ResetDuelEffects clears stopped source volume",
+        "ApplyVolumes also sets null-cue voice volume to zero",
+        "SetVolumes immediately applies all bus gains, including paused voices/music/ambience",
+        "Regression test starts actual music and UI, verifies immediate mute and subsequent unmute"
+      ],
+      "compile": "WuxiaAudio/Profile and WuxiaAudioCheck separately compiled successfully with Unity Roslyn/reference assemblies"
+    }
+  },
+  "suno_prompts": "Docs/WuxiaAudio/SunoPrompts.txt",
+  "runtime_notes": "16个战斗声部+4个UI预留声部，暂停时战斗音不占用UI通道；同一音乐clip切不同状态也会正确切换loop。"
+}

@@ -1,0 +1,45 @@
+《照夜》/ 水庭问剑 — Suno 音乐制作词包
+
+先生成第 1 首即可。交付后优先接入 battleMusic；标题可以暂时共用同一首。
+以下都是创作方向，不要求音乐与攻击或弹反判定同步。
+
+1. 推荐主曲：水庭问剑 / Water Court Duel
+
+中文关键词：
+暗色武侠、冷雾水庭、孤身问剑、克制的杀意、古琴低音拨弦、琵琶短促轮指、
+洞箫呼吸感长音、低音弦乐、稀疏堂鼓、干燥木质打击、少量金属共鸣、
+紧张但不喧闹、渐进式张力、短句留白、纯器乐、96 BPM、4/4拍、D小调。
+
+可直接复制的英文提示词：
+Instrumental dark Chinese wuxia game soundtrack, intimate sword duel in a misty water courtyard at dusk, red maple leaves, cold restrained tension, guqin low plucked motifs, dry pipa ostinato, breathy xiao flute phrases, subtle low bowed strings, sparse tanggu drum accents and wooden percussion, delicate metallic resonance, D minor, 96 BPM, steady 4/4, a memorable understated four-note theme, patient opening, gradual rise in intensity, alternating tension and breathing space, elegant and dangerous, spacious arrangement, clear midrange for sword sound effects, controlled bass, restrained dynamics, natural acoustic timbres, a stable repeatable ending, 2 to 3 minutes, no vocals, no lyrics, no choir, no EDM drop, no trap hi-hats, no electric guitar, no triumphant brass, no combat sound effects.
+
+段落方向（可选，作为创作描述）：
+0:00–0:12：古琴与低弦，快速建立寒意，避免很长的空白前奏。
+0:12–0:55：琵琶短句与疏鼓，主旋律保持简短。
+0:55–1:25：加入低鼓和弓弦张力，箫声点到即止。
+1:25–1:55：稍减编制，给拼刀与弹反留空间。
+1:55以后：回到主句，结尾维持节奏与和声，方便人工制作循环。
+这些时间只作方向，生成结果不保证逐秒遵守。
+
+2. 可选标题曲：照夜 / A Lamp Against the Night
+
+中文关键词：夜色江湖、余烬与孤灯、悬疑、古琴、洞箫、极疏琵琶、低弦铺底、
+水墨留白、安静但不安、68 BPM、D小调、纯器乐。
+
+英文提示词：
+Instrumental Chinese wuxia title theme, a solitary lantern over dark still water, quiet mystery and unresolved fate, sparse guqin plucks, distant breathy xiao, occasional pipa harmonics, soft low bowed strings, D minor, 68 BPM, spacious pauses, a subtle four-note motif, warm lantern light against cold night air, restrained melancholy, intimate acoustic chamber sound, minimal percussion, gentle sustained ending, 90 to 120 seconds, no vocals, no lyrics, no choir, no big cinematic climax, no electronic dance beat, no sound effects.
+
+3. 可选胜利尾声：剑定寒江
+
+Instrumental restrained wuxia victory epilogue, the sword is lowered after an honorable duel, guqin and soft xiao, the same four-note theme, D minor resolving gently toward F major, sparse pipa harmonics, one soft low drum accent, relief with lingering sorrow, brief and dignified, 15 to 25 seconds, no vocals, no cheering, no heroic brass, no loud percussion finale.
+
+4. 可选失败尾声：再试锋芒
+
+Instrumental dark wuxia defeat epilogue, fading ripples in a cold courtyard, descending guqin notes, low bowed strings, a distant xiao breath, D minor, suspended unresolved final note, sorrowful but determined, very sparse arrangement, 12 to 20 seconds, no vocals, no choir, no horror jump scare, no loud impact.
+
+挑选标准：
+- 优先选刀剑交锋时仍能听清音效的版本；鼓点不宜始终铺满。
+- 主曲避免人声、尖亮长笛持续独奏、很长的静音前奏、频繁爆炸式高潮。
+- 单曲即可接入。标题和胜负曲均为可选，游戏已有独立胜负提示音。
+- 保留能取得的最高质量音频原文件；推荐 WAV，也可先给 MP3。
+- “可循环”是创作方向，不能保证生成文件天然无缝；接入时再裁切循环点、处理首尾。

@@ -1,12 +1,17 @@
 {
-  "capturedAt": "2026-12-03T19:34:00.393Z",
+  "checkedAt": "2026-12-03T19:57:21.277Z",
+  "captureModifiedAt": {
+    "title": "2026-12-03T19:53:27.633Z",
+    "gameplay": "2026-12-03T19:53:31.236Z"
+  },
+  "samplingMethod": "Source PNG sampled at screenshot pixel centers, centered ScaleAndCrop, sRGB decode + bilinear filtering + sRGB encode; original unfiltered patch retained for comparison. Tolerances unchanged: image 5, solid fill 3.",
   "titleResolution": [
-    1920,
-    929
+    1600,
+    900
   ],
   "gameplayResolution": [
-    1920,
-    929
+    1600,
+    900
   ],
   "bossRed": {
     "expected": [
@@ -15,12 +20,12 @@
       49
     ],
     "observed": [
-      203,
-      119,
-      121
+      152,
+      46,
+      49
     ],
-    "maxChannelError": 72,
-    "pass": false
+    "maxChannelError": 1,
+    "pass": true
   },
   "titleSamples": [
     {
@@ -28,99 +33,125 @@
         850,
         120
       ],
-      "original": [
+      "originalUnfilteredPatch": [
+        47,
+        51,
+        54
+      ],
+      "expectedFiltered": [
         47,
         51,
         54
       ],
       "captured": [
-        119,
-        124,
-        126
+        47,
+        51,
+        54
       ],
-      "maxChannelError": 73
+      "maxChannelError": 0
     },
     {
       "designPoint": [
         920,
         300
       ],
-      "original": [
+      "originalUnfilteredPatch": [
         65,
         70,
         74
       ],
-      "captured": [
-        139,
-        143,
-        147
+      "expectedFiltered": [
+        66,
+        70,
+        74
       ],
-      "maxChannelError": 74
+      "captured": [
+        66,
+        70,
+        74
+      ],
+      "maxChannelError": 0
     },
     {
       "designPoint": [
         1480,
         650
       ],
-      "original": [
+      "originalUnfilteredPatch": [
         100,
         102,
         100
       ],
-      "captured": [
-        165,
-        166,
-        165
+      "expectedFiltered": [
+        88,
+        90,
+        90
       ],
-      "maxChannelError": 65
+      "captured": [
+        88,
+        90,
+        90
+      ],
+      "maxChannelError": 0
     },
     {
       "designPoint": [
         1200,
         100
       ],
-      "original": [
+      "originalUnfilteredPatch": [
+        87,
+        94,
+        97
+      ],
+      "expectedFiltered": [
         87,
         94,
         97
       ],
       "captured": [
-        158,
-        163,
-        166
+        87,
+        94,
+        97
       ],
-      "maxChannelError": 71
+      "maxChannelError": 0
     },
     {
       "designPoint": [
         1720,
         850
       ],
-      "original": [
+      "originalUnfilteredPatch": [
         158,
         149,
         144
       ],
-      "captured": [
-        205,
-        200,
-        197
+      "expectedFiltered": [
+        162,
+        151,
+        144
       ],
-      "maxChannelError": 53
+      "captured": [
+        162,
+        151,
+        144
+      ],
+      "maxChannelError": 0
     }
   ],
-  "titleBackgroundPass": false,
-  "pillarbox": {
-    "expected": [
-      37,
-      40,
-      45
+  "titleBackgroundRegion": {
+    "designRect": [
+      768,
+      0,
+      1152,
+      960
     ],
-    "observed": [
-      106,
-      110,
-      117
-    ],
-    "pass": false
-  }
+    "physicalPixelStride": 2,
+    "pixelCount": 192000,
+    "maxChannelError": 1,
+    "meanChannelError": 0.036895833333333336,
+    "channelsOverTolerance": 0,
+    "pass": true
+  },
+  "titleBackgroundPass": true
 }

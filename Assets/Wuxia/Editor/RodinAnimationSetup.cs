@@ -12,16 +12,18 @@ namespace MidnightMusicRoom.EditorTools
         const string Combat = "Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/KayKit_Medium_Combat.fbx";
         const string Output = "Assets/Wuxia/Resources/Wuxia/Rodin/Animations";
 
+        [MenuItem("AFTERBEAT/Prepare Rodin Animations")]
         public static void Prepare()
         {
             Directory.CreateDirectory(Output);
             AssetDatabase.Refresh();
-            Copy(Standard, "Armature|Sword_Idle", "Idle", true);
+            Copy(Standard, "Armature|Idle_Loop", "Idle", true);
             Copy(Standard, "Armature|Jog_Fwd_Loop", "Walk", true);
             Copy(Combat, "Melee_1H_Attack_Slice_Horizontal", "Light", false);
-            Copy(Combat, "Melee_1H_Attack_Chop", "Heavy", false);
+            Copy(Combat, "Melee_1H_Attack_Slice_Diagonal", "Heavy", false);
             Copy(Combat, "Melee_1H_Attack_Stab", "Thrust", false);
             Copy(Combat, "Melee_Blocking", "Guard", true);
+            Copy(Combat, "Melee_Block_Hit", "Parry", false);
             Copy(Standard, "Armature|Roll", "Dodge", false);
             Copy(Standard, "Armature|Hit_Chest", "Hurt", false);
             Copy(Standard, "Armature|Death01", "Death", false);
@@ -50,7 +52,7 @@ namespace MidnightMusicRoom.EditorTools
             EditorUtility.SetDirty(copy);
         }
         // Quaternius UAL1 exports its Humanoid body facing -Z; the duel uses +Z.
-        static void RotateRootForward(AnimationClip clip)
+        internal static void RotateRootForward(AnimationClip clip)
         {
             AnimationCurve Curve(string property) => AnimationUtility.GetEditorCurve(clip,
                 EditorCurveBinding.FloatCurve("", typeof(Animator), property));

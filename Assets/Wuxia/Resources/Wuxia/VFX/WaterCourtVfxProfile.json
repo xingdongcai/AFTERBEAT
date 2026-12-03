@@ -1,0 +1,37 @@
+{
+  "artDirection": "Water-court sword duel: restrained 3D wuxia, paper-white steel, sparse warm-gold contact sparks, cinnabar unblockable warning.",
+  "lightRibbonLifetime": 0.115,
+  "heavyRibbonLifetime": 0.15,
+  "thrustRibbonLifetime": 0.09,
+  "ribbonOpacity": 0.37,
+  "heavyRibbonOpacity": 0.48,
+  "ribbonIntensity": 1.15,
+  "inkBreakup": 0.72,
+  "sparkIntensity": 1.65,
+  "contactIntensity": 1.8,
+  "telegraphStartOpacity": 0.34,
+  "blockableEndOpacity": 0.56,
+  "unblockableEndOpacity": 0.64,
+  "ambientLeafIntervalMin": 1.8,
+  "ambientLeafIntervalMax": 3.3,
+  "fixedPoolBudget": {
+    "bladeChannels": 2,
+    "samplesPerBlade": 36,
+    "steelSparks": 256,
+    "waterDroplets": 256,
+    "stoneDust": 96,
+    "mapleLeaves": 32,
+    "inkFragments": 96,
+    "ripples": 24,
+    "contactFlashes": 16
+  },
+  "palette": {
+    "ink": "#25282D",
+    "paper": "#D9D5CB",
+    "fog": "#A7ADB0",
+    "cinnabar": "#982F31",
+    "gold": "#D99A4B",
+    "waterHighlight": "#A7BBC0"
+  },
+  "budgetNote": "Pool budgets and palette are recorded for review; timing, opacity, intensity and leaf intervals above are loaded at runtime. Gameplay ranges and damage timings remain authoritative inputs."
+}

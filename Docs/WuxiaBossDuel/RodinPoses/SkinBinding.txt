@@ -1,0 +1,32 @@
+Hero grip=(-0.4982, 1.3202, -0.3534)
+RightUpperArm bone=RightArm entity=27323:768 world=(-0.1425, 1.3305, -0.3037)
+  weighted center available=True world=(-0.2105, 1.3493, -0.2520)
+  renderer=Mesh_0 identical bone index=26 affected=2043 dominant=1464 totalWeight=1518.063
+RightLowerArm bone=RightForeArm entity=27321:768 world=(-0.2924, 1.3273, -0.1970)
+  weighted center available=True world=(-0.3800, 1.3104, -0.2503)
+  renderer=Mesh_0 identical bone index=27 affected=1238 dominant=814 totalWeight=859.713
+RightHand bone=RightHand entity=27295:768 world=(-0.4789, 1.3238, -0.3304)
+  weighted center available=True world=(-0.4985, 1.3204, -0.3529)
+  renderer=Mesh_0 identical bone index=28 affected=521 dominant=272 totalWeight=277.335
+RightIndexProximal bone=RightHandIndex1 entity=27293:768 world=(-0.5903, 1.3049, -0.3619)
+  weighted center available=True world=(-0.5889, 1.3044, -0.3628)
+  renderer=Mesh_0 identical bone index=32 affected=140 dominant=53 totalWeight=63.740
+RightLittleProximal bone=RightHandPinky1 entity=27305:768 world=(-0.5389, 1.3094, -0.4078)
+  weighted center available=True world=(-0.5379, 1.3051, -0.4091)
+  renderer=Mesh_0 identical bone index=41 affected=105 dominant=45 totalWeight=54.238
+Boss grip=(-0.4526, 1.3337, -0.3543)
+RightUpperArm bone=RightArm entity=27235:1280 world=(-0.0857, 1.3457, -0.3061)
+  weighted center available=True world=(-0.1649, 1.3471, -0.2567)
+  renderer=Mesh_0 identical bone index=26 affected=2145 dominant=966 totalWeight=1089.159
+RightLowerArm bone=RightForeArm entity=27254:1280 world=(-0.2413, 1.3437, -0.1893)
+  weighted center available=True world=(-0.3100, 1.3415, -0.2325)
+  renderer=Mesh_0 identical bone index=27 affected=1030 dominant=444 totalWeight=481.918
+RightHand bone=RightHand entity=27276:1280 world=(-0.4206, 1.3371, -0.3180)
+  weighted center available=True world=(-0.4520, 1.3340, -0.3545)
+  renderer=Mesh_0 identical bone index=28 affected=187 dominant=71 totalWeight=84.074
+RightIndexProximal bone=RightHandIndex1 entity=27274:1280 world=(-0.5314, 1.3177, -0.3467)
+  weighted center available=True world=(-0.5310, 1.3234, -0.3474)
+  renderer=Mesh_0 identical bone index=32 affected=42 dominant=10 totalWeight=16.335
+RightLittleProximal bone=RightHandPinky1 entity=27262:1280 world=(-0.4880, 1.3205, -0.3972)
+  weighted center available=True world=(-0.4860, 1.3234, -0.3984)
+  renderer=Mesh_0 identical bone index=41 affected=51 dominant=12 totalWeight=19.038
