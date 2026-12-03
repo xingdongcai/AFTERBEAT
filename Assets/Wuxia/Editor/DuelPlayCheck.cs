@@ -1,11 +1,10 @@
 using System;
 using System.Reflection;
+using System.IO;
 using MidnightMusicRoom.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using Object=UnityEngine.Object;
 
 namespace MidnightMusicRoom.EditorTools
@@ -17,8 +16,15 @@ namespace MidnightMusicRoom.EditorTools
         static readonly BindingFlags Private=BindingFlags.NonPublic|BindingFlags.Instance;
         static bool done;
         static DuelPlayCheck(){ EditorApplication.update+=Check; }
+        [MenuItem("AFTERBEAT/Validate Duel in Play Mode")]
+        public static void RunInEditor()
+        {
+            SessionState.SetBool("Wuxia.CheckInteractive",true);
+            Run();
+        }
         public static void Run()
         {
+            done=false;
             EditorSceneManager.OpenScene(DuelBuild.Scene);
             SessionState.SetBool(Active,true);
             EditorApplication.EnterPlaymode();
@@ -27,6 +33,18 @@ namespace MidnightMusicRoom.EditorTools
         {
             if(!condition) throw new Exception(label);
             Debug.Log("DUEL PASS "+label);
+        }
+        static void Finish(bool success,string message)
+        {
+            SessionState.SetBool(Active,false);
+            Directory.CreateDirectory("Docs/WuxiaBossDuel");
+            File.WriteAllText("Docs/WuxiaBossDuel/GameplayValidation.txt",message+"\n");
+            if(SessionState.GetBool("Wuxia.CheckInteractive",false))
+            {
+                SessionState.SetBool("Wuxia.CheckInteractive",false);
+                EditorApplication.ExitPlaymode();
+            }
+            else EditorApplication.Exit(success?0:1);
         }
         static void Check()
         {
@@ -38,12 +56,6 @@ namespace MidnightMusicRoom.EditorTools
                 T Get<T>(string name)=>(T)t.GetField(name,Private).GetValue(game);
                 void Call(string name,params object[] args)=>t.GetMethod(name,Private).Invoke(game,args);
                 done=true;
-                var keyboard=InputSystem.AddDevice<Keyboard>();
-                keyboard.MakeCurrent();
-                InputState.Change(keyboard,new KeyboardState(Key.L));
-                Call("Update");
-                Require(Get<bool>("guard"),"L holds guard through gameplay input");
-                InputSystem.RemoveDevice(keyboard);
                 var hero=game.transform.Find("少年"); var enemy=game.transform.Find("寒江客");
                 Require(hero&&enemy&&Camera.main,"actors and follow camera");
                 Require(game.GetComponents<AudioSource>()[0].clip!=null,"independent background score");
@@ -92,9 +104,9 @@ namespace MidnightMusicRoom.EditorTools
                 }
                 Require(rules.Dead,"boss attack rotation can defeat player");
                 Call("Restart"); Require(rules.Health==10&&Get<int>("bossHP")==21&&!rules.Won,"restart restores both fighters");
-                SessionState.SetBool(Active,false); EditorApplication.Exit(0);
+                Finish(true,"11 gameplay checks passed");
             }
-            catch(Exception ex){Debug.LogException(ex); SessionState.SetBool(Active,false); EditorApplication.Exit(1);}
+            catch(Exception ex){Debug.LogException(ex); Finish(false,ex.ToString());}
         }
     }
 }

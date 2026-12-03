@@ -1,0 +1,1 @@
+PASS Hero and Boss Humanoid avatars, mapped arms and legs, nine retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.

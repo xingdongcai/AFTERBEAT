@@ -1,0 +1,12 @@
+Maple bounds center=(0.000, 2.900, 0.000) size=(8.572, 5.800, 7.625)
+  model shader=Universal Render Pipeline/Lit emission=False
+Lantern bounds center=(0.000, 1.000, 0.000) size=(1.117, 2.000, 0.968)
+  model shader=Universal Render Pipeline/Lit emission=True
+Flag bounds center=(0.000, 1.900, 0.000) size=(1.840, 3.800, 0.835)
+  model shader=Universal Render Pipeline/Lit emission=False
+Rocks bounds center=(0.000, 1.100, 0.000) size=(4.875, 2.200, 4.528)
+  model shader=Universal Render Pipeline/Lit emission=False
+Steps bounds center=(0.000, 0.325, 0.000) size=(2.226, 0.650, 2.252)
+  model shader=Universal Render Pipeline/Lit emission=False
+Sword bounds center=(0.000, 0.370, 0.000) size=(0.163, 1.060, 0.071)
+  model shader=Universal Render Pipeline/Lit emission=False

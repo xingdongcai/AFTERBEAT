@@ -101,6 +101,7 @@ namespace MidnightMusicRoom
                 attackTime=Mathf.Max(0,attackTime-dt);
                 float phase=1-attackTime/attackLength;
                 swing=Mathf.Sin(phase*Mathf.PI*2);
+                hero.SetAction(heavy?DuelAction.Heavy:DuelAction.Light,phase);
                 if(!contact&&phase>=.48f)
                 {
                     contact=true;
@@ -139,6 +140,7 @@ namespace MidnightMusicRoom
                     break;
                 case BossState.Windup:
                     swing=Mathf.Clamp01(1-stateTime/Windups[moveIndex]);
+                    enemy.SetAction(BossAction(),swing*.48f);
                     if(moveIndex==1&&stateTime<.25f)
                     {
                         float travelTime=Mathf.Clamp(stateTime+dt,0,.25f)-Mathf.Clamp(stateTime,0,.25f);
@@ -161,11 +163,14 @@ namespace MidnightMusicRoom
                     break;
                 case BossState.Recovery:
                     swing=-Mathf.Clamp01(stateTime);
+                    float recovery=moveIndex==2?1.55f:.93f;
+                    enemy.SetAction(BossAction(),Mathf.Lerp(.48f,1,1-Mathf.Clamp01(stateTime/recovery)));
                     if(stateTime<=0){moveIndex=(moveIndex+1)%3;state=BossState.Approach;}
                     break;
             }
             enemy.Pose(stride,swing,0,0,0);
         }
+        DuelAction BossAction() => moveIndex==2?DuelAction.Heavy:moveIndex==1?DuelAction.Thrust:DuelAction.Light;
         void Signal(string message,int cue){feedback=message; feedbackTime=.47f; Sound(cue);}
     }
 }

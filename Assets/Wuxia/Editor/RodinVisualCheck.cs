@@ -1,0 +1,161 @@
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace MidnightMusicRoom.EditorTools
+{
+    public static class RodinVisualCheck
+    {
+        const BindingFlags Internal = BindingFlags.Instance | BindingFlags.NonPublic;
+        [MenuItem("AFTERBEAT/Validate Rodin Character Poses")]
+        public static void Run()
+        {
+            string output = Path.GetFullPath("Docs/WuxiaBossDuel/RodinPoses");
+            Directory.CreateDirectory(output);
+            File.Delete(Path.Combine(output, "Validation.txt"));
+            foreach (var diagnostic in Directory.GetFiles(output, "*_Diagnostic.png")) File.Delete(diagnostic);
+            var scene = EditorSceneManager.NewPreviewScene();
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            SceneManager.MoveGameObjectToScene(floor, scene);
+            floor.transform.position = new Vector3(0, -.005f, 0);
+            floor.transform.localScale = Vector3.one * .5f;
+            var floorMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            floorMaterial.SetColor("_BaseColor", new Color(.21f, .23f, .25f));
+            floor.GetComponent<Renderer>().sharedMaterial = floorMaterial;
+            try
+            {
+                Exception failure = null;
+                foreach (string role in new[] { "Hero", "Boss" })
+                {
+                    try { Validate(scene, role, output); }
+                    catch (Exception exception) { Debug.LogException(exception); failure = exception; }
+                }
+                if (failure != null) throw failure;
+                Debug.Log("RODIN PASS both Humanoid avatars and nine animated poses, swords follow hands.");
+                File.WriteAllText(Path.Combine(output, "Validation.txt"), "PASS Hero and Boss Humanoid avatars, mapped arms and legs, nine retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.\n");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); Object.DestroyImmediate(floorMaterial); }
+        }
+
+        static void Require(bool condition, string message)
+        {
+            if (!condition) throw new InvalidOperationException(message);
+        }
+
+        static void Validate(Scene scene, string role, string output)
+        {
+            var prefab = Resources.Load<GameObject>("Wuxia/Rodin/" + role + "/" + role);
+            Require(prefab, role + " prefab missing");
+            var actor = new GameObject(role + " visual verification");
+            SceneManager.MoveGameObjectToScene(actor, scene);
+            var type = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.RodinFighterVisual");
+            var actionType = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.DuelAction");
+            var visual = actor.AddComponent(type);
+            type.GetMethod("Initialize", Internal).Invoke(visual, new object[] { prefab, actor.transform });
+            var animator = actor.GetComponentInChildren<Animator>();
+            Require(animator && animator.avatar.isHuman && animator.avatar.isValid, role + " Avatar invalid");
+            foreach (var bone in new[] { HumanBodyBones.Hips, HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm,
+                         HumanBodyBones.LeftLowerArm, HumanBodyBones.RightLowerArm, HumanBodyBones.LeftUpperLeg,
+                         HumanBodyBones.RightUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg,
+                         HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.RightHand })
+                Require(animator.GetBoneTransform(bone), role + " missing bone " + bone);
+            var hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            var grip = hand.Find("SwordGrip");
+            Require(grip && grip.childCount > 0, role + " independent sword absent");
+            Vector3 gripPosition = grip.localPosition;
+            var renderers = actor.GetComponentsInChildren<Renderer>();
+            foreach (var renderer in renderers)
+            foreach (var material in renderer.sharedMaterials)
+                Require(material && material.shader && material.shader.isSupported, role + " unsupported material");
+            var cameraObject = new GameObject("Rodin review camera");
+            SceneManager.MoveGameObjectToScene(cameraObject, scene);
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.scene = scene;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(.15f, .17f, .19f);
+            camera.transform.position = new Vector3(2.7f, 1.8f, 3.6f);
+            camera.transform.LookAt(new Vector3(0, .95f, 0));
+            camera.fieldOfView = 34;
+            var lightObject = new GameObject("Rodin review light");
+            SceneManager.MoveGameObjectToScene(lightObject, scene);
+            var light = lightObject.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 2;
+            light.shadows = LightShadows.Soft;
+            light.transform.rotation = Quaternion.Euler(35, -35, 0);
+            var target = new RenderTexture(768, 768, 24);
+            camera.targetTexture = target;
+            var previous = RenderTexture.active;
+            float idleGround = 0;
+            try
+            {
+                actor.SetActive(false);
+                var reference = Object.Instantiate(prefab);
+                SceneManager.MoveGameObjectToScene(reference, scene);
+                var cameraPosition = camera.transform.position;
+                var cameraRotation = camera.transform.rotation;
+                foreach (int side in new[] { 1, -1 })
+                {
+                    camera.transform.position = new Vector3(0, 1.1f, side * 4.2f);
+                    camera.transform.LookAt(new Vector3(0, 1.0f, 0));
+                    Capture(camera, target, Path.Combine(output, role + (side == 1 ? "_RestFront.png" : "_RestBack.png")));
+                }
+                Object.DestroyImmediate(reference);
+                actor.SetActive(true);
+                camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
+                foreach (string action in new[] { "Idle", "Walk", "Light", "Heavy", "Thrust", "Guard", "Dodge", "Hurt", "Death" })
+                {
+                    object kind = Enum.Parse(actionType, action);
+                    var sample = type.GetMethod("SamplePose", Internal);
+                    sample.Invoke(visual, new object[] { kind, .05f });
+                    var firstHand = hand.position;
+                    var firstFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
+                    sample.Invoke(visual, new object[] { kind, action == "Death" ? .95f : .5f });
+                    Require(grip.parent == hand && (grip.localPosition - gripPosition).sqrMagnitude < .0001f, role + " sword detached in " + action);
+                    var bounds = renderers[0].bounds;
+                    foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                    float minimumY = float.PositiveInfinity;
+                    foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>())
+                    {
+                        var baked = new Mesh(); skin.BakeMesh(baked, false);
+                        foreach (var vertex in baked.vertices)
+                            minimumY = Mathf.Min(minimumY, (skin.transform.position + skin.transform.rotation * vertex).y);
+                        Object.DestroyImmediate(baked);
+                    }
+                    Debug.Log("RODIN POSE " + role + " " + action + " soleMin=" + minimumY + " rendererMin=" + bounds.min.y + " LFoot=" + animator.GetBoneTransform(HumanBodyBones.LeftFoot).position + " RFoot=" + animator.GetBoneTransform(HumanBodyBones.RightFoot).position);
+                    Capture(camera, target, Path.Combine(output, role + "_" + action + ".png"));
+                    if (action == "Idle") idleGround = minimumY;
+                    Require(!float.IsNaN(bounds.size.x) && bounds.size.magnitude < 8, role + " exploded skin in " + action);
+                    if (action == "Walk" || action == "Light" || action == "Heavy" || action == "Death")
+                        Require(Vector3.Distance(firstHand, hand.position) + Vector3.Distance(firstFoot, animator.GetBoneTransform(HumanBodyBones.LeftFoot).position) > .005f,
+                            role + " pose did not animate in " + action);
+                }
+                Require(idleGround > -.08f && idleGround < .08f, role + " idle feet off ground " + idleGround);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                camera.targetTexture = null;
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(cameraObject);
+                Object.DestroyImmediate(lightObject);
+                Object.DestroyImmediate(actor);
+            }
+        }
+        static void Capture(Camera camera, RenderTexture target, string path)
+        {
+            camera.Render();
+            RenderTexture.active = target;
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+            pixels.Apply();
+            File.WriteAllBytes(path, pixels.EncodeToPNG());
+            Object.DestroyImmediate(pixels);
+        }
+    }
+}

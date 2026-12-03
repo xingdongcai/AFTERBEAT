@@ -1,0 +1,68 @@
+{
+  "generator": "Hyper3D Rodin Gen-2.5-Medium",
+  "geometry": "Quad, FBX",
+  "character_polygons": 18000,
+  "prop_polygons": 8000,
+  "maple_polygons": 18000,
+  "reference_document": "指南.docx, word/media/image2.png and image3.png",
+  "assets": {
+    "Boss": {
+      "generation_id": "05143984-7c31-4a05-a1bb-deb99e9ec63d"
+    },
+    "Lantern": {
+      "generation_id": "13812e17-31e0-4aa8-887e-3ef70c0d60c2"
+    },
+    "HeroRig": {
+      "generation_id": "c99a2dfa-cc66-4d49-aad8-61ac0cd75976"
+    },
+    "BossRig": {
+      "generation_id": "ddef556c-8efe-498e-a097-ab15245c1c08"
+    },
+    "Rocks": {
+      "generation_id": "af727a95-06bd-4370-bcf4-1097bc61263e"
+    },
+    "Sword": {
+      "generation_id": "a7c74180-a54c-4585-b44b-1a834f843d47"
+    },
+    "Steps": {
+      "generation_id": "06f916cc-3ac3-40a3-a2bd-5ba3f2a027c5"
+    },
+    "Maple": {
+      "generation_id": "21c8506a-1da5-47da-9d86-f67453e5bd8d"
+    },
+    "Flag": {
+      "generation_id": "1fd86f40-d214-4b74-b8b9-a63db407cfab"
+    },
+    "Hero": {
+      "generation_id": "9ac996e7-758f-496d-b199-bcb4e89f4221"
+    },
+    "HeroParts": {
+      "generation_id": "a0b04cbb-1d02-4ebb-ba07-8e94c304287a"
+    },
+    "BossParts": {
+      "generation_id": "98c2d6ef-2a1d-4d5e-940c-661dde3e27e8"
+    },
+    "BossBodyRig": {
+      "generation_id": "c17ca8de-577e-4b7d-a9b8-fc27b6fba192"
+    },
+    "HeroBodyRig": {
+      "generation_id": "94749a33-5311-47ca-aef1-65dfc050a5cb"
+    }
+  },
+  "body_selection": {
+    "Hero": [
+      "root.0"
+    ],
+    "Boss": [
+      "root.1",
+      "root.2",
+      "root.3"
+    ]
+  },
+  "reference_adjustments": {
+    "Maple": "Rodin generated the trunk and roots. Lightweight individual 3D maple leaves added in Unity per guide.",
+    "Flag": "Generated reference-faithful readable 剑 retained."
+  },
+  "credits_used": 7,
+  "credits_remaining": 48
+}
