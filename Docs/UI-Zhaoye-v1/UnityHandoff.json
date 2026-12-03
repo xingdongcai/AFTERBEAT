@@ -1,0 +1,91 @@
+{
+  "status": "UI complete, host integration connected, waiting for coordinated Unity Play validation",
+  "owner": "设计游戏 UI 与世界观",
+  "gameTitle": "照夜",
+  "chapter": "序章 · 水庭问剑",
+  "heroDisplayName": "沈照",
+  "bossDisplayName": "寒江客",
+  "uiClass": "MidnightMusicRoom.WuxiaGameUi",
+  "ownedPaths": [
+    "Assets/Wuxia/WuxiaGameUi.cs",
+    "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye",
+    "Assets/Wuxia/Editor/ZhaoyeUiImport.cs",
+    "Docs/UI-Zhaoye-v1"
+  ],
+  "initializeSignature": "public void Initialize(Action startDuel, Action<bool> setPaused, Action returnToTitle, Action restartDuel, Func<WuxiaUiSnapshot> readSnapshot, Action<string> playUiCue = null, Func<string,string> readBinding = null, Func<WuxiaUiVolumes> getVolumes = null, Action<WuxiaUiVolumes> setVolumes = null)",
+  "snapshot": {
+    "type": "MidnightMusicRoom.WuxiaUiSnapshot",
+    "fields": [
+      "int health",
+      "int maxHealth",
+      "int bossHealth",
+      "int bossMaxHealth",
+      "bool won",
+      "bool dead",
+      "bool bossTelegraph",
+      "bool bossUnblockable",
+      "string bossMoveName",
+      "string transientFeedback",
+      "float feedbackRemaining"
+    ]
+  },
+  "publicApi": [
+    "bool BlocksGameplay { get; }",
+    "bool AcceptsGameplayInput { get; }",
+    "WuxiaUiScreen ScreenState { get; }",
+    "void ShowTitle()",
+    "void ShowPlaying()",
+    "void ShowPause()",
+    "void ShowControls()",
+    "void ShowSettings()"
+  ],
+  "uiCueStrings": [
+    "navigate",
+    "confirm",
+    "back",
+    "pause",
+    "resume"
+  ],
+  "integration": [
+    "主控制器 Start 中在角色、相机和音频初始化完成后 AddComponent<WuxiaGameUi>()，调用 Initialize。Initialize 默认进入 Title 并回调 setPaused(true)。",
+    "把现有 OnGUI HUD 关闭；新 UI 读取快照并绘制 HUD、危提示、反馈及胜负面板。",
+    "主控制器 Update 最前面判断 ui != null && !ui.AcceptsGameplayInput 则 return。UI 使用 DefaultExecutionOrder(-100)，并屏蔽每次屏幕切换当帧，防止点击菜单透传攻击。",
+    "startDuel / restartDuel 回调重置战斗；UI 随后进入 Playing 并调用 setPaused(false)。",
+    "setPaused 回调由主控制器负责 Time.timeScale、音频暂停、动画和相机门禁。UI 不直接改 timeScale，避免与主流程争抢。",
+    "returnToTitle 回调清理本场状态或仅保持暂停；UI 随后进入 Title 并保持 setPaused(true)。再次开始一定回调 startDuel 重置。",
+    "UI 战斗态检测 won/dead，进入对应结果页。UI 调用 setPaused(true)，主控制器在结果页只门禁输入、不冻结 timeScale，以完成死亡动画和收尾音效。结果页提供重新挑战和返回标题。",
+    "暂停四项：返回游戏、操作指南、音量设置、返回标题。返回标题有确认框，默认选中取消；Esc 逐级返回。",
+    "音效由 playUiCue 字符串回调映射至 WuxiaAudio。UI 不建立额外 AudioListener 或直接依赖音效实现。",
+    "只有 title-background 用于运行时标题屏；court-concept-background 只用于平面稿，严禁作为运行时战斗场景背景。暂停时保留实际相机画面并罩暗。",
+    "标题包含开始游戏、操作指南、江湖旧事、退出游戏；退出需确认。Editor 停止 Play；Player 调用 Application.Quit。",
+    "音量由 getVolumes / setVolumes 实时读写；主控制器持有持久化策略。",
+    "UI 方向键/Enter 和鼠标可操作；手柄 D-pad / South 确认 / East 返回 / Start 暂停。"
+  ],
+  "verification": {
+    "flatScreens": "11 screens exported at 1920x1080, manually inspected overview and detailed controls/pause/settings",
+    "localPreview": "mouse and keyboard/ESC navigation pass, 0 page errors",
+    "isolatedCSharpCompile": "PASS: Unity 6000.6.12f1 Managed DLLs + Unity.InputSystem.dll, 0 warnings, 0 errors",
+    "unityCompilation": "main thread owns Editor import and integrated Play/Build validation",
+    "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed"
+  },
+  "volumes": {
+    "type": "WuxiaUiVolumes",
+    "fields": [
+      "float master",
+      "float effects",
+      "float music",
+      "float ambience",
+      "float ui"
+    ],
+    "defaults": "All multipliers 1.0; WuxiaAudioProfile supplies authored mix; host persists PlayerPrefs"
+  },
+  "bindingActionIds": [
+    "move",
+    "light",
+    "heavy",
+    "guard",
+    "dodge",
+    "pause",
+    "restart"
+  ]
+}

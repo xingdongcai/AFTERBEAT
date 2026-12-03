@@ -1,0 +1,36 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "screens": [
+    "title",
+    "combat",
+    "pause",
+    "controls",
+    "confirm",
+    "world",
+    "kit",
+    "settings",
+    "quit",
+    "victory",
+    "defeat"
+  ],
+  "checks": [
+    "title start → combat",
+    "Esc combat → pause",
+    "guide → Esc returns origin",
+    "confirm default cancel",
+    "Esc confirmation → pause",
+    "return title → title",
+    "title guide returns title",
+    "story Esc returns title",
+    "Enter activates selected button",
+    "settings Esc returns pause",
+    "quit Esc returns title"
+  ],
+  "pageErrors": [],
+  "uiAssets": "20 PNG assets match manifest sizes and preserve alpha",
+  "csharp": "isolated Unity-reference build passed: 0 warnings, 0 errors",
+  "manualReview": "All eleven flat screens visually inspected; Chinese glyphs, safe insets, menu layouts and control text checked"
+}

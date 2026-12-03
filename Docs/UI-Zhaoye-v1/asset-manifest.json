@@ -1,0 +1,364 @@
+{
+  "version": "1.0",
+  "designResolution": [
+    1920,
+    1080
+  ],
+  "safeInsets": [
+    96,
+    54,
+    96,
+    54
+  ],
+  "spriteImport": {
+    "textureType": "Sprite (2D and UI)",
+    "sRGB": true,
+    "alphaIsTransparency": true,
+    "mipMaps": false,
+    "filter": "Bilinear",
+    "compression": "None for text/logo; normal for panels",
+    "pixelsPerUnit": 100
+  },
+  "assets": [
+    {
+      "id": "icon-light",
+      "svg": "assets/icon-light.svg",
+      "png": "assets/icon-light.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-light",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon-heavy",
+      "svg": "assets/icon-heavy.svg",
+      "png": "assets/icon-heavy.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-heavy",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon-guard",
+      "svg": "assets/icon-guard.svg",
+      "png": "assets/icon-guard.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-guard",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon-dodge",
+      "svg": "assets/icon-dodge.svg",
+      "png": "assets/icon-dodge.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-dodge",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon-sword",
+      "svg": "assets/icon-sword.svg",
+      "png": "assets/icon-sword.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-sword",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "icon-warning",
+      "svg": "assets/icon-warning.svg",
+      "png": "assets/icon-warning.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "purpose": "icon-warning",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sword-seal",
+      "svg": "assets/sword-seal.svg",
+      "png": "assets/sword-seal.png",
+      "size": [
+        96,
+        96
+      ],
+      "alpha": true,
+      "purpose": "玩家剑印",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "menu-default",
+      "svg": "assets/menu-default.svg",
+      "png": "assets/menu-default.png",
+      "size": [
+        480,
+        78
+      ],
+      "alpha": true,
+      "purpose": "菜单 default",
+      "unityBorder": [
+        32,
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "id": "menu-focus",
+      "svg": "assets/menu-focus.svg",
+      "png": "assets/menu-focus.png",
+      "size": [
+        480,
+        78
+      ],
+      "alpha": true,
+      "purpose": "菜单 focus",
+      "unityBorder": [
+        32,
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "id": "menu-pressed",
+      "svg": "assets/menu-pressed.svg",
+      "png": "assets/menu-pressed.png",
+      "size": [
+        480,
+        78
+      ],
+      "alpha": true,
+      "purpose": "菜单 pressed",
+      "unityBorder": [
+        32,
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "id": "menu-disabled",
+      "svg": "assets/menu-disabled.svg",
+      "png": "assets/menu-disabled.png",
+      "size": [
+        480,
+        78
+      ],
+      "alpha": true,
+      "purpose": "菜单 disabled",
+      "unityBorder": [
+        32,
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "id": "divider",
+      "svg": "assets/divider.svg",
+      "png": "assets/divider.png",
+      "size": [
+        720,
+        20
+      ],
+      "alpha": true,
+      "purpose": "细金分隔线",
+      "unityBorder": [
+        12,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "health-frame",
+      "svg": "assets/health-frame.svg",
+      "png": "assets/health-frame.png",
+      "size": [
+        480,
+        28
+      ],
+      "alpha": true,
+      "purpose": "血条外框",
+      "unityBorder": [
+        12,
+        8,
+        20,
+        8
+      ]
+    },
+    {
+      "id": "boss-frame",
+      "svg": "assets/boss-frame.svg",
+      "png": "assets/boss-frame.png",
+      "size": [
+        720,
+        28
+      ],
+      "alpha": true,
+      "purpose": "血条外框",
+      "unityBorder": [
+        12,
+        8,
+        20,
+        8
+      ]
+    },
+    {
+      "id": "health-fill",
+      "svg": "assets/health-fill.svg",
+      "png": "assets/health-fill.png",
+      "size": [
+        8,
+        8
+      ],
+      "alpha": true,
+      "purpose": "运行时水平裁切的填充",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "boss-fill",
+      "svg": "assets/boss-fill.svg",
+      "png": "assets/boss-fill.png",
+      "size": [
+        8,
+        8
+      ],
+      "alpha": true,
+      "purpose": "运行时水平裁切的填充",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gold-fill",
+      "svg": "assets/gold-fill.svg",
+      "png": "assets/gold-fill.png",
+      "size": [
+        8,
+        8
+      ],
+      "alpha": true,
+      "purpose": "运行时水平裁切的填充",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "panel-dark",
+      "svg": "assets/panel-dark.svg",
+      "png": "assets/panel-dark.png",
+      "size": [
+        128,
+        128
+      ],
+      "alpha": true,
+      "purpose": "通用面板九宫格",
+      "unityBorder": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "keycap",
+      "svg": "assets/keycap.svg",
+      "png": "assets/keycap.png",
+      "size": [
+        80,
+        56
+      ],
+      "alpha": true,
+      "purpose": "按键框；文字由 TMP 绘制",
+      "unityBorder": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "logo-zhaoye",
+      "svg": "assets/logo-zhaoye.svg",
+      "png": "assets/logo-zhaoye.png",
+      "size": [
+        460,
+        260
+      ],
+      "alpha": true,
+      "purpose": "标题照夜；字形已轮廓化",
+      "unityBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
