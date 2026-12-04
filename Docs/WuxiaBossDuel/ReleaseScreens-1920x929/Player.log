@@ -1,0 +1,52 @@
+Mono path[0] = '/Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M4 (high power)
+Metal devices available: 1
+0: Apple M4 (high power)
+Using device Apple M4 (high power)
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Initializing Metal device caps: Apple M4
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Metal RecreateSurface[0xb56ef4180]: surface size 1920x929
+UnloadTime: 0.595000 ms
+[Wuxia Water] Reflection capture started: id=3, previousRealtime=False, temporaryRealtime=True
+[Wuxia Water] Reflection capture complete: texture=128px, mode=Custom, textureRetained=True, realtimeRestored=False, bounds=Center: (31.00, -1.70, 23.00), Extents: (120.00, 16.00, 120.00), boxProjection=False
+[Wuxia Water] MIT_终庭浅水: shader=UberStylizedWater, supported=True, queue=3000, probes=1, normal=True, refraction=True, shoreFade=1, fresnel=2.1
+[Wuxia Water] MIT_远处水面_不可行走: shader=UberStylizedWater, supported=True, queue=3000, probes=1, normal=True, refraction=True, shoreFade=1, fresnel=3
+WUXIA_CAPTURE_COMPLETE /Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens
+Thread 0x16ef27000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16dccf000 may have been prematurely finalized
+Thread 0x16dbb7000 may have been prematurely finalized
+Thread 0x16dc43000 may have been prematurely finalized
+Thread 0x16dd5b000 may have been prematurely finalized
+Thread 0x16dde7000 may have been prematurely finalized
+Thread 0x16de73000 may have been prematurely finalized
+Thread 0x16deff000 may have been prematurely finalized
+Thread 0x16df8b000 may have been prematurely finalized
+Thread 0x16e017000 may have been prematurely finalized
+CodeReloadManager destroyed

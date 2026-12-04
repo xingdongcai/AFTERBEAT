@@ -1,0 +1,152 @@
+{
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T06:54:53.763529+00:00",
+  "status": "V1.4 1600x900 PASS: prior 12-screen layout/last-glyph/hint review + fresh Color-to-Vector fix pixel validation and Title/Pause/Defeat visual review",
+  "captureDirectory": "Docs/WuxiaBossDuel/ReleaseScreens",
+  "resolution": [
+    1600,
+    900
+  ],
+  "captures": {
+    "Title": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Title.png",
+      "sha256": "9adefe7435e070b4e3eb5dd5d909de8f144212810ee86da6cc092cec1237364d",
+      "modifiedUtc": "2026-12-04T06:41:15.834733+00:00",
+      "visualReview": "Logo and four menu labels complete, keycaps fit; ink selection has no glow. Dynamic menu color needs the isolated transfer fix."
+    },
+    "Exploration": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Exploration.png",
+      "sha256": "bdb02eeb77b72b23cc5498de2964a470f8af2978d592989dd3d8bcaf3b70950f",
+      "modifiedUtc": "2026-12-04T06:41:16.927028+00:00",
+      "visualReview": "Enemy health bar hidden; current objective displayed in left-bottom ink patch; health and action labels complete."
+    },
+    "Gameplay": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Gameplay.png",
+      "sha256": "65e8f48463f51d06c0feeb1c8dac40dd5fcded1fa58054a697ec725cd599af74",
+      "modifiedUtc": "2026-12-04T06:41:20.298886+00:00",
+      "visualReview": "Current enemy name and health visible; objective matches encounter, telegraph label intact; bottom action bindings complete."
+    },
+    "Pause": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Pause.png",
+      "sha256": "079028cef56e25f5a37bbed340249483aeaaf7b04cb53c771e50e9ae6c8aa557",
+      "modifiedUtc": "2026-12-04T06:41:20.917905+00:00",
+      "visualReview": "Heading and last glyphs complete; selected action/subtitle/confirm key do not overlap; poems and footer fit."
+    },
+    "Controls": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Controls.png",
+      "sha256": "95b6c4101463274c20e967de38caf745b050145008e6ab27bf9f3a9aa00bcf62",
+      "modifiedUtc": "2026-12-04T06:41:21.494477+00:00",
+      "visualReview": "All six bindings and descriptions fit; new two-line checkpoint retry description and exit completion note intact."
+    },
+    "Settings": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Settings.png",
+      "sha256": "51ec59daadd7b7147324f14f4a7d7552e094abc9da6fabfee4be5b30951bb250",
+      "modifiedUtc": "2026-12-04T06:41:22.268196+00:00",
+      "visualReview": "All five volume names, numbers and footer controls visible; return button fits."
+    },
+    "Story": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Story.png",
+      "sha256": "b4705046bac154edfcfd1cf17267495eada7e99aebd69ea0b79a4f4482387f3d",
+      "modifiedUtc": "2026-12-04T06:41:23.662856+00:00",
+      "visualReview": "Heading, full story paragraphs, two-line quotation and final punctuation present; no overlap with return button."
+    },
+    "ConfirmTitle": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/ConfirmTitle.png",
+      "sha256": "d1e755cf9bb966cab437a74d8a88150ad4147440b5b7ca23b80572068275aad2",
+      "modifiedUtc": "2026-12-04T06:41:22.969424+00:00",
+      "visualReview": "Question mark, continue-journey cancel choice, restart-at-entrance notice and all three hints intact."
+    },
+    "ConfirmQuit": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/ConfirmQuit.png",
+      "sha256": "8c0180c9867f353a336a62a6fd561e84cdf55002907e3ca7ac4ed496989fed8e",
+      "modifiedUtc": "2026-12-04T06:41:24.389487+00:00",
+      "visualReview": "Magnified crop confirms full 离开江湖 and final ？; both choices and hints fit."
+    },
+    "Victory": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Victory.png",
+      "sha256": "3d4a722f059322d000e720e55605f2e0a7ce1478e91ed5583a93a6d9a452b404",
+      "modifiedUtc": "2026-12-04T06:41:27.171195+00:00",
+      "visualReview": "Full 剑定寒江 heading, entrance retry copy and R/select/Enter/Esc present."
+    },
+    "Defeat": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/Defeat.png",
+      "sha256": "9ec051db7e561dfc2ccd1d72ec726153464e340a2fa3f303e0add2c7cdf28fb4",
+      "modifiedUtc": "2026-12-04T06:41:29.881207+00:00",
+      "visualReview": "Full 再试锋芒 including final 芒, checkpoint copy and R/select/Enter/Esc present; no clipping."
+    },
+    "DefeatConfirmTitle": {
+      "file": "Docs/WuxiaBossDuel/ReleaseScreens/DefeatConfirmTitle.png",
+      "sha256": "af28bdaff8171d041c3380362511f5405b234cf3aae32375fb87d189cd4b6736",
+      "modifiedUtc": "2026-12-04T06:41:30.587672+00:00",
+      "visualReview": "Actual confirmation appears after defeat; current-journey warning, default cancellation and all hints fit."
+    }
+  },
+  "layoutPass": true,
+  "lastGlyphPass": true,
+  "keycapsPass": true,
+  "selection": "Broken ink stroke plus red seal, no luminous outline",
+  "fontShaderVisible": true,
+  "fontShaderColorPass": true,
+  "fontColorEvidence": "standalone-typography-colors.json",
+  "backgroundAndBossColorReport": "standalone-color-check.json",
+  "flowEvidence": {
+    "file": "Docs/WuxiaBossDuel/ReleaseScreens/CompleteUiFlow.txt",
+    "sha256": "939edae4f19e4065b876893b948fe96bfdf728d67dd958d10c52e0a050e19923",
+    "result": "Host fixture PASS; it is not a whole-level manual playthrough"
+  },
+  "fontFix": {
+    "file": "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader",
+    "change": "_InkColor Color -> Vector; preserve already-linear RGBA to avoid duplicate conversion",
+    "status": "PASS on fresh 2026-12-04 14:53 HKT standalone capture"
+  },
+  "scopeLimits": [
+    "Only 1600x900 captured; no new non-16:9 validation",
+    "Still captures show local texture grain; no independent temporal flicker recording",
+    "Scene/water/character visual quality belongs to host and environment review"
+  ],
+  "previousFontColorFailureEvidence": "standalone-typography-before-fix.json",
+  "recaptureReview": {
+    "resolution": [
+      1600,
+      900
+    ],
+    "pixelValidated": [
+      "Title wordmark",
+      "Title selected menu",
+      "Pause heading",
+      "Defeat heading",
+      "Victory heading"
+    ],
+    "visuallyReinspected": [
+      "Title",
+      "Pause",
+      "Defeat"
+    ],
+    "sources": {
+      "Title": {
+        "sha256": "05676af735a4196a49b9537da0d8fcc50ce6626bec883f0df8a7f0ff6905431b",
+        "modifiedUtc": "2026-12-04T06:52:57.042Z"
+      },
+      "Pause": {
+        "sha256": "1f4b9c870d54602ff4238650937dc3c9933fbae9a176e421d38cbb85decd2491",
+        "modifiedUtc": "2026-12-04T06:53:02.113Z"
+      },
+      "Defeat": {
+        "sha256": "88df9cf541ffc729d426c886e100c3b9af489195b2abfeb6218b42c7bbe5f2d9",
+        "modifiedUtc": "2026-12-04T06:53:11.075Z"
+      },
+      "Victory": {
+        "sha256": "c700e823254a53c4bf72e6200eee2462f9cc14bf5164d8bc6c74140d101cb9c2",
+        "modifiedUtc": "2026-12-04T06:53:08.368Z"
+      }
+    },
+    "renderChange": "Only Color property -> Vector; positions and meshes unchanged"
+  },
+  "non16x9": {
+    "resolution": [
+      1920,
+      929
+    ],
+    "status": "pending fresh host capture"
+  }
+}

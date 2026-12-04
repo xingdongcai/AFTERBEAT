@@ -1,0 +1,544 @@
+{
+  "repository": "https://github.com/MatrixRex/Uber-Stylized-Water",
+  "commit": "1fdd16c6312611fef7fb248dee86cdd3fd456a1e",
+  "version": "1.1.5",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2025 MatrixRex",
+  "upstream_unity": "6000.0.72f1",
+  "upstream_urp": "17.0.4",
+  "target_unity": "6000.6",
+  "target_urp": "17.6.0",
+  "import_scope": "Precompiled upstream Shader, all original texture assets and material presets, required HLSL, custom material inspector and optional original planar reflection components. Development Shader Graph/demo excluded.",
+  "shader_modifications": [
+    "SubGraphs/CubeMap.hlsl: normalized screen UV argument for URP Forward+ probe-cluster lookup; see patches. Generated upstream Shader/UberStylizedWater.shader remains byte-identical."
+  ],
+  "patches": [
+    {
+      "path": "Planner Reflection/UberWaterPlannerReflection.asmdef",
+      "reason": "Player compilation dependency hygiene: replace upstream Universal.Editor assembly reference with Core.Runtime. Shader/HLSL/source C# unchanged.",
+      "installed_sha256": "da3a17c86aa032c02202e654c1b0253806e7fee72ea73b563aec8ebd4bb08e28"
+    },
+    {
+      "path": "Planner Reflection/PlanarReflectionManager.cs",
+      "reason": "Unity 6000.6 marks Object.GetInstanceID obsolete-as-error. Use GetEntityId for the reflection camera debug name. No dictionary key or integer conversion is involved.",
+      "installed_sha256": "07dae27bb3bccb095e03c51d542e48b8c77917a1f31f8b98bd4d973908d24672"
+    },
+    {
+      "path": "SubGraphs/CubeMap.hlsl",
+      "reason": "URP 17.6 Forward+ API compatibility: GlossyEnvironmentReflection requires current fragment normalized screen UV for reflection-probe cluster lookup. Replace constant float2(0,0) with the same ComputeScreenPos(TransformWorldToHClip(PositionWS)) / w calculation used by the bundled upstream CustomLighting Forward+ path, preserving render-target projection Y-flip. Reflection vector, roughness, Fresnel, normal and water algorithms unchanged.",
+      "upstream_sha256": "75e98d35ec2e6c14056eadbb7a3c89e82bbf2b17810faac0ad12ebe996462637",
+      "installed_sha256": "fa150cf2e2cb2a76cd6fb765641b807283febb9c76eaaf9d468a04c910be33e0",
+      "replacement": {
+        "before": "GlossyEnvironmentReflection(reflectionVector, PositionWS, Roughness, 1.0, float2(0,0))",
+        "after": "float4 screenPosition = ComputeScreenPos(TransformWorldToHClip(PositionWS)); float2 screenUV = screenPosition.xy / screenPosition.w; GlossyEnvironmentReflection(reflectionVector, PositionWS, Roughness, 1.0, screenUV)"
+      }
+    }
+  ],
+  "files": [
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Shader/UberStylizedWater.shader",
+      "imported_path": "Shader/UberStylizedWater.shader",
+      "sha256": "63445669c07c50d57b06a2037b233b87236267bdfb2d6cb1d8e5b2cdbb2d8e66"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Shader/UberStylizedWater.shader.meta",
+      "imported_path": "Shader/UberStylizedWater.shader.meta",
+      "sha256": "56975c6d3549c08e4c1b145d2cab56a82ae49ff326a5cbca8a48e90bcb30da7b"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/SubGraphs/CubeMap.hlsl",
+      "imported_path": "SubGraphs/CubeMap.hlsl",
+      "sha256": "75e98d35ec2e6c14056eadbb7a3c89e82bbf2b17810faac0ad12ebe996462637"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/SubGraphs/CubeMap.hlsl.meta",
+      "imported_path": "SubGraphs/CubeMap.hlsl.meta",
+      "sha256": "e4b3e5f611146326644c9a379d40117ae137aa30a2e3409f890c639f298a394e"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/URP_ShaderGraphCustomLighting-main/CustomLighting.hlsl",
+      "imported_path": "Third Party/URP_ShaderGraphCustomLighting-main/CustomLighting.hlsl",
+      "sha256": "51fda297d377312dc3b1519a923bc223c6c9052ce65c8abd0f85a47dd4e8492f"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/URP_ShaderGraphCustomLighting-main/CustomLighting.hlsl.meta",
+      "imported_path": "Third Party/URP_ShaderGraphCustomLighting-main/CustomLighting.hlsl.meta",
+      "sha256": "8214776f1f8373969a387f83bda361ba85adb27b11f833c3ee94724bad5628ca"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/URP_ShaderGraphCustomLighting-main/LICENSE",
+      "imported_path": "Third Party/URP_ShaderGraphCustomLighting-main/LICENSE",
+      "sha256": "3598a821aeac6de84df80655cd2c44ad27c5201ed3e049523b8de0cb6266979f"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/URP_ShaderGraphCustomLighting-main/LICENSE.meta",
+      "imported_path": "Third Party/URP_ShaderGraphCustomLighting-main/LICENSE.meta",
+      "sha256": "a9ed8c5683a18e4acbc48352b3e8898eecf677b00d27366e238ac5fec81fc31e"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/ShaderGraphVariables-main/LICENSE",
+      "imported_path": "Third Party/ShaderGraphVariables-main/LICENSE",
+      "sha256": "47a8d0ab26f4aa144068a3b03114874f34d34a8272f27630daa03e2daa70d22b"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Third Party/ShaderGraphVariables-main/LICENSE.meta",
+      "imported_path": "Third Party/ShaderGraphVariables-main/LICENSE.meta",
+      "sha256": "ed430748fa246f3f83879cefabdde5b29084a78066a93500cd1166d9093111cb"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Guide.txt",
+      "imported_path": "Guide.txt",
+      "sha256": "223f721cade276154ff4b2d220a6ff15ca9ba5af80a09e6f3731e7df92b7abaa"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Guide.txt.meta",
+      "imported_path": "Guide.txt.meta",
+      "sha256": "88a9a731d7b09c5ff1b609a3a50f694decd8c0c94293f1fb5fa930ed2d28c05d"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 1.png.meta",
+      "imported_path": "Textures/Normal 1.png.meta",
+      "sha256": "715d833ffd686e2712706f5c9257c8e01af3df6e0843256f200df3501011625a"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 2.png",
+      "imported_path": "Textures/Noise 2.png",
+      "sha256": "c410d1bf50a5e6097214c9e07e305398d09ea645512e7e7d16d9d055f641e132"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 3.png",
+      "imported_path": "Textures/Noise 3.png",
+      "sha256": "bed7c1d2072b9c3d8ebb4f87885a3bfc531070d887a5b0d51f5b42c10f78ae78"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Foam2.psd",
+      "imported_path": "Textures/Foam2.psd",
+      "sha256": "7d1f8a9479dc46b9c1422fbdc329c7b710b82f25ac417681bc4198292973e705"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 1.png",
+      "imported_path": "Textures/Noise 1.png",
+      "sha256": "9354f4e6fb1b2153738920eb7e8b9b46a9a05dfc0ee998c485f537048d6f0b39"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 7.png.meta",
+      "imported_path": "Textures/Noise 7.png.meta",
+      "sha256": "1d44ea328a93a689a8a11ff72a114e38e2593c2b441810ef9e85e1ac8ca302cd"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 6.png.meta",
+      "imported_path": "Textures/Noise 6.png.meta",
+      "sha256": "3825dfe82b9971e105dfbacd87b58dac1896b5f0b5dd44d430f1f3dab144a588"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 4.png",
+      "imported_path": "Textures/Noise 4.png",
+      "sha256": "cb255d3eea3d67af16bfb98b877c5346ed42754f193eb333bdf369d27d06aa23"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 5.png",
+      "imported_path": "Textures/Noise 5.png",
+      "sha256": "9f0d01c7a22c0c09cd14c53ca064a6f81014962838c2b014f3151333528ab9b5"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 7.png",
+      "imported_path": "Textures/Noise 7.png",
+      "sha256": "4abb0d8adb2a5b2c50ec9b035e6455910804f5c29156a543585919b9d1dddd69"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 6.png",
+      "imported_path": "Textures/Noise 6.png",
+      "sha256": "3e07ee37b3e2d87ca966ff36a3863e39071914720f915294ccbde312e9903537"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 1.png.meta",
+      "imported_path": "Textures/Noise 1.png.meta",
+      "sha256": "4f485c1ee1312bea708f858dd00f8f994c3189d7bb4999421d74dac878e31fed"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 2.png.meta",
+      "imported_path": "Textures/Caustic 2.png.meta",
+      "sha256": "fd6e4b8984835135b85da0e2603d22b1e957b5c2c820dc691dd7b739793e90e1"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 3.png.meta",
+      "imported_path": "Textures/Caustic 3.png.meta",
+      "sha256": "023559109e4f3e0cc2fba90626d2f1d84868d05083fb5b6523b69fc1a87b362a"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 3.png",
+      "imported_path": "Textures/Caustic 3.png",
+      "sha256": "66664f1dfb8853f39fcb84c0a4d5c920c6eefabf94717fbabc07a6d8e674402b"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 2.png",
+      "imported_path": "Textures/Caustic 2.png",
+      "sha256": "01241a966af627e3161ae1d2aef50af4460ca0503a22715d04fcf7cd04ed03a1"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Foam2.psd.meta",
+      "imported_path": "Textures/Foam2.psd.meta",
+      "sha256": "bb19a530f223cd708985340bfdbf4fef41a3e77ab7324095125b52d34d34912e"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 4.png.meta",
+      "imported_path": "Textures/Noise 4.png.meta",
+      "sha256": "e1a051a429984068cb1858641a07a2a3303eaec2d10f3ad59aca231d4fffb4e5"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 5.png.meta",
+      "imported_path": "Textures/Noise 5.png.meta",
+      "sha256": "bd469608c2bf4048afb6144d8da6722d312839da1fa196488d195627e9b28062"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 1.png",
+      "imported_path": "Textures/Caustic 1.png",
+      "sha256": "22ef9ca0d23bf5b57636e713c74a4955c1e1a9bdec9a3cc0afafaff1cdccff09"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 2.png.meta",
+      "imported_path": "Textures/Normal 2.png.meta",
+      "sha256": "3cd7d9ea1ebf47d657aab8587e376c47cca6102d14580ebe297de7dad83aa0ff"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 3.png.meta",
+      "imported_path": "Textures/Normal 3.png.meta",
+      "sha256": "33a3c1e1253e896f8b44cb16b209e2c079a068d57ff4d17af559b8a0050e303b"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Caustic 1.png.meta",
+      "imported_path": "Textures/Caustic 1.png.meta",
+      "sha256": "b359226422a1b88b8a2cc567ab5373bebdf6730e9dd15ecd1aff6466fe84e76c"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 8.png",
+      "imported_path": "Textures/Noise 8.png",
+      "sha256": "8a27282dbefeed3bd45e2397e70cdb2bb142bfccfe8377718693a08fa395db26"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 1.png",
+      "imported_path": "Textures/Normal 1.png",
+      "sha256": "49b823e8072e4848e9af63440cfb663c40d04a4fc265214792db00365dd94112"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 8.png.meta",
+      "imported_path": "Textures/Noise 8.png.meta",
+      "sha256": "78c9245526dca7a35d743e16a166914e39d0d0649127964bc953ea14328a082e"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Foam 1.png",
+      "imported_path": "Textures/Foam 1.png",
+      "sha256": "3bf1ec3c79632d81368fd21250a153d6e52acd54d1c4c480ab4bc123e0d79c7a"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Foam 1.png.meta",
+      "imported_path": "Textures/Foam 1.png.meta",
+      "sha256": "b74423395fbf7e918014b78fdcdc9d3f7a5d684c0de7c3ba6d9ce8c506d21114"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 2.png",
+      "imported_path": "Textures/Normal 2.png",
+      "sha256": "14ffe57b51c476662e83d2c440e808f0a6db4d906493cdc7ef0a7f29321ba914"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 3.png.meta",
+      "imported_path": "Textures/Noise 3.png.meta",
+      "sha256": "dd61b25304ae3896cb9efbf1579dd8d7187befe07499289342227b0ce4d9dbba"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Noise 2.png.meta",
+      "imported_path": "Textures/Noise 2.png.meta",
+      "sha256": "6054ab7a2605ff7b257903a17e9a02db5d784e8b695bcf90116a39f5dfe95513"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Textures/Normal 3.png",
+      "imported_path": "Textures/Normal 3.png",
+      "sha256": "02da71c03d786c159ea38fceefbb2133573d68f81ca0b68dfadcf9ee44f80a54"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Genshin.mat",
+      "imported_path": "Template Materials/UWa-Template-Genshin.mat",
+      "sha256": "ae478bd1cd45da7ef76e6d96798749229ba8120215e305b14b6d6882718608d1"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Wavy.mat",
+      "imported_path": "Template Materials/UWa-Template-Wavy.mat",
+      "sha256": "02763743b8944de287f3b1e74a26fd3365946bb382f8f366d273d0068adaf19d"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Murky.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Murky.mat.meta",
+      "sha256": "1ddbdbd8fa0c39cbd13c91a2bcda1ed2369de36431c9d9fa00066e52880b0450"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Clear.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Clear.mat.meta",
+      "sha256": "f1488975554b8fce5788c04cafaeab583045ee40266bfb19e750516850e6ead7"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Clear.mat",
+      "imported_path": "Template Materials/UWa-Template-Clear.mat",
+      "sha256": "8f759ec82fe5bf6c615f52eebc26cb9480164b05c57947f4fb5d770d714c4f88"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Murky.mat",
+      "imported_path": "Template Materials/UWa-Template-Murky.mat",
+      "sha256": "8340c09799923adbfa45b9447e4eaccc3f63c052cc4d8fc827445265a681c178"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-OldSchool.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-OldSchool.mat.meta",
+      "sha256": "3180ec06784ca7d2c1b73eb7ef2d2257535b2ce992d7d40c9b49552a3016497f"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Wavy 2.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Wavy 2.mat.meta",
+      "sha256": "ee6a021f318ebb2702435e3243dcb454d24c673b13601f09981d854cdc746994"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Anime.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Anime.mat.meta",
+      "sha256": "f1f9884138146335dbfed9e29896d9b9bce421698e839865ee402befefb4fbd8"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Anime.mat",
+      "imported_path": "Template Materials/UWa-Template-Anime.mat",
+      "sha256": "4f23100d4ebd56049f0e7d853f6f9282b810516de0fbe0a61635303fc17c8a2f"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Tropical.mat",
+      "imported_path": "Template Materials/UWa-Template-Tropical.mat",
+      "sha256": "dc5514d59291244a809446a552102baff8ecb0d1c2e340d69657130263707991"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Wavy 2.mat",
+      "imported_path": "Template Materials/UWa-Template-Wavy 2.mat",
+      "sha256": "8dfe85e50ddbd2685b127609c68e8d0112b95cab8fccfc399514fa20344233b6"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Wavy.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Wavy.mat.meta",
+      "sha256": "a9f6d81c4fb713ab00d2e0510d06522f11469505701fe14fb9b3b0622fc443b1"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Tropical.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Tropical.mat.meta",
+      "sha256": "36227fb69540b53fe6af0312b2a9c64d9895b4317087f77ce1b5b9f97e560d72"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-Genshin.mat.meta",
+      "imported_path": "Template Materials/UWa-Template-Genshin.mat.meta",
+      "sha256": "a0afef73bc938f6be2f4a3f80ae29b8e290e8ae5a3cfd4db7ee4f58999dbe828"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Template Materials/UWa-Template-OldSchool.mat",
+      "imported_path": "Template Materials/UWa-Template-OldSchool.mat",
+      "sha256": "852ea10cc12847aa006bd525a82e114ee940fd185d099e9bbfe7c640ac351a4d"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Editor/UberStylizedWater.Editor.asmdef.meta",
+      "imported_path": "Editor/UberStylizedWater.Editor.asmdef.meta",
+      "sha256": "92242b67562070d7f38b55fb23604f4683c4cebb592ca38093d376d6f140a709"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Editor/UberStylizedWaterGUI.cs",
+      "imported_path": "Editor/UberStylizedWaterGUI.cs",
+      "sha256": "f867661047d388e25a30718dfda6bf18061187e4234734a7eb763df22a025bbe"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Editor/UberStylizedWater.Editor.asmdef",
+      "imported_path": "Editor/UberStylizedWater.Editor.asmdef",
+      "sha256": "15c12d4c9dae060ea1b7df95ed63ded1462270480596c413d64e6461bb3cc1cb"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Editor/UberStylizedWaterGUI.cs.meta",
+      "imported_path": "Editor/UberStylizedWaterGUI.cs.meta",
+      "sha256": "4a20ca2a90bed36ab508327ba1493d8c777d49ac62573fef2bca3e6fc82ae972"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionManager.cs",
+      "imported_path": "Planner Reflection/PlanarReflectionManager.cs",
+      "sha256": "0e33d3b9efd6745deb04cd2b09bf2dfbdd48eadfa2b0f088e8041717c67e31bf"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionVolume.cs",
+      "imported_path": "Planner Reflection/PlanarReflectionVolume.cs",
+      "sha256": "c08814de18f0beb142545b9c77a9dab8fee4fb267a5ad95470ee056dd4abe5c6"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionManager.cs.meta",
+      "imported_path": "Planner Reflection/PlanarReflectionManager.cs.meta",
+      "sha256": "4a64a5b6052ba0353e165b75186f95dd86b462be660bfcebc3d12fa0f2e44ab1"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/UberWaterPlannerReflection.asmdef",
+      "imported_path": "Planner Reflection/UberWaterPlannerReflection.asmdef",
+      "sha256": "7e3efc5153f10803531af264e18a2481e97d4c1e3f745deafa82775e777f5622"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/PlanarReflectionVolume.cs.meta",
+      "imported_path": "Planner Reflection/PlanarReflectionVolume.cs.meta",
+      "sha256": "8308c6a7c5521da77527bbeea1be24efa4983bfea103f41a94a67eed917f82e7"
+    },
+    {
+      "upstream_path": "Assets/Shaders/Uber Stylized Water/Planner Reflection/UberWaterPlannerReflection.asmdef.meta",
+      "imported_path": "Planner Reflection/UberWaterPlannerReflection.asmdef.meta",
+      "sha256": "ef2611afe0e7deb88a5ffaa9fe0576ba33b2ce9d9e421f3ec1d862f39fb039a6"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "imported_path": "LICENSE",
+      "sha256": "2def5a93859d1a8d868996bae6a8fc9d70fa81a2068398ccd0488870e1b8ac87"
+    },
+    {
+      "upstream_path": "docs/readme.md",
+      "imported_path": "Documentation/readme.md",
+      "sha256": "9bab031449444e2c98edb6091338322d7d7ed253c1720289feaa595afe960a6c"
+    },
+    {
+      "upstream_path": "docs/usage-guide/getting-started.md",
+      "imported_path": "Documentation/getting-started.md",
+      "sha256": "a91b45e939828c95d281defeeddba39e61b280818bca5786aba3b182a0a07da5"
+    }
+  ],
+  "project_materials": [
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Environment/ShallowWater.mat",
+      "source": "Template Materials/UWa-Template-Clear.mat",
+      "shader": "UberStylizedWater",
+      "parameters": {
+        "_Enable_SurfaceFoam": 0,
+        "_Enable_Intersection": 0,
+        "_ENABLESHORELINE": 0,
+        "_ENABLE_UNDERWATERLAYER": 0,
+        "_ENABLECAUSTICS": 0,
+        "_ENABLEWAVE": 0,
+        "_ENABLEPLANERREFLECTION": 0,
+        "_ENABLENORMAL": 1,
+        "_ENABLEREFRACTION": 1,
+        "_WorldSpaceDepth": 1,
+        "_ShoreFade": 1,
+        "_ShoreFade_Smoothness": 0.08,
+        "_Normal_Scale": 1.2,
+        "_Normal_Pan": 0.055,
+        "_Normal_Strength": 0.22,
+        "_Normal_DistanceStrength": 0.075,
+        "_DistanceMask_Start": 8,
+        "_DistanceMask_Fade": 16,
+        "_Reflection_Strength": 0.65,
+        "_Reflection_Fresnel": 2.1,
+        "_Reflection_Distortion": 0.09,
+        "_Refraction_Strength": 0.035,
+        "_Refraction_Distance_Strength": 0.015,
+        "_Refraction_Distance_Fade": 0.5,
+        "_Specular_Spread": 0.04,
+        "_Specular_Hardness": 0,
+        "_Specular_Size": 0,
+        "_QueueControl": 1,
+        "_QueueOffset": 0,
+        "_Water_Depth": 0.035
+      },
+      "colors": {
+        "_Color_Shallow": [
+          0.17,
+          0.235,
+          0.26,
+          0.12
+        ],
+        "_Color_Deep": [
+          0.08,
+          0.14,
+          0.18,
+          0.7
+        ],
+        "_Specular_Color": [
+          0.7,
+          0.75,
+          0.78,
+          1
+        ],
+        "_ShadowColor": [
+          0.025,
+          0.04,
+          0.045,
+          0.28
+        ]
+      },
+      "queue": 3000,
+      "keywords": [
+        "_ENABLENORMAL",
+        "_ENABLEREFRACTION"
+      ],
+      "sha256": "360d2cbabeb68fa697d0ab17076db6625589e8020e0a5f1772c7bc057738d49c"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Environment/PoolWater.mat",
+      "source": "Template Materials/UWa-Template-Clear.mat",
+      "shader": "UberStylizedWater",
+      "parameters": {
+        "_Enable_SurfaceFoam": 0,
+        "_Enable_Intersection": 0,
+        "_ENABLESHORELINE": 0,
+        "_ENABLE_UNDERWATERLAYER": 0,
+        "_ENABLECAUSTICS": 0,
+        "_ENABLEWAVE": 0,
+        "_ENABLEPLANERREFLECTION": 0,
+        "_ENABLENORMAL": 1,
+        "_ENABLEREFRACTION": 1,
+        "_WorldSpaceDepth": 1,
+        "_ShoreFade": 1,
+        "_ShoreFade_Smoothness": 0.16,
+        "_Normal_Scale": 1.2,
+        "_Normal_Pan": 0.055,
+        "_Normal_Strength": 0.25,
+        "_Normal_DistanceStrength": 0.09,
+        "_DistanceMask_Start": 8,
+        "_DistanceMask_Fade": 16,
+        "_Reflection_Strength": 0.7,
+        "_Reflection_Fresnel": 3.0,
+        "_Reflection_Distortion": 0.09,
+        "_Refraction_Strength": 0.035,
+        "_Refraction_Distance_Strength": 0.015,
+        "_Refraction_Distance_Fade": 0.5,
+        "_Specular_Spread": 0.04,
+        "_Specular_Hardness": 0,
+        "_Specular_Size": 0,
+        "_QueueControl": 1,
+        "_QueueOffset": 0,
+        "_Water_Depth": 2.5
+      },
+      "colors": {
+        "_Color_Shallow": [
+          0.16,
+          0.22,
+          0.26,
+          0.55
+        ],
+        "_Color_Deep": [
+          0.045,
+          0.095,
+          0.13,
+          0.95
+        ],
+        "_Specular_Color": [
+          0.7,
+          0.75,
+          0.78,
+          1
+        ],
+        "_ShadowColor": [
+          0.025,
+          0.04,
+          0.045,
+          0.28
+        ]
+      },
+      "queue": 3000,
+      "keywords": [
+        "_ENABLENORMAL",
+        "_ENABLEREFRACTION"
+      ],
+      "sha256": "d6f11243a10db7fc7caad3b20a4f8251989939517f81fa74ef57d15163b1fddb"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "FloorSlab": {
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 8000,
+    "target_height_metres": 0.18,
+    "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+    "generation_id": "b86a1fa8-ccb0-495d-94bc-50a53bf929bc",
+    "status": "completed",
+    "prompt": "A single SIMPLE FLAT RECTANGULAR STONE SLAB. Square horizontal top, width 1.2 metre, depth 1.2 metre, thickness 0.18 metre. ONE horizontal level walking surface, straight vertical edges, subtle bevel. The shape is a squat plain rectangular cuboid, like one large paving stone, entirely flat top. No stairs, no steps, no tiers, no pillars, no posts, no railings, no sides rising above the top. Weathered blue-grey stone with fine pores and subtle cracks. Top must be flat and unobstructed. Realistic game-ready Chinese wuxia environment prop. Restrained weathered blue-grey stone #59636B, charcoal #25282D, muted natural materials, physically based textures, no baked lighting, isolated independent object. Only the requested object, no environment or other props.",
+    "source": null,
+    "reference_note": "Text-only corrective generation authorized after actual failed Unity preview. Palette/style from original guide; image-conditioning removed because it overrode requested geometry.",
+    "previous_attempts": [
+      {
+        "generation_id": "b637543d-357e-444f-82c7-4f560d229c7a",
+        "status": "rejected_visual",
+        "generator": "Hyper3D Rodin Gen-2.5-Medium",
+        "geometry": "Quad FBX",
+        "polygon_target": 8000,
+        "target_height_metres": 0.18,
+        "prompt": "Use the reference only for the weathered blue-grey stone material and restrained architectural style. Generate ONE FLAT SQUARE STONE PLATFORM SLAB, 1.2 metre wide by 1.2 metre deep and 0.18 metre thick. A single horizontal level top surface, no stairs, no tiers, no railings, no vertical pillars. Straight modular sides with subtle bevels, small stone pores, understated joints on the top, flat usable walking surface. Bottom at origin. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+        "source": "Docs/WuxiaBossDuel/RodinSources/Steps.png",
+        "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+        "reference_note": "Reference is stone material only, requested new modular geometry.",
+        "files": [
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/base_basic_pbr.fbx",
+            "bytes": 12691484,
+            "sha256": "8fdc932b255aa4b27b62946b107397ab4396c47a8b2918df29981f4babd8d67e"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_diffuse.png",
+            "bytes": 5119304,
+            "sha256": "57f0ceb214881b1bfe9335f6dd3b73e3d4f73b82e3ae4046151227e002145803"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_normal.png",
+            "bytes": 5283943,
+            "sha256": "2ba6bce8edd021ef0be2b174db162fd847ffd8a33a8e9f1af7b9a0a6b1f3ac92"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_roughness.png",
+            "bytes": 1253770,
+            "sha256": "45a2dd346e829337fd8e504584a27e5baf223ea98665d9f82a9c69a955c0bd08"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_metallic.png",
+            "bytes": 530636,
+            "sha256": "8e91f628c27895b6676fb354fd1a31678838a47888a4651a38844e0a64089797"
+          }
+        ],
+        "rejection_reason": "Actual Unity prop preview: inherited reference staircase with side railings instead of requested geometry",
+        "archived_files": [
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/base_basic_pbr.fbx",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_diffuse.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_normal.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_roughness.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_metallic.png"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/base_basic_pbr.fbx",
+        "bytes": 10360204,
+        "sha256": "14a226010b6e7c3152d4ea94f995dbaac566e9aafd6f26742e295112ed8bb9ad"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_diffuse.png",
+        "bytes": 4361328,
+        "sha256": "15cfe1b9e018d7bea352ead8a95db27d6aecbbf9251152a2d555956f21976fe3"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_normal.png",
+        "bytes": 4016727,
+        "sha256": "965ca93e0d2bb63d4435548256daa4b122b8fbd83fbdee8c236eb385d42a3fc7"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_roughness.png",
+        "bytes": 1079458,
+        "sha256": "d41e60d487a8014b2c1b840fba2d377491d5f346bbb435f79b51eff307f4d08d"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_metallic.png",
+        "bytes": 376083,
+        "sha256": "d0d87c5aa2d92fb5c67a9be8d7928e12478dab50ddba7b71e2b2494950c68b3e"
+      }
+    ]
+  },
+  "WallModule": {
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 8000,
+    "target_height_metres": 3.0,
+    "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+    "generation_id": "929e849a-0a10-4109-91f2-9f09e27ac2de",
+    "status": "completed",
+    "prompt": "A single STRAIGHT VERTICAL RECTANGULAR STONE BRICK WALL PANEL, width 1.2 metre, height 3 metre, thickness 0.30 metre. Large blue-grey rectangular bricks stacked into ONE flat upright wall. Front and back are flat vertical planes. Flat sides are tileable; top has a simple straight dark coping. Simple rectangular wall geometry from ground to top. NO stairs, NO steps, NO tiers, NO railings, NO balustrades, NO opening, NO arch, NO floor, NO roof. Only the wall panel. Realistic game-ready Chinese wuxia environment prop. Restrained weathered blue-grey stone #59636B, charcoal #25282D, muted natural materials, physically based textures, no baked lighting, isolated independent object. Only the requested object, no environment or other props.",
+    "source": null,
+    "reference_note": "Text-only corrective generation authorized after actual failed Unity preview. Palette/style from original guide; image-conditioning removed because it overrode requested geometry.",
+    "previous_attempts": [
+      {
+        "generation_id": "a582d24f-bf3f-4665-8192-fb2ca87045fb",
+        "status": "rejected_visual",
+        "generator": "Hyper3D Rodin Gen-2.5-Medium",
+        "geometry": "Quad FBX",
+        "polygon_target": 8000,
+        "target_height_metres": 3.0,
+        "prompt": "Use the reference only for stone material. Generate ONE STRAIGHT RECTANGULAR CHINESE COURTYARD WALL PANEL, 1.2 metre wide, 3 metre tall, 0.30 metre thick. Flat vertical wall of large weathered blue-grey stone bricks, a narrow flat dark slate coping along the top, simple straight base. No opening, no stair, no door, no roof, no trees, no ornate carvings. Reusable repeatable module with flat ends. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+        "source": "Docs/WuxiaBossDuel/RodinSources/Steps.png",
+        "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+        "reference_note": "Reference is stone material only, requested new modular geometry.",
+        "files": [
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/base_basic_pbr.fbx",
+            "bytes": 11713052,
+            "sha256": "3c44352abfc4a0a3f1e80d9e714f9346e1845c53342249230aff6152c386b3aa"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_diffuse.png",
+            "bytes": 4735805,
+            "sha256": "55251a2fb6e2932007b38b541326628a5a711d9c27d1a0ade956a667a3ea2777"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_normal.png",
+            "bytes": 4666226,
+            "sha256": "47cc2ba292255676fd4b1d75c77e2bb3f2c2c2cd649c87da4a7e9fcdda701c36"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_roughness.png",
+            "bytes": 1106202,
+            "sha256": "f405b2083d7bdc8e81b2efeb11318c4101b39c13fa544b6b8724321d54d0c49d"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_metallic.png",
+            "bytes": 574502,
+            "sha256": "b3785ca51ad597e9516bae5f123d67a96dbd6d2a08edbda59af656c65880af77"
+          }
+        ],
+        "rejection_reason": "Actual Unity prop preview: inherited reference staircase with side railings instead of requested geometry",
+        "archived_files": [
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/base_basic_pbr.fbx",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_diffuse.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_normal.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_roughness.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_metallic.png"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/base_basic_pbr.fbx",
+        "bytes": 11813260,
+        "sha256": "20c0376d20fd221b9de163d1c37bb646511a0dcc93639926e72c10847c7e25c0"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_diffuse.png",
+        "bytes": 4692086,
+        "sha256": "cd9e4db022f80db6dff557563371d3cc2e07007afa4cee2bd0878cf1c0a809b4"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_normal.png",
+        "bytes": 4925477,
+        "sha256": "ae868413b686e12d0ca0f7c6fd62014551203d81716c755838c2e0ffb2bffabb"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_roughness.png",
+        "bytes": 1236377,
+        "sha256": "6b56de5c0dc7f453eb13ecac346f743825d84605781fddd79537d14a1f14bfb4"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_metallic.png",
+        "bytes": 376558,
+        "sha256": "ba5e489a9be8783de90a4ec557b83104e8ee97bcda40912268fe3ca225bb080e"
+      }
+    ]
+  },
+  "GateFrame": {
+    "generation_id": "89ef655b-8efa-4ea1-9656-38414d5846bd",
+    "status": "completed",
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 10000,
+    "target_height_metres": 4.6,
+    "prompt": "Generate ONE FREESTANDING CHINESE WUXIA COURTYARD GATE FRAME, overall 4.4 metre wide, 4.6 metre tall, 0.7 metre deep. Two straight square blue-grey stone pillars support a dark aged timber lintel and a small simple dark tiled roof. The central rectangular passage MUST BE FULLY EMPTY AND OPEN THROUGH, clear width 3.2 metre and clear height 3.6 metre. No door panels, no wall across opening, no floor slab, no threshold blocking passage. Balanced traditional understated Chinese gateway, not a gothic arch. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+    "source": null,
+    "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+    "reference_note": "No matching gate/door image in original guide; text uses original wuxia palette and measured legacy passage dimensions.",
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/GateFrame/base_basic_pbr.fbx",
+        "bytes": 11794348,
+        "sha256": "76c5093554cf3beff93d99d2489ea5251dce87e32f155d368c87df55eb5ed393"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/GateFrame/texture_diffuse.png",
+        "bytes": 4918568,
+        "sha256": "acbca2287eb66722f4ff00fb9e64c88a745648222b1fcf01fe8a7b5df5b7f1f4"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/GateFrame/texture_normal.png",
+        "bytes": 4683266,
+        "sha256": "ab564c4b40685834a4307560c9a100637627887239f6e57254af2ea89bf1c333"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/GateFrame/texture_roughness.png",
+        "bytes": 1120588,
+        "sha256": "a3fae58b7f64a04dd5cfae7fac2ea1b6911f72e31da0026480a5fe0fc8064b10"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/GateFrame/texture_metallic.png",
+        "bytes": 400624,
+        "sha256": "ac0ccf37623a2824a27bbea5484ebfc6fe9d0f6c16bb5c545fbff66f94ef9cba"
+      }
+    ]
+  },
+  "DoorLeaf": {
+    "generation_id": "3d1b3f2e-ff82-4596-a396-407a1f223f59",
+    "status": "completed",
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 8000,
+    "target_height_metres": 3.3,
+    "prompt": "Generate ONE SINGLE RECTANGULAR VERTICAL CHINESE COURTYARD DOOR LEAF, 1.1 metre wide, 3.3 metre tall, 0.16 metre thick, full independent slab. Dark aged timber planks, restrained dark vermilion stain, two small black iron hinge fittings on left edge, a small bronze ring handle on right side at hand height. No frame, no second door, no arch, no floor, no wall, no lettering. Suitable for mirrored paired swinging doors. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+    "source": null,
+    "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+    "reference_note": "No matching gate/door image in original guide; text uses original wuxia palette and measured legacy passage dimensions.",
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/DoorLeaf/base_basic_pbr.fbx",
+        "bytes": 11215932,
+        "sha256": "969e200de4e6842f902e0bede8e30a11fc7260a6228920d6f2167faca8b672c3"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/DoorLeaf/texture_diffuse.png",
+        "bytes": 5490822,
+        "sha256": "d97914c34cdeb735397f115c7089bee5cb8b24e33fd76ad45fa879f04b065760"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/DoorLeaf/texture_normal.png",
+        "bytes": 3578957,
+        "sha256": "2d8d16a19b724cbc3411a0e03adb28b8a505c7998929d08f07f326c47e9c9b4a"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/DoorLeaf/texture_roughness.png",
+        "bytes": 1437686,
+        "sha256": "05a575c1d90c1f66070bd436fbf271933fa172347ec99f7bdcf5f668d705769e"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/DoorLeaf/texture_metallic.png",
+        "bytes": 267209,
+        "sha256": "36f048b57949d04b7423d25a277d996ae7ec2ccab5fdd94e6fd4af06e06b68e8"
+      }
+    ]
+  },
+  "MapleFull": {
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 12000,
+    "target_height_metres": 5.8,
+    "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+    "generation_id": "f6e63378-2f7b-4169-a1c2-5f1e123786c2",
+    "status": "rejected_visual",
+    "prompt": "One COMPLETE RED MAPLE TREE WITH HUGE DENSE OPAQUE RED LEAFY CROWN. The broad umbrella crown is the main visible mass, wider than the entire tree height, occupying the upper two-thirds. Many overlapping three-dimensional solid foliage clusters covered in red maple leaves, forming a continuous full canopy. Essential actual opaque 3D canopy mesh. Small dark weathered trunk beneath the huge leafy crown, rooted at origin. Tree height 5.8m. Dark vermilion foliage #982F31. No bare tree, no sparse branches, no dead tree. No ground, grass, rock or pedestal. Realistic Chinese wuxia game-ready red maple, PBR muted red leaves and charcoal bark. Isolated single tree, no environment, no baked lighting.",
+    "source": null,
+    "reference_note": "Text-only corrective generation authorized after actual failed Unity preview. Palette/style from original guide; image-conditioning removed because it suppressed canopy. One failed CLI submission returned no job ID and consumed no credits, confirmed by wallet delta.",
+    "previous_attempts": [
+      {
+        "generation_id": "24dbe5b3-c612-4ffc-8e86-94db4c17ca03",
+        "status": "rejected_visual",
+        "generator": "Hyper3D Rodin Gen-2.5-Medium",
+        "geometry": "Quad FBX",
+        "polygon_target": 12000,
+        "target_height_metres": 5.8,
+        "prompt": "Generate the COMPLETE mature red maple tree in the reference INCLUDING THE ENTIRE VISIBLE RED LEAF CROWN. The leaves are essential solid 3D geometry clusters, many recognizable red maple leaf shapes with serrated lobes, dense but restrained canopy across the branching silhouette, not bare branches and not texture-only invisible leaves. Thick weathered trunk, powerful roots, a few major spreading branches, dark vermilion red foliage. Whole tree 5.8 metres high, trunk rooted at origin. No ground island, no grass, no rock pedestal, no other objects. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+        "source": "Docs/WuxiaBossDuel/RodinSources/Maple.png",
+        "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+        "reference_note": "Original isolated red maple reference, complete geometry including canopy.",
+        "files": [
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/base_basic_pbr.fbx",
+            "bytes": 12738076,
+            "sha256": "1c4cdcbe2b03868fbf34a3e9207af6cdba9a215b3afb05d4fc99cfc6acc4d933"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_diffuse.png",
+            "bytes": 5278803,
+            "sha256": "c3a834b12bc819a33b8b133e2003ae18bfbc14cf48f30eaa98b9c568d589e219"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_normal.png",
+            "bytes": 5209282,
+            "sha256": "06173b5be04927806341b5ef51afcefaf89186ab8464bc60c583824185a3c4df"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_roughness.png",
+            "bytes": 1306839,
+            "sha256": "bcaaeb45cfbdb0b040b96515aad54b0a1cb0b041dad80fbdc8513d2407e4fa51"
+          },
+          {
+            "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_metallic.png",
+            "bytes": 123749,
+            "sha256": "268276fb2a4b571ba9c35eb27282995a177b764d2d59f29e02391eb90024d817"
+          }
+        ],
+        "rejection_reason": "Actual Unity prop preview: bare trunk and branches, no required red leafy crown",
+        "archived_files": [
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/base_basic_pbr.fbx",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_diffuse.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_normal.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_roughness.png",
+          "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_metallic.png"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/base_basic_pbr.fbx",
+        "bytes": 9444732,
+        "sha256": "b4ec6aed8eae7cd59b7e7539785f33438dc8568919c4070df65188a4a97f6a34"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_diffuse.png",
+        "bytes": 3882979,
+        "sha256": "26551e69f0cdb75dd61c13c7e05ea314c93c8476666e97bd72b7f2b5a24fd87e"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_normal.png",
+        "bytes": 3287133,
+        "sha256": "865bf18569fdbf7b30e568dbaef10992ceae06f1ca7eb820579455467b9c55da"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_roughness.png",
+        "bytes": 1273580,
+        "sha256": "bc86abd6fec87bb6ad4d3873a6c2ecfd47721010cbb13865004f066711676cfc"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_metallic.png",
+        "bytes": 308568,
+        "sha256": "984dc436b7f1f299613aad4bdc3ed394a5040169122f00d385dce86da578986a"
+      }
+    ],
+    "rejection_reason": "Second full-tree attempt is coral-like woody branches with no crown. Direct raw FBX double-sided geometry diagnostic excludes importer/opacity/backface loss."
+  },
+  "MapleCanopy": {
+    "generation_id": "d96319ec-8b65-49fb-b939-c31facad4a97",
+    "status": "completed",
+    "generator": "Hyper3D Rodin Gen-2.5-Medium",
+    "geometry": "Quad FBX",
+    "polygon_target": 16000,
+    "target_height_metres": 1.8,
+    "prompt": "Generate ONLY the dense red maple FOLIAGE CROWN MODULE in the image. Broad umbrella canopy, 5m wide and 1.8m high. Solid opaque 3D leafy volumes made of 5-7 interlocking rounded angular lobes covered in overlapping red maple leaves. Continuous thick foliage masses with dense leaf silhouettes, no holes through body. Flat underside for later placement onto an existing separate trunk. NO TRUNK, NO BRANCHES, NO STEMS, NO ROOTS, no woody structure, no coral. No ground, rocks, pedestal or environment. Actual opaque volumetric foliage, no thin leaf cards. Matte dark vermilion red #982F31, painted broad color planes, no tiny photographic texture noise. Whole single canopy isolated. All geometry including leaf volume required.",
+    "source": "Docs/WuxiaBossDuel/OutdoorArtDirection/02-Rodin-Canopy-Reference.png",
+    "reference_document": "Built-in imagegen isolated dense foliage reference derived from displayed outdoor art-direction image",
+    "source_sha256": "f6df8f729fc37eeefcb4b89b6b139bbc6a54fded745f61c58c7b91320d659ad2",
+    "reason": "One explicitly authorized strategy change after two proven canopy failures; independent crown only.",
+    "files": [
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/base_basic_pbr.fbx",
+        "bytes": 7761980,
+        "sha256": "c15370846a314053a285d34baff592d3d5e71f692be1cebd9ea552dd7aa19c76"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/texture_diffuse.png",
+        "bytes": 2594242,
+        "sha256": "8c5bcc2c0ac49b4e9e97106db9180d3029ba33bbcb2ce4af4cd5b2b2fee88368"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/texture_normal.png",
+        "bytes": 2534626,
+        "sha256": "276edd64c2e2fa59670a353739222d9a4b9766611d37e65aed6b248888035562"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/texture_roughness.png",
+        "bytes": 898828,
+        "sha256": "9d7e6b29538e4467f59bd7cb8489a03785d1b3a832792685736e2448ecc889a9"
+      },
+      {
+        "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/texture_metallic.png",
+        "bytes": 757826,
+        "sha256": "c12419656d52128d48fff91daa8ac9aab6ea9c48bb1b43b0d26f75279a9c50aa"
+      }
+    ]
+  }
+}

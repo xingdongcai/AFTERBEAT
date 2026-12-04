@@ -1,22 +1,53 @@
 AFTERBEAT Wuxia animation sources
 Verified 2026-12-04
 
+Hyper3D Rodin official animation catalog (account-provided assets; not CC0)
+Idle = human_000093, Standing idle, 8.333333s.
+Walk = human_000089, Walking, 1.033333s, catalog travel 1.8452243665m per cycle.
+Read-only CLI verification: hyper3d --output json animation-catalog --category human
+Exact presets also verified using hyper3d --output json animation-presets --category human.
+The existing original export Assets/MidnightMusicRoom/Art/Xiami04V3/Xiami04_BJD_Official8_Source.fbx contains Armature|human_000093 and Armature|human_000089.
+Local preparation evidence: Assets/MidnightMusicRoom/Art/Xiami04V3/Profiles/V3-asset-preparation.json.
+A byte-identical copy is imported independently as Humanoid at Assets/Wuxia/Editor/AnimationSources/RodinOfficialLocomotion.fbx; its companion JSON records SHA-256 and the verified catalog entries.
+The initial Idle/Walking reuse left the old scene and source importer unchanged and did not create a new paid rigging request. These two takes supply the established Idle and Walking motions; the later paid stopping-candidate sampling is recorded separately below. No authored replacement motion or rhythmic additive layer is applied.
+Walking extracts planar body root motion instead of baking its forward travel into the bones. Gameplay owns world displacement; the unmodified Humanoid take supplies the gait. Runtime cycle distance is the clip's extracted average planar speed times clip length, target humanScale and target world scale (about 1.803m Hero / 1.826m Boss), not the differently sized catalog preview's 1.845m distance. Idle/walk crossfades retain continuous source time. Root extraction reference: https://docs.unity.com/en-us/engine/6000.6/script-reference/unityeditor/modelimporterclipanimation/lockrootpositionxz
+The current Rodin target avatars face +Z visually, but this retargeted take moves their planted shoes toward +Z as source time increases. CPU skin-center traces confirm this (about +1.78m/cycle Hero, +1.80m/cycle Boss); a 180-degree whole-model correction visibly turns their backs. Walking therefore uses one fixed reverse sampling direction for these target rigs, preserving every original curve and maintaining continuous distance-based phase through turns. This is playback calibration, not newly authored motion. Evidence: Docs/WuxiaBossDuel/WalkingReview/*_SourceFeet.csv and Current/Rotated180 front-view PNGs. Actual moving-foot/world traces and video still need to be judged alongside these static samples.
+Rodin rigging supports --animation-preset with these exact IDs; the already downloaded 089/093 originals made a new request unnecessary for that initial reuse only.
+
+Current bounded stopping uses the same human_000089 Walking take, plus WalkMirror.anim made with Unity's standard Humanoid mirror setting; original/mirrored pose-cache comparisons confirmed the mirror is effective. No replacement leg keyframes are authored. On release, the current walking phase continues with monotonically decreasing forward control-root speed, capped at 0.30 seconds and 0.27 metres. Each target avatar's baked shoe vertices are sampled in advance. If an original walking pose with both shoe minima at or below 3.5cm is reachable within that budget, the lower-body pose stops there; an already suitable pose may stop immediately. Otherwise a short standard blend selects the closest foot-position match among original or mirrored Walking poses using a 4cm shoe-height threshold inside the same control budget. Idle human_000093 continues on the upper body, and the held lower-body pose is matched once when walking resumes. The layer includes the original foot IK channels; no new procedural limb motion is added. The 2026-12-04 09:01:45 UTC standalone capture contains 834 frames and passed a limited independent visual review for no left/right stride reversal, large pose jump, visibly raised-foot freeze, or uncontrolled continued movement in the inspected stop/restart sequences. Remaining centimetre-scale retargeting/blending foot error and the broad held walking stance are disclosed; this is not a zero-slip or unrestricted natural-gait claim. Evidence: Docs/WuxiaBossDuel/WalkingReview/Runtime/Report.json and IndependentReview.md.
+
+Later Rodin stopping/idle candidate sampling (not CC0; source review completed, 106 rejected for runtime)
+On 2026-12-04, one additional paid batch was submitted: 30e4adb8-7f18-451a-9ef7-67b8275e952d. It sampled seven original catalog takes: human_000090, human_000091, human_000092, human_000106, human_000088, human_000089, and human_000093. The recorded account debit or reservation is 0.5 credits; there was one paid submission for this sampling batch, not seven separate submissions.
+The input was Assets/Wuxia/Editor/RodinParts/Hero/HeroBody.glb, using the human bone template and FBX output. The completed download is Assets/Wuxia/Editor/AnimationSources/RodinStopCandidates.fbx, SHA-256 409152ac1d8c689cb51f670b80ae0f9c727ea75ac99d0c96d584104dcd75279d. The companion RodinStopCandidates.json records the source model hash, task ID, presets, completion and observed credit change.
+The downloaded scene was centered around the body rather than the ground. Tools/Animation/normalize_rodin_fbx_origin.py creates the separate RodinStopCandidatesGrounded.fbx with one global +Y 0.944698m translation. Armature and Mesh_0 scene roots, seven corresponding root-Y channels, and 210 global bind/Pose matrices receive the same coordinate translation. Independent binary-node comparison confirmed all other 3332 animation curves and the Geometry node remain byte-identical; bone-local motion, weights and curve tangents are preserved. The original downloaded FBX remains unchanged. RodinStopCandidatesGrounded.json records the transformation and derived SHA-256 1d5c1a15fbae2ffe62d79bc6d2d9d711b30012267be7bd4d66cac033470ebd48.
+This preservation statement concerns the fixed-origin derived FBX. Extracted runtime test clips additionally use Humanoid retargeting, optional mirroring, playback trimming/reverse sampling and a documented constant source-specific floor correction; they are not claimed to be byte-identical copies of the downloaded takes.
+human_000106 was reviewed and rejected for forward walking stops. The initial StopTailTrial used editor PreviewAnimationClip resources stripped from standalone and therefore did not activate the layer. StopTailActive used normal AnimationClip resources but omitted the FootIK mask channels, retaining the underlying Idle foot targets. Raw/layer comparisons at phases .30/.60/.80 confirmed that enabling those channels reproduces the source foot coordinates. Both integration faults were corrected before judging the actual source: StopTailIK then showed the original 106 is a backward brake on these target rigs, while the reversed tail still shifted feet and decelerated then accelerated before rest. It is unsuitable for the intended forward walking stop. Current runtime does not load StopMotion, Stop or StopMirror; Prepare now exports only the Walking mirror in addition to the established eleven actions. The 106 source and test resources remain as historical review evidence, not active runtime motions. Evidence is archived in Docs/WuxiaBossDuel/WalkingReview/StopTailTrial, StopTailActive, StopLayerMask/Mask.csv and StopTailIK/Status.json.
+
 Kay Lousberg, KayKit Character Animations
 The author's official product page identifies the animation pack as CC0 and permits personal and commercial use. It also describes humanoid retargeting for other character rigs.
 https://kaylousberg.com/game-assets/character-animations
 https://kaylousberg.itch.io/kaykit-character-animations
 Local source is Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/KayKit_Medium_Combat.fbx.
-Used clips are Melee_1H_Attack_Slice_Horizontal (Light), Melee_1H_Attack_Slice_Diagonal (Heavy), Melee_1H_Attack_Stab (Thrust), Melee_Blocking (Guard), and Melee_Block_Hit (Parry).
+Used clips are Melee_1H_Attack_Slice_Horizontal (Light), Melee_1H_Attack_Slice_Diagonal (Hero Heavy), Melee_1H_Attack_Stab (Thrust), Melee_Blocking (Guard), and Melee_Block_Hit (Parry).
 A separate KayKit package LICENSE file was not present alongside the existing FBX. The official author's declaration above was checked directly.
 
 Paul Laulhe, Quaternius Universal Animation Library Standard
 The official product page labels the library CC0 and permits personal, educational and commercial use.
 https://quaternius.com/packs/universalanimationlibrary.html
 Local source is Assets/MidnightMusicRoom/Editor/AnimationSourcesV32/Quaternius_UAL1_Standard.fbx.
-Used clips are Armature|Idle_Loop (Idle), Armature|Jog_Fwd_Loop (Walk), Armature|Roll (Dodge), Armature|Hit_Chest (Hurt), and Armature|Death01 (Death).
+Used clips are Armature|Roll (Dodge), Armature|Hit_Chest (Hurt), and Armature|Death01 (Death). Idle and Walk now use the actual Rodin catalog takes above; Jog_Fwd_Loop is no longer used.
 The existing project source record is Assets/MidnightMusicRoom/Resources/Animation/CombatReadabilityV47/SOURCE-LICENSE.txt.
+
+Paul Laulhe, Quaternius Universal Animation Library 2 Standard
+https://quaternius.com/packs/universalanimationlibrary2.html
+The author's official page explicitly marks this library CC0 and permits personal, educational and commercial use.
+Local source is Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/Quaternius_UAL2_Standard.fbx.
+BossSlam uses the original full Armature|Sword_Regular_C take, with the same forward-axis conversion as the source review, and a constant hand-relative weapon mount of local Z=-45 degrees for this action only. No limb corrections or new motion keyframes are added. The same 1.06m Rodin sword is retained.
+The inspected Boss preview reached blade-tip Y=2.2005m, then Y=.0151m at original phase .6500 (impact mapping); the whole original motion minimum is -.0017m. The source action has a brief .1860m maximum sole lift. This is authored attack motion, not a recurring idle/walk bounce.
+Evidence: Docs/WuxiaBossDuel/BossSlamRefined/Summary.csv and Trajectories.csv, with GPU pose PNGs. Other attacks, idle, walk and guard retain their previous weapon mounting.
+The previously considered KayKit Melee_1H_Attack_Chop is not used for BossSlam because its retargeted blade stayed over .55m above ground.
 
 CC0 1.0 legal text
 https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
-Adaptations include Unity Humanoid retargeting onto the generated Rodin models, Quaternius forward-axis correction, gameplay-time contact remapping, hand-mounted independent sword, root-origin correction, and per-character grounding. Character models were separately generated with the user's Rodin account.
+Adaptations include Unity Humanoid retargeting onto the generated Rodin models, Quaternius forward-axis correction, gameplay-time contact remapping, original walking clip playback synchronized to travel, hand-mounted independent sword, root-origin correction, and per-character grounding. No procedural limb swing, hip/spine twist, beat bob, or additive jumping is applied to these fighters. Character models were separately generated with the user's Rodin account.

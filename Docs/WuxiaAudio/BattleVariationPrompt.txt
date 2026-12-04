@@ -1,0 +1,34 @@
+《Mist Courtyard Duel》战斗变奏制作单
+
+目标：当前这首用于标题/普通移动；战斗版是同一主题的更紧张编配。
+此词包形成后，用户已提供起点对齐的 fadeinwav / battlemusic 两个版本，并接入为探索/战斗配对。
+以下保留为之后制作新地图变奏的参考；当前资产状态以 README 和 AudioHandoff.json 为准。
+
+推荐：在 Studio 复制原曲工程，保留主题旋律、调式、速度、段落和小节位置，
+新增战斗鼓、低弦和琵琶节奏层，导出 Calm / Combat 两个完整混音。
+完整混音最容易直接接入当前游戏；可额外导出分轨，供之后做强度分层。
+不要凭旧提示词强行改成96BPM或D小调，以实际原曲工程为准。
+
+Studio 新增战斗层的英文提示词：
+Add separate combat percussion and low-string layers locked to this project's existing tempo and downbeats. Preserve the existing melody, harmony, key, tempo and arrangement. Build restrained but urgent Chinese wuxia duel tension with tight tanggu drum pulses, dry wooden percussion, low bowed-string ostinatos and short pipa rhythmic accents. Let the original guqin and xiao motif remain clearly recognizable. Increase rhythmic density and articulation rather than master loudness. Keep the midrange spacious for sword clashes and parries. Maintain the same section lengths and musical grid. No vocals, no choir, no EDM drop, no modern trap drums, no electric guitar, no combat sound effects, no long intro and no baked-in fade-out.
+
+如果从音频重新编配：在原曲上用 Remix → Cover，音频作为参考。
+这个方式会生成新的表演与编配，旋律、速度与结构仍须人工核对，不能承诺逐拍一致。
+
+Cover 战斗编配英文提示词：
+Instrumental combat variation of the provided Mist Courtyard Duel track. Retain its recognizable main melody, tonal center, harmonic identity and original tempo. Re-orchestrate it for a tense intimate wuxia sword duel: tighter pipa ostinatos, agile low bowed strings, measured tanggu drum pulses, dry wooden percussion and restrained metallic accents. Keep the guqin and breathy xiao theme audible. More rhythmic urgency, sharper articulation and mounting tension, while retaining breathing space for sword sound effects. Preserve the original theme instead of introducing a new tune. Controlled bass and moderate dynamics. Begin with a usable combat passage, maintain a stable repeatable groove, no long quiet introduction, no final fade-out. No vocals, no lyrics, no choir, no electronic dance drop, no triumphant brass, no weapon or impact sound effects.
+
+交付建议：
+1. 首选两个速度一致、主题相同的版本；不必把战斗版做得更响。
+2. 导出 Combat 完整混音 WAV；如果保留分轨，另外提供鼓/低弦层即可。
+3. 尽量保留同一小节起点和段落长度。当前游戏支持按秒交叉淡化；
+   完整Cover不是严格同步分轨，不能默认它与原曲相位或拍点一致。
+4. 音频内不要烘焙长渐入/渐出，实际切换由游戏在遭遇发生时控制。
+5. 游戏默认进入战斗1.5秒交叉淡化；持续脱战4秒后用3秒回探索。
+   当前单Boss从进入攻击范围/首次命中起锁定交战，到胜败才结束。
+
+官方参考（2026-12-04核对）：
+Cover保留旋律、改变曲风：https://suno.com/products/covers
+当前Remix入口：https://help.suno.com/en/articles/6050497
+Studio轨道/分轨/导出：https://help.suno.com/en/articles/13670529
+Studio基础编配与新增乐器：https://help.suno.com/en/articles/7940161

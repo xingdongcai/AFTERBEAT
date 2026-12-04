@@ -1,0 +1,61 @@
+{
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T05:57:31.455909+00:00",
+  "specification": "按键提示UI规范.md",
+  "sourceFrozen": true,
+  "runtimeSourceSha256": "fac865aba3c39674e098dbec31ebfaa50bf8b8b5e01951cfebd960a25c059b1f",
+  "isolatedCSharpCompile": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "unityVersion": "6000.6.12f1"
+  },
+  "preview": {
+    "passed": true,
+    "report": "preview-verification.json",
+    "screenCount": 11,
+    "resultScreens": [
+      "Victory",
+      "Defeat"
+    ],
+    "checked": "Keycap typeface/40 or 52 height/screen bounds; R/Enter retry; Esc confirmation and cancel; arrows/Enter confirm title; R cannot bypass modal; volume adjustment 5%"
+  },
+  "standalone": {
+    "status": "PASS1600x900 and1920x929, including all12 screens and full-window masks; sourceFrozen",
+    "required": [
+      "Title",
+      "Gameplay",
+      "Pause",
+      "Controls",
+      "Settings",
+      "Story",
+      "ConfirmTitle",
+      "ConfirmQuit",
+      "Victory",
+      "Defeat",
+      "DefeatConfirmTitle"
+    ],
+    "report": "standalone-ui-review.json"
+  },
+  "textureReplacement": {
+    "changed": [
+      "menu-default",
+      "menu-focus",
+      "menu-pressed",
+      "menu-disabled",
+      "keycap",
+      "divider",
+      "panel-dark",
+      "sword-seal",
+      "health-frame",
+      "boss-frame",
+      "gold-fill",
+      "title-background",
+      "logo-zhaoye"
+    ],
+    "sourceMatchesRuntime": true,
+    "hashManifest": "png-source-sha256-v1.4.json"
+  },
+  "displayFontVerification": "font-verification.json",
+  "checkpointCopy": "Updated to host-confirmed entrance/checkpoint restart/heal/exit-to-complete semantics; no layout or shader changes"
+}

@@ -1,0 +1,9 @@
+Temporary source-setting comparison only; no animation assets changed.
+Hero original Idle L=(0.22491, 0.00884, -0.11331) R=(0.00078, 0.00939, -0.00413)
+  closest original Walk phase=0.075000 squaredXZError=0.042806 L=(0.12132, 0.06728, -0.06734) R=(-0.06837, 0.02160, 0.15455)
+Hero COM-extracted Idle L=(0.21041, 0.00884, -0.04220) R=(-0.01372, 0.00939, 0.06697)
+  closest original Walk phase=0.066667 squaredXZError=0.016829 L=(0.11867, 0.07553, -0.03355) R=(-0.06906, 0.02017, 0.13962)
+Boss original Idle L=(0.29478, 0.01392, -0.12212) R=(0.06852, 0.01090, -0.01683)
+  closest original Walk phase=0.075000 squaredXZError=0.043763 L=(0.19061, 0.07302, -0.07360) R=(0.00319, 0.02238, 0.14531)
+Boss COM-extracted Idle L=(0.28153, 0.01392, -0.04982) R=(0.05528, 0.01090, 0.05546)
+  closest original Walk phase=0.066667 squaredXZError=0.017135 L=(0.18863, 0.08134, -0.03942) R=(0.00222, 0.02102, 0.13017)

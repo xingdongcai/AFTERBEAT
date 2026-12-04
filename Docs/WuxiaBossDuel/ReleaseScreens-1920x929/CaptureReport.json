@@ -1,0 +1,31 @@
+{
+    "width": 1920,
+    "height": 929,
+    "samples": 730,
+    "averageFps": 303.9609375,
+    "p95FrameMilliseconds": 3.933709144592285,
+    "graphicsDevice": "Apple M4",
+    "unity": "6000.6.12f1",
+    "note": "Short standalone visual fixture, not a full-route playthrough or sustained combat benchmark. After the entrance exploration image, this capture selects the final encounter for water/UI inspection; route progression is verified separately.",
+    "heroRoot": {
+        "x": 55.20000076293945,
+        "y": -3.2150001525878906,
+        "z": 49.10000228881836
+    },
+    "bossRoot": {
+        "x": 55.20000076293945,
+        "y": -3.2150001525878906,
+        "z": 50.846004486083984
+    },
+    "telegraphOrigin": {
+        "x": 55.20000076293945,
+        "y": -3.2150003910064697,
+        "z": 50.846004486083984
+    },
+    "telegraphActive": true,
+    "telegraphRendererEnabled": true,
+    "telegraphPlaneY": -3.2089998722076416,
+    "bossStateRemaining": 0.7596743106842041,
+    "frameDelta": 0.003084332449361682,
+    "telegraphRenderQueue": 3100
+}

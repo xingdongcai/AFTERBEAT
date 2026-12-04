@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "source_alignment": "User states both exports are aligned at their start; decoded sample counts also match.",
+  "processing": {
+    "shared_gain_db": -3.64,
+    "boundary_ramp_seconds": 0.005,
+    "trimmed_samples": 0,
+    "padded_samples": 0,
+    "pitch_or_tempo_change": false
+  },
+  "tracks": [
+    {
+      "role": "FadeIn",
+      "user_path": "/Users/nova/Library/Messages/Attachments/24/04/799DA35D-4210-4032-B550-7D2C53AD7D86/fadeinwav(1).m4a",
+      "archived_original": "Docs/WuxiaAudio/MusicSources/Aligned_FadeIn_Original.m4a",
+      "source_sha256": "4c5c14bf1d266ec64763623fa2775bad2b946c3cab173757e4945f34fbc5fc8b",
+      "output": "Assets/Wuxia/Resources/Wuxia/Audio/Music/WaterCourt_Aligned_FadeIn.wav",
+      "guid": "2fb402057fce5702b56ce34981fdcaef",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 9874368,
+      "seconds": 205.716,
+      "source_lufs": -17.4,
+      "expected_output_lufs": -21.04,
+      "output_peak_dbfs": -5.997984028184023,
+      "output_sha256": "ad55be800fd42aa72dfc7d2849154d19fc37e5e20ac9d1027eda330ee6269900"
+    },
+    {
+      "role": "Battle",
+      "user_path": "/Users/nova/Library/Messages/Attachments/2e/14/CF1A615E-FCE4-4A0B-BA76-FEF6730FE230/battlemusic(1).m4a",
+      "archived_original": "Docs/WuxiaAudio/MusicSources/Aligned_Battle_Original.m4a",
+      "source_sha256": "ec885f0384c568f68db46b30a5817f98e565d6e41a56e04d9d7b592bc21a31e9",
+      "output": "Assets/Wuxia/Resources/Wuxia/Audio/Music/WaterCourt_Aligned_Battle.wav",
+      "guid": "2abc10cd04525e03a177dc731aa6c777",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 9874368,
+      "seconds": 205.716,
+      "source_lufs": -16.36,
+      "expected_output_lufs": -20.0,
+      "output_peak_dbfs": -5.952040798532932,
+      "output_sha256": "1820aec412272e44704f357b929359812b6365f9fafc3dfcfddc16d39f6c4519"
+    }
+  ],
+  "equal_power_mix_peak_checks": [
+    {
+      "battle_blend": 0.0,
+      "peak_dbfs": -5.997984028184023
+    },
+    {
+      "battle_blend": 0.1,
+      "peak_dbfs": -6.184716399507599
+    },
+    {
+      "battle_blend": 0.2,
+      "peak_dbfs": -6.434612098222734
+    },
+    {
+      "battle_blend": 0.30000000000000004,
+      "peak_dbfs": -6.46104789127652
+    },
+    {
+      "battle_blend": 0.4,
+      "peak_dbfs": -6.673870389042829
+    },
+    {
+      "battle_blend": 0.5,
+      "peak_dbfs": -6.843947024216636
+    },
+    {
+      "battle_blend": 0.6000000000000001,
+      "peak_dbfs": -6.77768463947687
+    },
+    {
+      "battle_blend": 0.7000000000000001,
+      "peak_dbfs": -6.339873962111704
+    },
+    {
+      "battle_blend": 0.8,
+      "peak_dbfs": -5.991032411203996
+    },
+    {
+      "battle_blend": 0.9,
+      "peak_dbfs": -5.8639132666525455
+    },
+    {
+      "battle_blend": 1.0,
+      "peak_dbfs": -5.952040798532932
+    }
+  ],
+  "preview": {
+    "source_start_seconds": 30,
+    "length_seconds": 22,
+    "calm_seconds": 6,
+    "fade_seconds": 4,
+    "battle_seconds": 12
+  },
+  "notes": "Keep both clips on the same DSP start time and running while one is muted. Complete mixes crossfade; they are not additive isolated instrument stems."
+}

@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.4",
   "designResolution": [
     1920,
     1080
@@ -132,7 +132,7 @@
         96
       ],
       "alpha": true,
-      "purpose": "玩家剑印",
+      "purpose": "墨底剑印；撤掉金色菱形边框",
       "unityBorder": [
         0,
         0,
@@ -149,7 +149,7 @@
         78
       ],
       "alpha": true,
-      "purpose": "菜单 default",
+      "purpose": "暗墨菜单 default；浓墨干笔与朱印焦点",
       "unityBorder": [
         32,
         12,
@@ -166,7 +166,7 @@
         78
       ],
       "alpha": true,
-      "purpose": "菜单 focus",
+      "purpose": "暗墨菜单 focus；浓墨干笔与朱印焦点",
       "unityBorder": [
         32,
         12,
@@ -183,7 +183,7 @@
         78
       ],
       "alpha": true,
-      "purpose": "菜单 pressed",
+      "purpose": "暗墨菜单 pressed；浓墨干笔与朱印焦点",
       "unityBorder": [
         32,
         12,
@@ -200,7 +200,7 @@
         78
       ],
       "alpha": true,
-      "purpose": "菜单 disabled",
+      "purpose": "暗墨菜单 disabled；浓墨干笔与朱印焦点",
       "unityBorder": [
         32,
         12,
@@ -217,7 +217,7 @@
         20
       ],
       "alpha": true,
-      "purpose": "细金分隔线",
+      "purpose": "纸白飞白分隔线与朱点",
       "unityBorder": [
         12,
         0,
@@ -234,7 +234,7 @@
         28
       ],
       "alpha": true,
-      "purpose": "血条外框",
+      "purpose": "墨缘生命框",
       "unityBorder": [
         12,
         8,
@@ -251,7 +251,7 @@
         28
       ],
       "alpha": true,
-      "purpose": "血条外框",
+      "purpose": "墨缘生命框",
       "unityBorder": [
         12,
         8,
@@ -302,7 +302,7 @@
         8
       ],
       "alpha": true,
-      "purpose": "运行时水平裁切的填充",
+      "purpose": "兼容旧资源ID；内容已替换为纸白，非金色",
       "unityBorder": [
         0,
         0,
@@ -315,11 +315,11 @@
       "svg": "assets/panel-dark.svg",
       "png": "assets/panel-dark.png",
       "size": [
-        128,
-        128
+        1024,
+        640
       ],
       "alpha": true,
-      "purpose": "通用面板九宫格",
+      "purpose": "墨晕面板；不规则墨缘与淡纸纤维",
       "unityBorder": [
         24,
         24,
@@ -336,7 +336,7 @@
         56
       ],
       "alpha": true,
-      "purpose": "按键框；文字由运行时 UI 根据当前绑定绘制",
+      "purpose": "残墨断边键位签；独立功能字体",
       "unityBorder": [
         10,
         10,
@@ -379,14 +379,98 @@
     "shaderAsset": "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeUiTexture.shader",
     "colorPipeline": "sRGB texture decode -> linear sample multiplied by linear tint -> framebuffer sRGB encode; alpha unchanged",
     "canvasTransform": "1920x1080 design Rect transformed to physical pixels once; centered ScaleAndCrop UV",
-    "solidFillAndText": "Fill linear tint and GUIStyle display colors preserved"
+    "solidFillAndText": "Fill linear tint and GUIStyle display colors preserved",
+    "inkText": {
+      "component": "Assets/Wuxia/WuxiaInkText.cs",
+      "shaderResource": "Wuxia/UI/Zhaoye/ZhaoyeInkText",
+      "method": "TextGenerator cached mesh; Repaint queue then Graphics.DrawMeshNow in screen pixel projection",
+      "specification": "字体与水墨Shader规范.md",
+      "fallback": "GUIStyle for unsupported characters or unsupported shader"
+    }
   },
   "verification": {
-    "status": "PASS at 1600x900",
+    "status": "V1.4 FINAL UI PASS at1600x900 and1920x929, source frozen",
     "report": "source/standalone-ui-review.json",
     "pixelReport": "source/standalone-color-check.json",
     "resourceReport": "source/unity-resource-validation.json",
-    "pngSha256": "source/png-source-sha256.json",
-    "runtimeResourceCount": 24
-  }
+    "pngSha256": "source/png-source-sha256-v1.4.json",
+    "runtimeResourceCount": 25,
+    "inputHintReport": "source/input-hint-verification.json",
+    "fontReport": "source/font-verification.json",
+    "typographyReport": "source/typography-verification.json",
+    "typographyColorReport": "source/standalone-typography-colors.json",
+    "non16x9Report": "source/standalone-non16x9-review.json",
+    "typographyColorReportNon16x9": "source/standalone-typography-colors-1920x929.json",
+    "testedResolutions": [
+      [
+        1600,
+        900
+      ],
+      [
+        1920,
+        929
+      ]
+    ]
+  },
+  "inputHintSystem": {
+    "specification": "按键提示UI规范.md",
+    "visualSpec": "按键提示规范.html",
+    "specScreenshot": "screens/12-input-hint-spec.png",
+    "component": "WuxiaGameUi.Key / HintRow / Footer / Button",
+    "keycapAsset": "assets/keycap.png",
+    "font": "NotoSansSC-Regular",
+    "fontSize": 22,
+    "minimumFontSize": 20,
+    "height": 40,
+    "guideHeight": 52,
+    "keyLabelGap": 12,
+    "groupGap": 28,
+    "focusedButtonKeycap": [
+      84,
+      40
+    ],
+    "resultKeys": {
+      "R": "重新挑战",
+      "↑ ↓": "选择",
+      "Enter": "确认当前选项",
+      "Esc": "打开返回标题确认"
+    },
+    "rawTexturesChanged": true,
+    "selection": "浓墨干笔、飞白、朱印；无发光、无亮边、无橘金"
+  },
+  "style": {
+    "reference": "影之刃零 / Phantom Blade Zero",
+    "ink": "#141618",
+    "paper": "#EEE6D8",
+    "cinnabar": "#982F31",
+    "focus": "浓墨干笔 + 小朱印；禁止金橙、发光、光晕、亮边、硬梯形描边",
+    "menuIdle": "#CEC9BF",
+    "secondaryText": "#B7B7AE"
+  },
+  "replacementTexturesV13": [
+    "menu-default",
+    "menu-focus",
+    "menu-pressed",
+    "menu-disabled",
+    "keycap",
+    "divider",
+    "panel-dark",
+    "sword-seal",
+    "health-frame",
+    "boss-frame",
+    "gold-fill",
+    "title-background",
+    "logo-zhaoye"
+  ],
+  "displayFont": {
+    "name": "志莽行书 / Zhi Mang Xing",
+    "asset": "assets/fonts/ZhiMangXing-Regular.ttf",
+    "runtimeResource": "Wuxia/UI/Zhaoye/ZhiMangXing-Regular",
+    "scope": "Logo, headings, menus, victory/defeat",
+    "glyphAudit": "source/font-verification.json",
+    "runtimeLicense": "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhiMangXing-OFL.txt"
+  },
+  "replacementTexturesV14": [
+    "logo-zhaoye"
+  ]
 }

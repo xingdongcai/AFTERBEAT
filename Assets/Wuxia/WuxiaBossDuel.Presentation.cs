@@ -24,16 +24,23 @@ namespace MidnightMusicRoom
             ApplyVolumes(volumes, false);
             Audio.SetMusic(WuxiaMusicState.Title);
             ui = gameObject.AddComponent<WuxiaGameUi>();
-            ui.Initialize(Restart, SetPaused, ReturnToTitle, Restart, ReadUiSnapshot,
+            ui.Initialize(StartNewLevel, SetPaused, ReturnToTitle, Restart, ReadUiSnapshot,
                 PlayUiCue, input.Hint, () => volumes, value => ApplyVolumes(value, true));
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCapture") >= 0)
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaWalkReview") >= 0)
+                StartCoroutine(CaptureWalkingReview());
+            else if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCombatReview") >= 0)
+                StartCoroutine(CaptureCombatReview());
+            else if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCapture") >= 0)
                 StartCoroutine(CaptureReleaseScreens());
         }
 
         WuxiaUiSnapshot ReadUiSnapshot() => new WuxiaUiSnapshot
         {
             health = rules.Health, maxHealth = rules.MaxHealth,
-            bossHealth = bossHP, bossMaxHealth = MaxBossHP,
+            bossHealth = bossHP, bossMaxHealth = BossMaximumHealth,
+            enemyName = legacyLevel ? EncounterNames[encounterIndex] : "寒江客",
+            levelObjective = LevelObjective,
+            showEnemyHealth = EnemyCanFight && (combatEngaged || !legacyLevel),
             won = rules.Won, dead = rules.Dead,
             bossTelegraph = state == BossState.Windup && !rules.Won && !rules.Dead,
             bossUnblockable = moveIndex == 2,
@@ -46,6 +53,7 @@ namespace MidnightMusicRoom
             // Results block input, while death animation and its audio finish normally.
             bool result = duelStarted && (rules.Won || rules.Dead);
             paused = value && !result;
+            if (paused) walkVelocity = Vector3.zero;
             Time.timeScale = paused ? 0 : 1;
             if (cameraRig) cameraRig.SetPaused(paused);
             if (Audio) Audio.SetPaused(paused);
@@ -54,6 +62,7 @@ namespace MidnightMusicRoom
         void ReturnToTitle()
         {
             duelStarted = false;
+            combatEngaged = false;
             attackTime = dodgeTime = bufferedAttackTime = 0;
             guard = false;
             effects.ResetEffects();
@@ -84,6 +93,7 @@ namespace MidnightMusicRoom
 
         void OnApplicationFocus(bool focused)
         {
+            if (reviewOwnsInput) return;
             if (!focused && duelStarted && !rules.Won && !rules.Dead && ui)
                 ui.ShowPause();
         }
@@ -109,6 +119,11 @@ namespace MidnightMusicRoom
             yield return new WaitForSecondsRealtime(.5f);
             Restart();
             yield return new WaitForSecondsRealtime(.6f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Exploration.png"));
+            yield return new WaitForSecondsRealtime(.3f);
+            PrepareCaptureBoss();
+            BeginEncounter();
+            yield return new WaitForSecondsRealtime(.6f);
             var frameTimes = new List<float>();
             float sampleUntil = Time.unscaledTime + 2.4f;
             while (Time.unscaledTime < sampleUntil)
@@ -116,6 +131,10 @@ namespace MidnightMusicRoom
                 frameTimes.Add(Time.unscaledDeltaTime);
                 yield return null;
             }
+            float telegraphDeadline = Time.unscaledTime + 4;
+            while (state != BossState.Windup && Time.unscaledTime < telegraphDeadline)
+                yield return null;
+            yield return new WaitForSecondsRealtime(.06f);
             float total = 0;
             foreach (float sample in frameTimes) total += sample;
             frameTimes.Sort();
@@ -133,7 +152,7 @@ namespace MidnightMusicRoom
                 telegraphRenderQueue = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").GetComponent<Renderer>().sharedMaterial.renderQueue : -1,
                 telegraphPlaneY = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").position.y : -999,
                 unity = Application.unityVersion,
-                note = "Short standalone approach-scene sample; not a sustained combat benchmark."
+                note = "Short standalone visual fixture, not a full-route playthrough or sustained combat benchmark. After the entrance exploration image, this capture selects the final encounter for water/UI inspection; route progression is verified separately."
             };
             File.WriteAllText(Path.Combine(folder, "CaptureReport.json"), JsonUtility.ToJson(report, true));
             ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Gameplay.png"));
@@ -146,11 +165,106 @@ namespace MidnightMusicRoom
             yield return new WaitForSecondsRealtime(.3f);
             ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Controls.png"));
             yield return new WaitForSecondsRealtime(.4f);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCaptureAllUi") >= 0)
+                yield return CaptureRemainingUi(folder);
             ReturnToTitle();
             ui.ShowTitle();
             Debug.Log("WUXIA_CAPTURE_COMPLETE " + folder);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wuxiaCaptureExit") >= 0)
                 Application.Quit();
+        }
+
+        IEnumerator CaptureUiScreen(string folder, string name, WuxiaUiScreen expected)
+        {
+            yield return new WaitForSecondsRealtime(.35f);
+            if (ui.ScreenState != expected)
+                throw new InvalidOperationException($"UI capture {name}: expected {expected}, got {ui.ScreenState}");
+            ScreenCapture.CaptureScreenshot(Path.Combine(folder, name + ".png"));
+            yield return new WaitForSecondsRealtime(.35f);
+        }
+
+        // Explicit capture flag only: exercise real menu callbacks and confirmed combat
+        // contacts so result-page renders use the same state and audio as normal play.
+        IEnumerator CaptureRemainingUi(string folder)
+        {
+            ui.SendMessage("Back");
+            yield return null;
+            ui.ShowSettings();
+            yield return CaptureUiScreen(folder, "Settings", WuxiaUiScreen.Settings);
+            ui.SendMessage("Back");
+            yield return null;
+            ui.SendMessage("Activate", 3);
+            yield return CaptureUiScreen(folder, "ConfirmTitle", WuxiaUiScreen.ConfirmTitle);
+            ui.SendMessage("Activate", 1);
+            yield return null;
+            ui.SendMessage("Activate", 2);
+            yield return CaptureUiScreen(folder, "Story", WuxiaUiScreen.Story);
+            ui.SendMessage("Back");
+            yield return null;
+            ui.SendMessage("Activate", 3);
+            yield return CaptureUiScreen(folder, "ConfirmQuit", WuxiaUiScreen.ConfirmQuit);
+            ui.SendMessage("Back");
+
+            Restart();
+            PrepareCaptureBoss();
+            PlaceCaptureOpponents();
+            state = BossState.Recovery;
+            stateTime = bossRecoveryDuration = 100;
+            for (int i = 0; i < 12; i++)
+            {
+                AdvanceCombat(.01f, Vector3.zero, false, false, true, false);
+                AdvanceCombat(.86f, Vector3.zero, false, false, false, false);
+            }
+            if (legacyLevel)
+            {
+                FreeRhythmCombatController.Teleport(hero.body, legacyLevel.Exit);
+                AdvanceCombat(.01f, Vector3.zero, false, false, false, false);
+            }
+            yield return new WaitForSecondsRealtime(2);
+            yield return CaptureUiScreen(folder, "Victory", WuxiaUiScreen.Victory);
+            ui.SendMessage("Activate", (object)0);
+            yield return null;
+            if (rules.Won || rules.Dead || rules.Health != rules.MaxHealth || bossHP != BossMaximumHealth)
+                throw new InvalidOperationException("Result-page retry did not restore the duel.");
+            PrepareCaptureBoss();
+            PlaceCaptureOpponents();
+            for (int i = 0; i < 5; i++) ResolveBossContact();
+            yield return new WaitForSecondsRealtime(2);
+            yield return CaptureUiScreen(folder, "Defeat", WuxiaUiScreen.Defeat);
+            ui.SendMessage("Back");
+            yield return CaptureUiScreen(folder, "DefeatConfirmTitle", WuxiaUiScreen.ConfirmTitle);
+            ui.SendMessage("Activate", 1);
+            yield return null;
+            if (ui.ScreenState != WuxiaUiScreen.Title || duelStarted)
+                throw new InvalidOperationException("Result-page confirmed return did not reach title.");
+            File.WriteAllText(Path.Combine(folder, "CompleteUiFlow.txt"),
+                "PASS title, gameplay, pause, controls, settings, story, both confirmations, victory and defeat.\n" +
+                "PASS twelve real heavy contacts defeat the final enemy, followed by an explicit exit-position fixture; result retry restores health; five boss contacts reach defeat; confirmed return reaches title.\n" +
+                "Visual capture selects the final encounter and exit by fixture. This is not evidence of playing through the whole level. No player save data is changed.\n");
+        }
+
+        void PlaceCaptureOpponents()
+        {
+            FreeRhythmCombatController.Teleport(hero.body, legacyLevel ? legacyLevel.BossSpawn - Vector3.forward * 1.55f : new Vector3(0, 0, -3.5f));
+            FreeRhythmCombatController.Teleport(enemy.body, hero.Root.position + Vector3.forward * 1.55f);
+            hero.Root.rotation = Quaternion.identity;
+            enemy.Root.rotation = Quaternion.Euler(0, 180, 0);
+            Physics.SyncTransforms();
+        }
+
+        void PrepareCaptureBoss()
+        {
+            if (!legacyLevel) return;
+            checkpoint = 2;
+            checkpointCleared = 3;
+            ResetDuel();
+            FreeRhythmCombatController.Teleport(hero.body, legacyLevel.BossSpawn - Vector3.forward * 4.3f);
+            hero.Root.rotation = Quaternion.identity;
+            enemy.Root.rotation = Quaternion.Euler(0, 180, 0);
+            cameraYaw = -10;
+            cameraRig.ResetView(new Core.Cell(0, 1));
+            cameraRig.SetOrbitAngles(cameraYaw, 13);
+            Physics.SyncTransforms();
         }
     }
 }

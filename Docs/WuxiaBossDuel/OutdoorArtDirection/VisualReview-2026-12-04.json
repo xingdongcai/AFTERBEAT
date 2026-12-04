@@ -1,0 +1,68 @@
+{
+  "capture_type": "Unity editor Camera.Render in disposable scene, not standalone player",
+  "exit_review": "PASS after lateral reposition: new 05 image visibly shows continuous open fog-colored aperture through gate, flanking rocks stay outside it. Initial rejected evidence preserved in ExitBeforeReposition.png.",
+  "subsequent_change": "Only Rocks group x59->75 at y-5.8 z76, scale2.8 yaw80 unchanged",
+  "status": "Outdoor layout visual review passed; standalone player water quality remains unverified",
+  "initial_capture_time_local": "2026-12-04 14:36:48-49 Asia/Hong_Kong",
+  "initial_shots": [
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/01_Entrance.png",
+      "sha256": "e82b90733273052b5e7bc2b5b7de4cc0bc7bc2ebdf4b8ee72806e0dd5681b40d"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/02_Corridor.png",
+      "sha256": "27e59dc3321afdec74951c9fb4a46ba2a8e5f6b29c42c0435b711c9e291bd17c"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/03_Bridge.png",
+      "sha256": "46de24be98c8243699cd2adfd69dc6450b353bb1791d0195539dd4e291588fe1"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/04_Stairs.png",
+      "sha256": "c7640c5af42562db5bd86455d68c9aad6504bbd9b8f36387f7d50a729ad1b628"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/05_LowerWaterCourt.png",
+      "sha256": "c5350cf27340855a2a829d99e22b0f15d3f99a57a47b90c7370e62e502881247"
+    }
+  ],
+  "latest_capture_time_local": "2026-12-04 14:39:49-50 Asia/Hong_Kong",
+  "latest_shots": [
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/01_Entrance.png",
+      "sha256": "092dc5fb91bba715a9e9a4c3d358081a034f78d7c4bd3802b61ae3900a1cac2a",
+      "mtime_local": "2026-12-04T14:39:49"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/02_Corridor.png",
+      "sha256": "a3929047d08d469a25b8dee641953f6be9f12f60c01627b41a291324fda5c50a",
+      "mtime_local": "2026-12-04T14:39:49"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/03_Bridge.png",
+      "sha256": "ef2a5506c38b32abe049868e67376690bc3adff25a204bdf0e01caad567b16b9",
+      "mtime_local": "2026-12-04T14:39:49"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/04_Stairs.png",
+      "sha256": "ff8b13d6325a4f876f586533fb9c7e0d1cb998943330fedfa7f5d1cc649b72c4",
+      "mtime_local": "2026-12-04T14:39:50"
+    },
+    {
+      "file": "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview/05_LowerWaterCourt.png",
+      "sha256": "4de49f0781fe075caafc43f380a9db7718f0b3520a446b9b2b503acd5acb8b17",
+      "mtime_local": "2026-12-04T14:39:50"
+    }
+  ],
+  "colliders": {
+    "total_baked": 53,
+    "ground": 49,
+    "gate_groups": 3,
+    "gate_blockers": [
+      2,
+      1,
+      1
+    ],
+    "active_in_open_gate_preview": 49
+  }
+}

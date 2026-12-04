@@ -1,0 +1,19 @@
+{
+  "font": "志莽行书 / Zhi Mang Xing",
+  "source": "https://github.com/google/fonts/tree/main/ofl/zhimangxing",
+  "fontSha256": "644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969",
+  "chineseUiCodepointsChecked": 280,
+  "missingChineseGlyphs": "",
+  "displaySymbols": {
+    "◇": false,
+    "·": false,
+    "“": true,
+    "”": true,
+    "？": true,
+    "，": true,
+    "、": true,
+    "。": true
+  },
+  "passed": true,
+  "scope": "Title wordmark, screen headings, menu items, victory/defeat titles; key labels and body copy remain Noto Sans SC for readability"
+}

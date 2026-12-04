@@ -1,0 +1,47 @@
+{
+  "generation_id": "24dbe5b3-c612-4ffc-8e86-94db4c17ca03",
+  "status": "rejected_visual",
+  "generator": "Hyper3D Rodin Gen-2.5-Medium",
+  "geometry": "Quad FBX",
+  "polygon_target": 12000,
+  "target_height_metres": 5.8,
+  "prompt": "Generate the COMPLETE mature red maple tree in the reference INCLUDING THE ENTIRE VISIBLE RED LEAF CROWN. The leaves are essential solid 3D geometry clusters, many recognizable red maple leaf shapes with serrated lobes, dense but restrained canopy across the branching silhouette, not bare branches and not texture-only invisible leaves. Thick weathered trunk, powerful roots, a few major spreading branches, dark vermilion red foliage. Whole tree 5.8 metres high, trunk rooted at origin. No ground island, no grass, no rock pedestal, no other objects. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+  "source": "Docs/WuxiaBossDuel/RodinSources/Maple.png",
+  "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+  "reference_note": "Original isolated red maple reference, complete geometry including canopy.",
+  "files": [
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/base_basic_pbr.fbx",
+      "bytes": 12738076,
+      "sha256": "1c4cdcbe2b03868fbf34a3e9207af6cdba9a215b3afb05d4fc99cfc6acc4d933"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_diffuse.png",
+      "bytes": 5278803,
+      "sha256": "c3a834b12bc819a33b8b133e2003ae18bfbc14cf48f30eaa98b9c568d589e219"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_normal.png",
+      "bytes": 5209282,
+      "sha256": "06173b5be04927806341b5ef51afcefaf89186ab8464bc60c583824185a3c4df"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_roughness.png",
+      "bytes": 1306839,
+      "sha256": "bcaaeb45cfbdb0b040b96515aad54b0a1cb0b041dad80fbdc8513d2407e4fa51"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleFull/texture_metallic.png",
+      "bytes": 123749,
+      "sha256": "268276fb2a4b571ba9c35eb27282995a177b764d2d59f29e02391eb90024d817"
+    }
+  ],
+  "rejection_reason": "Actual Unity prop preview: bare trunk and branches, no required red leafy crown",
+  "archived_files": [
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/base_basic_pbr.fbx",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_diffuse.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_normal.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_roughness.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/MapleFull/24dbe5b3-c612-4ffc-8e86-94db4c17ca03/texture_metallic.png"
+  ]
+}

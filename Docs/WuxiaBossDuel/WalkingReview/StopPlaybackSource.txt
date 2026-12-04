@@ -1,0 +1,39 @@
+Rodin 行走与收步：最终来源与有限验收（2026-12-04）
+
+当前运行版本
+使用已有 Rodin 官方 human_000089 Walking（原片 1.033333 秒）和 human_000093 Standing idle（原片 8.333333 秒）。第一次复用这些已有片段未提交付费任务。
+来源：Assets/MidnightMusicRoom/Art/Xiami04V3/Xiami04_BJD_Official8_Source.fbx。
+Wuxia 独立导入副本：Assets/Wuxia/Editor/AnimationSources/RodinOfficialLocomotion.fbx。
+SHA256：1ce81a7f47a07e9ef74cd8c35d3511d7c77dec8dec5d8a0f226465e9dbfd441a。
+详细原目录验证与长度记录：RodinOfficialLocomotion.json。
+
+当前播放适配不是新创动作：
+1. Walking 固定反向采样、提取根位移，按实际移动距离推进相位。此方向由目标模型的原脚位轨迹确认，所有原曲线保持。角色实际步周期距离由源平均速度、长度、目标 humanScale 和世界缩放求得（Hero 约 1.803 m）。
+2. 正常行走朝向输入，速度上限 1.8 m/s；普通输入的速度滤波由主控制器负责。起步、转向仍可即时打断停止。
+3. 松键沿同一 Walking 相位减速，CharacterController 实际延续最多 .30 秒 / .27 米。已在合适落脚窗口时允许立即保持，不能强迫先走最小距离。
+4. 下肢/Root/FootIK 同时使用当前 Walking 来源，上身继续原 093。包括 FootIK 的原因已由 StopLayerMask/Mask.csv 证实：漏掉该目标时下层 Idle 会把腿拉回。
+5. 在可达预算内选择双鞋最低点不超过 3.5 cm 的原片姿态；找不到时短融合到最近、双鞋不超过 4 cm 的原 Walking 或标准镜像姿态。脚位匹配优先，不能为几毫米高度差把两腿跨步互换。所有候选鞋底由当前目标模型 CPU 蒙皮取 Foot 子树权重至少 .5 的顶点测得。
+6. WalkMirror.anim 是原 Walking 的标准 Unity mirror 副本，没有新腿部关键帧。缓存确认它实际左右镜像；当前最终录制选择的停止姿态均不是镜像分支。
+7. 停稳后保持该原片下肢帧，避免再次拉回不相容的 Idle 腿位。攻击、格挡、闪避、受击、死亡、重置立即取消；93 项玩法回归包含这些取消检查。
+
+当前验收结论
+最终 09:01:45 UTC / 834 帧录制可按改进版本交付。停止根位移最大实测 18 cm，停止后的持续回拉消除，没有旧米级循环复位或左右跨步反接。没有因此声称零滑：同向重新起步左脚趾最大偏移仍约 9.1 cm，最终备用停姿双鞋最低点约高于角色基准面 3.98 / 3.22 cm。详见 RuntimeReview.md/json、IndependentReview.md 和 Runtime/Frames.csv。
+GameplayValidation 93、LegacyLevel FullRunValidation 67、LegacyLevel Validation 116 同版通过。精细脚位证据限定为平坦 Hero 灰盒录制，不外推所有坡地/角色/帧率。
+
+已淘汰的 106 试验（仅保留来源和失败证据，不在当前运行时使用）
+官方 human_000106 的描述是 Running with a rifle, then stopping，并非 WalkingStop。为核对真实原片，曾按授权仅提交一次有界 rigging 采样，打包 090/091/092/106/088/089/093；观测扣减 .5 credits，未反复付费重试。
+任务：30e4adb8-7f18-451a-9ef7-67b8275e952d。
+记录：Assets/Wuxia/Editor/AnimationSources/RodinStopCandidates.json。
+输入 HeroBody.glb SHA256：17da5d75998cee3e1f981af561bae5249b66399ac9b7e089d110c2efac71557b。
+原始 RodinStopCandidates.fbx SHA256：409152ac1d8c689cb51f670b80ae0f9c727ea75ac99d0c96d584104dcd75279d。
+原始字节保留。该源以身体中心为原点；原生蒙皮最低点 Y=-.944698 m。
+派生 RodinStopCandidatesGrounded.fbx 应用一次整体 +.944698 m 平移：Armature/mesh 场景根、7 条根 Y 曲线及 210 个全局 bind/Pose 矩阵；几何、权重、3332 条非根曲线和切线不变。
+派生 SHA256：1d5c1a15fbae2ffe62d79bc6d2d9d711b30012267be7bd4d66cac033470ebd48。
+转换脚本：Tools/Animation/normalize_rodin_fbx_origin.py；坐标记录：RodinStopCandidatesGrounded.json。
+
+106 没被选中为最终停止动作：它在这套目标 rig 的原向支撑脚轨迹对应后退制动；逆播近静止尾段与 Walking 长跨步不相容。早期试验另暴露两个已修接入错误——误导出编辑器 PreviewAnimationClip(1108) 以及遗漏 FootIK 遮罩。资源已重建普通 AnimationClip(74)，遮罩对照也已通过；修复后真正的 106 仍有明显首段移脚，因此最终弃用，未用修正“证明”它合适。
+失败证据分别保留在 StopTailTrial、StopTailActive、StopTailIK；第一次有界Walking的候选阈值/相位错误保留在 BoundedWalking。旧最初基线及报告在 BeforeStopFix。不要把这些旧试验当作最终通过画面。
+
+授权与边界
+Rodin 是用户账户提供的资产，不标为 CC0。官方 API 来源：https://docs.hyper3d.ai/en/api-specification/rigging
+战斗沿用单独列明授权的 KayKit/Quaternius CC0 原片，BossSlam 来源和武器挂点不因行走修正改变。当前代码没有程序节拍弹跳、额外髋/腿摆动或新创腿曲线。

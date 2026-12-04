@@ -1,0 +1,3 @@
+Open outdoor adaptation: 49 original terrain meshes with generated painted albedo; sparse independent Rodin props; no wall, roof or ceiling.
+Renderers: 118
+Physical colliders: 49

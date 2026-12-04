@@ -30,27 +30,66 @@ PASS UiConfirm has no missing variants
 PASS UiCancel has no missing variants
 PASS PauseOpen has no missing variants
 PASS PauseClose has no missing variants
+PASS user title and exploration music are assigned
+PASS user music imports as a full stereo 48 kHz track
+PASS user exploration and battle exports retain identical sample count and rate
 PASS UI cues bypass gameplay pause
 PASS duel initializes audio integration
+PASS actual user music streams and plays in the runtime
 PASS runtime loads all cues and independent music sources
+PASS actual user pair starts together on the DSP clock
+PASS exploration plays calm mix while battle partner runs muted
+PASS water wind and leaves have independent quiet background gains
+PASS ambience slider mutes all loops immediately without changing music or loop transport
+PASS ambience unmute restores bounded per-layer gains without a spike
+PASS muted battle partner keeps advancing
+PASS engagement never restarts aligned battle music
+PASS combat ambience attenuation begins without an instantaneous gain jump
+PASS aligned transition crossfades both full mixes
+PASS combat ambience fades progressively between exploration and combat levels
+PASS aligned tracks retain phase during combat fade
+PASS completed transition leaves calm partner running silently
+PASS combat ambience settles below exploration to leave room for sword cues
+PASS pause keeps aligned musical transport synchronized
+PASS pause further reduces environment without stopping its loops
+PASS return to title fades and releases both aligned tracks
+PASS title ambience remains faint while title music retains its own level
 PASS clash plays
 PASS duplicate contact cooldown suppresses double playback
 PASS clash plays after cooldown
 PASS successive clash uses another asset variant
 PASS voice pool stays bounded and prioritizes parry
 PASS pause suppresses combat while UI remains audible
-PASS reset clears stopped voice gains as well as playback
+PASS reset clears combat playback and gains
+PASS return-to-title reset preserves the triggering UI confirmation
+PASS transition preserves UI cooldown against duplicate clicks
+PASS confirmation continues after reset across frames
 PASS return-to-title reset clears heartbeat and combat tails
-PASS restart restores battle audio state
+PASS restart confirmation begins before restart callback
+PASS restart preserves UI confirmation alongside its combat cue
+PASS restart begins with exploration music before engagement
 PASS victory changes cue and music state
+PASS new duel preserves UI confirmation alongside its combat cue
 PASS defeat changes cue and music state
 PASS UI voice participates in live mute check
 PASS mute fixture contains audible music, effects and ambience
 PASS master mute applies immediately to active and idle sources
 PASS master mute reaches effects, UI, music and ambience
 PASS unmute restores music without restarting it
+PASS paused title retains configured music level
+PASS battle transition overlaps audible outgoing and incoming tracks
 PASS music crossfade stops outgoing track
+PASS battle pause ducks music to one quarter
+PASS parry retains its transient music duck
+PASS missing battle variation retains exploration playback without restarting
+PASS short disengagement cannot switch music immediately
+PASS reengagement cancels pending exploration return
+PASS sustained disengagement returns to exploration
+PASS result cancels pending disengagement transition
 PASS empty future music slot fades to silence safely
+PASS aligned transport remains synchronized across a complete loop
+PASS reversing an aligned fade retains both playheads
+PASS master mute immediately reaches both aligned streams
 PASS timeScale pause keeps menu sound functional
 PASS scene teardown stops every audio source
 Audio bank and runtime checks passed.

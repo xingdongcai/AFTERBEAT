@@ -6,6 +6,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Object = UnityEngine.Object;
 
 namespace MidnightMusicRoom.EditorTools
@@ -17,6 +19,17 @@ namespace MidnightMusicRoom.EditorTools
         static readonly BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
         static readonly List<string> Passed = new();
         static bool done;
+        [Serializable] sealed class ClockReplay
+        {
+            public float bpm, startingPhase;
+            public float[] contactPhases, damageAndTimings;
+        }
+        [Serializable] sealed class ClockReplayReport
+        {
+            public string note;
+            public string[] columns;
+            public ClockReplay[] samples;
+        }
         static DuelPlayCheck() { EditorApplication.update += Check; }
 
         [MenuItem("AFTERBEAT/Validate Duel in Play Mode")]
@@ -76,7 +89,10 @@ namespace MidnightMusicRoom.EditorTools
                 var hero = game.transform.Find("少年");
                 var enemy = game.transform.Find("寒江客");
                 Require(hero && enemy && Camera.main, "actors and follow camera exist");
-                Require(game.Audio && game.Audio.Profile && game.Audio.MusicSourceCount == 2,
+                Require(Object.FindObjectsByType<FreeRhythmCombatController>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 0 &&
+                    type.GetField("rules", Private).FieldType == typeof(WuxiaCombatRules),
+                    "duel scene has independent combat rules and no legacy rhythm controller");
+                Require(game.Audio && game.Audio.Profile && game.Audio.MusicSourceCount == 4,
                     "independent music slots and audio profile exist (empty music clips allowed)");
                 Require(game.BossMaximumHealth == 36, "boss starts with 36 health");
                 foreach (string role in new[] { "Hero", "Boss", "Sword", "Maple", "Lantern", "Flag", "Rocks", "RocksWide", "RocksTall", "Steps" })
@@ -130,6 +146,43 @@ namespace MidnightMusicRoom.EditorTools
                 Require(!initialStarted && ui.ScreenState == WuxiaUiScreen.Title && !ui.AcceptsGameplayInput &&
                     beforeTitle == Get<float>("stateTime") && hero.position == titleHero && enemy.position == titleEnemy,
                     "title screen prevents combat advancement");
+
+                // Exercise encounter entry through normal movement/simulation, without forcing the lock.
+                Call("Restart");
+                Vector3 explorationSpawn = hero.position, waitingBoss = enemy.position;
+                RunFor(2f, 60);
+                Require(!Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Exploration &&
+                    hero.position == explorationSpawn && enemy.position == waitingBoss &&
+                    game.PlayerHealth == 10 && game.BossHealth == 36 && Get<object>("state").ToString() == "Approach",
+                    "new duel remains in exploration with the distant boss waiting harmlessly");
+                // Stop when gameplay detects the encounter, rather than assuming a travel speed.
+                for (int i = 0; i < 240 && !Get<bool>("combatEngaged"); i++)
+                    Call("AdvanceCombat", 1f / 60f, Vector3.forward, false, false, false, false);
+                Require(Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Battle &&
+                    Vector3.Distance(hero.position, enemy.position) < 4.8f && enemy.position.z < waitingBoss.z,
+                    "walking into encounter range starts battle music and boss pursuit");
+                // Equal walk speeds cannot create separation by retreat alone. Arrange the same
+                // distant spawn geometry, retaining the encounter, and let ordinary simulation react.
+                Position(hero, explorationSpawn);
+                Position(enemy, waitingBoss);
+                // This is an arranged geometry fixture, not a player retreat. Clear its
+                // previous movement momentum while preserving the actual encounter lock.
+                Set("walkVelocity", Vector3.zero);
+                var arrangedHero = Get<object>("hero");
+                arrangedHero.GetType().GetMethod("ResetPose", Private).Invoke(arrangedHero, null);
+                Physics.SyncTransforms();
+                Vector3 pursuitStart = enemy.position;
+                RunFor(.25f, 60);
+                Require(Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Battle &&
+                    Vector3.Distance(hero.position, explorationSpawn) < .1f &&
+                    Vector3.Distance(hero.position, enemy.position) > 4.8f && enemy.position.z < pursuitStart.z,
+                    "returning to distant spawn keeps the encounter and battle music locked");
+                Call("Restart");
+                RunFor(.25f, 60);
+                Require(!Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Exploration &&
+                    hero.position == explorationSpawn && enemy.position == waitingBoss &&
+                    game.PlayerHealth == 10 && game.BossHealth == 36,
+                    "restart clears the encounter lock and restores exploration");
 
                 foreach (int fps in new[] { 30, 60, 144 })
                 {
@@ -220,6 +273,112 @@ namespace MidnightMusicRoom.EditorTools
                 }
                 Require(Get<int>("moveIndex") == 0, "boss cycles all three moves");
 
+                // The reference clock labels when inputs land; it is deliberately not connected
+                // to the duel. Only this disposable track's tempo changes, never the game's BGM.
+                var clockSamples = new List<ClockReplay>();
+                var columns = new List<string>();
+                foreach (string attack in new[] { "light", "heavy" })
+                    foreach (string metric in new[] { "damage", "contactSeconds", "actionSeconds", "enemyFlinchRemaining" })
+                        columns.Add(attack + "." + metric);
+                foreach (int move in new[] { 0, 1, 2 })
+                    foreach (string metric in new[] { "damage", "windupSeconds", "windupElapsed", "recoverySeconds", "staggerSeconds", "interruptedAttackRemaining", "staggerElapsed", "recoveryElapsed" })
+                        columns.Add("boss" + move + "." + metric);
+                foreach (var scenario in new[] { new Vector2(60, .02f), new Vector2(60, .5f), new Vector2(137, .3f), new Vector2(240, .75f) })
+                {
+                    var track = ScriptableObject.CreateInstance<MusicTrack>();
+                    try
+                    {
+                        track.bpm = scenario.x;
+                        var clock = new BeatClock();
+                        double referenceSeconds = scenario.y * track.Interval(0);
+                        clock.Start(track, AudioSettings.dspTime - referenceSeconds);
+                        clock.Tick();
+                        if (Mathf.Abs(Mathf.DeltaAngle(clock.Phase * 360, scenario.y * 360)) > 36)
+                            throw new InvalidOperationException("External reference clock phase was not established.");
+                        var origin = typeof(BeatClock).GetField("originDsp", Private);
+                        var values = new List<float>();
+                        var phases = new List<float>();
+                        const float replayStep = 1f / 120f;
+                        void TimedStep(bool light = false, bool heavy = false)
+                        {
+                            referenceSeconds += replayStep;
+                            origin.SetValue(clock, AudioSettings.dspTime - referenceSeconds);
+                            clock.Tick();
+                            Step(replayStep, light: light, heavy: heavy);
+                        }
+                        float EnemyFlinchRemaining()
+                        {
+                            var fighter = Get<object>("enemy");
+                            var visual = fighter.GetType().GetField("rodin", Private).GetValue(fighter);
+                            var visualType = visual.GetType();
+                            return (float)visualType.GetField("hurtUntil", Private).GetValue(visual) -
+                                (float)visualType.GetField("animationClock", Private).GetValue(visual);
+                        }
+                        foreach (bool strong in new[] { false, true })
+                        {
+                            ResetClose();
+                            int health = game.BossHealth;
+                            float elapsed = 0, contactAt = -1, flinch = 0;
+                            for (int frame = 0; frame < 240; frame++)
+                            {
+                                TimedStep(light: frame == 0 && !strong, heavy: frame == 0 && strong);
+                                elapsed += replayStep;
+                                if (contactAt < 0 && game.BossHealth < health)
+                                { contactAt = elapsed; flinch = EnemyFlinchRemaining(); phases.Add(clock.Phase); }
+                                if (frame > 0 && Get<float>("attackTime") <= 0) break;
+                            }
+                            if (contactAt < 0 || flinch <= 0 || Get<float>("attackTime") > 0)
+                                throw new InvalidOperationException("Reference replay attack did not hit, flinch, and recover.");
+                            values.AddRange(new[] { health - game.BossHealth, contactAt, elapsed, flinch });
+                        }
+                        foreach (int move in new[] { 0, 1, 2 })
+                        {
+                            ResetClose(); State("Approach"); Set("moveIndex", move);
+                            TimedStep();
+                            if (Get<object>("state").ToString() != "Windup")
+                                throw new InvalidOperationException("Reference replay boss failed to begin windup.");
+                            float windup = Get<float>("stateTime"), windupElapsed = 0;
+                            bool attackRequested = false;
+                            for (int frame = 0; frame < 240 && Get<object>("state").ToString() == "Windup"; frame++)
+                            {
+                                bool attack = !attackRequested && Get<float>("stateTime") < .10f;
+                                attackRequested |= attack;
+                                TimedStep(heavy: attack);
+                                windupElapsed += replayStep;
+                            }
+                            if (!attackRequested || Get<object>("state").ToString() != "Recovery" || game.PlayerHealth == 10 ||
+                                Get<float>("attackTime") != 0 || Get<float>("staggerTime") <= 0)
+                                throw new InvalidOperationException("Reference replay boss contact did not interrupt the player's windup.");
+                            phases.Add(clock.Phase);
+                            float recovery = Get<float>("bossRecoveryDuration");
+                            values.AddRange(new[] { 10 - game.PlayerHealth, windup, windupElapsed, recovery,
+                                Get<float>("staggerTime"), Get<float>("attackTime") });
+                            float recovered = 0, staggerElapsed = -1;
+                            for (int frame = 0; frame < 360 && Get<object>("state").ToString() == "Recovery"; frame++)
+                            {
+                                TimedStep(); recovered += replayStep;
+                                if (staggerElapsed < 0 && Get<float>("staggerTime") <= 0) staggerElapsed = recovered;
+                            }
+                            if (Get<object>("state").ToString() != "Approach" || staggerElapsed < 0)
+                                throw new InvalidOperationException("Reference replay boss failed to finish recovery.");
+                            values.AddRange(new[] { staggerElapsed, recovered });
+                        }
+                        var sample = new ClockReplay { bpm = scenario.x, startingPhase = scenario.y,
+                            contactPhases = phases.ToArray(), damageAndTimings = values.ToArray() };
+                        clockSamples.Add(sample);
+                        File.WriteAllText("Docs/WuxiaBossDuel/BeatIndependence.json", JsonUtility.ToJson(new ClockReplayReport
+                        {
+                            note = "Normal AdvanceCombat replays at 120 Hz. A separate temporary BeatClock labels contact phases; actual music assets and BPM are untouched. Damage, flinch, interruption, windup and recovery are compared to the first run.",
+                            columns = columns.ToArray(), samples = clockSamples.ToArray()
+                        }, true));
+                        bool expectedDamage = values[0] == 1 && values[4] == 3;
+                        bool identical = values.Zip(clockSamples[0].damageAndTimings, (a, b) => Mathf.Abs(a - b) < .00001f).All(equal => equal);
+                        Require(expectedDamage && identical,
+                            "damage, flinch, interruption and move timing are beat-independent at " + scenario.x + " BPM / phase " + scenario.y);
+                    }
+                    finally { Object.DestroyImmediate(track); }
+                }
+
                 ResetClose();
                 Step(.05f, heavy: true);
                 float pausedAttack = Get<float>("attackTime");
@@ -265,10 +424,130 @@ namespace MidnightMusicRoom.EditorTools
                 Require(Get<bool>("duelStarted") && !Get<bool>("paused") && game.PlayerHealth == 10 &&
                     game.BossHealth == 36 && ui.ScreenState == WuxiaUiScreen.Playing, "title Start callback begins a fresh full-health duel");
                 var input = Get<object>("input");
+                var inputMap = (InputActionMap)input.GetType().GetField("map", Private).GetValue(input);
+                var originalDevices = inputMap.devices;
+                var previousKeyboard = Keyboard.current;
+                Keyboard regressionKeyboard = null;
+                try
+                {
+                    // Restrict the duel to a disposable device; never inject into the user's keyboard.
+                    regressionKeyboard = InputSystem.AddDevice<Keyboard>("WuxiaRestartRegression");
+                    inputMap.devices = new InputDevice[] { regressionKeyboard };
+                    void Keys(params Key[] keys)
+                    {
+                        InputSystem.QueueStateEvent(regressionKeyboard, new KeyboardState(keys));
+                        InputSystem.Update();
+                        regressionKeyboard.MakeCurrent();
+                    }
+                    void UpdateUi() => typeof(WuxiaGameUi).GetMethod("Update", Private).Invoke(ui, null);
+                    void PressRestart()
+                    {
+                        Keys(); Keys(Key.R);
+                        Call("Update");
+                        Keys();
+                    }
+                    void EnterResult(bool won)
+                    {
+                        Keys(); ResetClose();
+                        var combatRules = Get<WuxiaCombatRules>("rules");
+                        if (won) { Set("bossHP", 0); combatRules.MarkWon(); }
+                        else combatRules.Hurt(combatRules.MaxHealth);
+                        Call("FinishDuel", won);
+                        UpdateUi();
+                    }
+
+                    ResetClose();
+                    Step(.05f, heavy: true);
+                    Set("bossHP", 35);
+                    typeof(WuxiaGameUi).GetField("transitionFrame", Private).SetValue(ui, Time.frameCount - 1);
+                    PressRestart();
+                    Require(ui.ScreenState == WuxiaUiScreen.Playing && game.BossHealth == 36 &&
+                        game.PlayerHealth == 10 && Get<float>("attackTime") == 0 && hero.position == new Vector3(0, 0, -3.5f),
+                        "R input restarts during active gameplay");
+
+                    ResetClose();
+                    Step(.05f, heavy: true);
+                    float resumeAttack = Get<float>("attackTime");
+                    float resumeBoss = Get<float>("stateTime");
+                    ui.ShowPause();
+                    Keys(Key.Escape, Key.R);
+                    UpdateUi();
+                    Call("Update");
+                    Keys();
+                    Require(ui.ScreenState == WuxiaUiScreen.Playing && !ui.AcceptsGameplayInput &&
+                        !Get<bool>("paused") && Get<float>("attackTime") == resumeAttack && Get<float>("stateTime") == resumeBoss,
+                        "R input cannot bypass the resume transition frame");
+
+                    foreach (bool won in new[] { true, false })
+                    {
+                        EnterResult(won);
+                        var resultScreen = won ? WuxiaUiScreen.Victory : WuxiaUiScreen.Defeat;
+                        if (ui.ScreenState != resultScreen) throw new InvalidOperationException("Result screen was not reached: " + resultScreen);
+                        PressRestart();
+                        Require(ui.ScreenState == WuxiaUiScreen.Playing && !game.Won && !game.Dead &&
+                            game.PlayerHealth == 10 && game.BossHealth == 36,
+                            "R input restarts from " + resultScreen);
+
+                        EnterResult(won);
+                        Keys(Key.Escape); UpdateUi(); Keys();
+                        int resultHealth = game.PlayerHealth, resultBossHealth = game.BossHealth;
+                        PressRestart();
+                        Require(ui.ScreenState == WuxiaUiScreen.ConfirmTitle && game.Won == won && game.Dead == !won &&
+                            game.PlayerHealth == resultHealth && game.BossHealth == resultBossHealth && Time.timeScale == 1,
+                            "R input preserves return-title confirmation opened from " + resultScreen);
+                    }
+                }
+                finally
+                {
+                    inputMap.devices = originalDevices;
+                    if (regressionKeyboard != null && regressionKeyboard.added) InputSystem.RemoveDevice(regressionKeyboard);
+                    if (previousKeyboard != null && previousKeyboard.added) previousKeyboard.MakeCurrent();
+                }
                 var hint = input.GetType().GetMethod("Hint", Private, null, new[] { typeof(string) }, null);
                 string heavyKeys = (string)hint.Invoke(input, new object[] { "heavy" });
                 string guardKeys = (string)hint.Invoke(input, new object[] { "guard" });
                 Require(heavyKeys.Contains("右键") && guardKeys.Contains("Shift"), "HUD binding hints include actual alternate controls");
+                // Exercise the actual movement-to-stop layer before each interruption; an
+                // unloaded or silently disabled stop asset must not make these checks pass.
+                var locomotionVisual = hero.GetComponentsInChildren<Component>()
+                    .First(component => component.GetType().Name == "RodinFighterVisual");
+                var stopWeightProperty = locomotionVisual.GetType().GetProperty("StopWeight", Private);
+                float StopWeight() => (float)stopWeightProperty.GetValue(locomotionVisual);
+                void PrimeStop()
+                {
+                    ResetClose();
+                    Call("AdvanceCombat", .35f, Vector3.back, false, false, false, false);
+                    Step(.06f);
+                    if (StopWeight() <= .05f)
+                        throw new InvalidOperationException("Runtime stop layer must be active before interruption checks.");
+                }
+                PrimeStop();
+                Require(StopWeight() > .05f, "original Rodin stop layer activates after releasing movement");
+                ResetClose();
+                Call("AdvanceCombat", .35f, Vector3.back, false, false, false, false);
+                Vector3 releasePosition = hero.position;
+                RunFor(.31f, 120);
+                Vector3 stoppedPosition = hero.position;
+                RunFor(.25f, 120);
+                Require(Vector3.Distance(releasePosition, stoppedPosition) <= .30f,
+                    "release movement remains within 30 centimetres");
+                Require(Vector3.Distance(stoppedPosition, hero.position) < .001f,
+                    "movement settles within 0.31 seconds without continued drift");
+                PrimeStop();
+                Step(.01f, light: true);
+                Require(StopWeight() == 0 && Get<float>("attackTime") > 0, "light attack immediately overrides the stop layer");
+                PrimeStop(); Step(.01f, heavy: true);
+                Require(StopWeight() == 0 && Get<float>("attackTime") > 0, "heavy attack immediately overrides the stop layer");
+                PrimeStop(); Step(.01f, dodge: true);
+                Require(StopWeight() == 0 && Get<float>("dodgeTime") > 0, "dodge immediately overrides the stop layer");
+                PrimeStop(); Step(.01f, guard: true);
+                Require(StopWeight() == 0, "guard immediately overrides the stop layer");
+                PrimeStop(); CloseRange(); Call("ResolveBossContact");
+                Require(game.PlayerHealth == 8 && StopWeight() == 0, "confirmed incoming hit clears the stop layer");
+                PrimeStop(); Get<WuxiaCombatRules>("rules").Hurt(10); Call("FinishDuel", false); Call("Update");
+                Require(game.Dead && StopWeight() == 0, "death pose overrides the stop layer");
+                PrimeStop(); Call("Restart");
+                Require(StopWeight() == 0 && game.PlayerHealth == 10, "restart clears the stop layer and restores health");
                 Finish(true, "Combat was replayed through the normal substepped simulation at 30, 60 and 144 FPS.");
             }
             catch (Exception exception)

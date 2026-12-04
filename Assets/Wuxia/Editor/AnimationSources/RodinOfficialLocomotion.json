@@ -1,0 +1,46 @@
+{
+  "verified": "2026-12-04",
+  "source": "Assets/MidnightMusicRoom/Art/Xiami04V3/Xiami04_BJD_Official8_Source.fbx",
+  "sha256": "1ce81a7f47a07e9ef74cd8c35d3511d7c77dec8dec5d8a0f226465e9dbfd441a",
+  "sourceProfile": "Assets/MidnightMusicRoom/Art/Xiami04V3/Profiles/V3-asset-preparation.json",
+  "catalogCommand": "hyper3d --output json animation-catalog --category human",
+  "selectedPresets": [
+    {
+      "animation_id": "human_000093",
+      "category": "human",
+      "display_name": "idle",
+      "content_description": "Standing idle",
+      "frames": 251,
+      "duration_seconds": 8.333333333333334,
+      "loop": {
+        "kind": "in_place",
+        "alignment": "duplicate",
+        "period_frames": 250,
+        "displacement": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "animation_id": "human_000089",
+      "category": "human",
+      "display_name": "walking",
+      "content_description": "Walking",
+      "frames": 32,
+      "duration_seconds": 1.0333333333333334,
+      "loop": {
+        "kind": "travel",
+        "alignment": "duplicate",
+        "period_frames": 31,
+        "displacement": [
+          1.1903466656804085e-08,
+          0,
+          1.8452243665233254
+        ]
+      }
+    }
+  ],
+  "note": "Byte-identical existing Rodin source; no generated motion or new paid rigging task. Wuxia imports only these takes as Humanoid for retargeting."
+}

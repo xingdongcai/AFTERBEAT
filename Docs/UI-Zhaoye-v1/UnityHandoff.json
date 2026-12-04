@@ -1,5 +1,5 @@
 {
-  "status": "Ready for host delivery: standalone UI colors and layout PASS at 1600x900",
+  "status": "V1.4 FINAL UI PASS:1600x900 and1920x929; source/resources frozen, host owns final commit",
   "owner": "设计游戏 UI 与世界观",
   "gameTitle": "照夜",
   "chapter": "序章 · 水庭问剑",
@@ -10,7 +10,8 @@
     "Assets/Wuxia/WuxiaGameUi.cs",
     "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye",
     "Assets/Wuxia/Editor/ZhaoyeUiImport.cs",
-    "Docs/UI-Zhaoye-v1"
+    "Docs/UI-Zhaoye-v1",
+    "Assets/Wuxia/WuxiaInkText.cs"
   ],
   "initializeSignature": "public void Initialize(Action startDuel, Action<bool> setPaused, Action returnToTitle, Action restartDuel, Func<WuxiaUiSnapshot> readSnapshot, Action<string> playUiCue = null, Func<string,string> readBinding = null, Func<WuxiaUiVolumes> getVolumes = null, Action<WuxiaUiVolumes> setVolumes = null)",
   "snapshot": {
@@ -26,8 +27,12 @@
       "bool bossUnblockable",
       "string bossMoveName",
       "string transientFeedback",
-      "float feedbackRemaining"
-    ]
+      "float feedbackRemaining",
+      "string enemyName",
+      "string levelObjective",
+      "bool showEnemyHealth"
+    ],
+    "enemyHealthVisibility": "If enemyName and levelObjective are both empty, retain old boss HUD. Otherwise obey showEnemyHealth. Exploration must supply levelObjective; encounters supply enemyName. Existing bossHealth/bossMaxHealth represent current enemy."
   },
   "publicApi": [
     "bool BlocksGameplay { get; }",
@@ -69,9 +74,13 @@
     "hostIntegration": "Host confirmed callback integration, bossMaxHealth and real input.Hint; old HUD removed",
     "uiImportRepair": "PASS: 21 Texture2D assets + 2 fonts + explicit UI shader dual-load through AssetDatabase and Resources at identical paths; Default+sRGB, explicit Texture2D, NPOT None; shader supported with no compilation errors.",
     "unityResources": "PASS: source/unity-resource-validation.json",
-    "uiRenderFix": "PASS: standalone title background 192000 sampled pixels, maximum channel error 1; all 5 filtered reference patches match exactly; boss red maximum channel error 1. Title/Gameplay/Pause/Controls visually reviewed at 1600x900, no missing glyphs or clipping. Report: source/standalone-ui-review.json",
-    "originalPngIntegrity": "PASS: all 21 original PNG SHA256 values unchanged",
-    "non16x9Runtime": "Full-window backing implemented; non-16:9 capture not repeated in final round"
+    "uiRenderFix": "PASS refreshed currentV1.4:1600x900180000 and1920x929192448 sampled background pixels, max channel error1; all five reference patches match; boss red max error1",
+    "originalPngIntegrity": "V1.3 intentionally replaces 13 PNGs including title background and new calligraphic logo; current hashes in source/png-source-sha256-v1.3.json.",
+    "non16x9Runtime": "PASS1920x929:12 screens, correct canvas scale/offset, full-window masks verified at both outside edges; source/standalone-non16x9-review.json",
+    "inputHintsV12": "Superseded visually by V1.3; keyboard behavior retained.",
+    "inputHintsV13": "PASS: 11 preview screens + specification board, keyboard flows, all keycap typeface/height/bounds checks; isolated C# compile 0 errors/warnings. Awaiting V1.3 standalone captures.",
+    "displayFont": "PASS: 270 Chinese UI glyphs covered; unsupported decorative symbols explicitly fall back to Noto Sans SC. Preview re-exported with new typeface, isolated C# compile PASS.",
+    "typographyV14": "PASS: dynamic ink lettering color agrees with paper wordmark at both resolutions; no clipped final glyphs, controls remain clear; current captures and hashes in source/standalone-ui-review.json"
   },
   "volumes": {
     "type": "WuxiaUiVolumes",
@@ -92,5 +101,106 @@
     "dodge",
     "pause",
     "restart"
-  ]
+  ],
+  "uiVersion": "1.4",
+  "inputHintSpecification": "Docs/UI-Zhaoye-v1/按键提示UI规范.md",
+  "visualReference": "User confirmed Phantom Blade Zero / 影之刃零; selected state must be an ink brush, not a light effect",
+  "replacementV13": {
+    "runtimeFiles": [
+      "Assets/Wuxia/WuxiaGameUi.cs",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/menu-default.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/menu-focus.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/menu-pressed.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/menu-disabled.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/keycap.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/divider.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/panel-dark.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/sword-seal.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/health-frame.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/boss-frame.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/gold-fill.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/title-background.png",
+      "Assets/Wuxia/Editor/ZhaoyeUiImport.cs",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhiMangXing-Regular.ttf",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhiMangXing-Regular.ttf.meta",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/logo-zhaoye.png"
+    ],
+    "documents": [
+      "Docs/UI-Zhaoye-v1/按键提示UI规范.md",
+      "Docs/UI-Zhaoye-v1/按键提示规范.html",
+      "Docs/UI-Zhaoye-v1/asset-manifest.json",
+      "Docs/UI-Zhaoye-v1/README.md",
+      "Docs/UI-Zhaoye-v1/source/input-hint-verification.json",
+      "Docs/UI-Zhaoye-v1/source/ink-title-prompt.txt",
+      "Docs/UI-Zhaoye-v1/source/ink-restyle-verification.json",
+      "Docs/UI-Zhaoye-v1/source/png-source-sha256-v1.3.json"
+    ],
+    "preview": [
+      "Docs/UI-Zhaoye-v1/index.html",
+      "Docs/UI-Zhaoye-v1/source/preview.js",
+      "Docs/UI-Zhaoye-v1/source/ui.css",
+      "Docs/UI-Zhaoye-v1/source/export-preview.cjs",
+      "Docs/UI-Zhaoye-v1/source/preview-verification.json",
+      "Docs/UI-Zhaoye-v1/screens/*.png"
+    ],
+    "coverage": [
+      "Title",
+      "Playing",
+      "Paused",
+      "Controls",
+      "Settings",
+      "Story",
+      "ConfirmTitle",
+      "ConfirmQuit",
+      "Victory",
+      "Defeat"
+    ],
+    "interfaceChanges": "None; no public control/audio/input changes in this UI patch",
+    "hostAction": "Refresh/import new ZhiMangXing font, Validate Zhaoye UI Resources (21 textures, ZhiMangXing + NotoSansSC, shader = 24), build and review result screens. Public API unchanged.",
+    "sourceFrozen": true,
+    "assetGenerators": [
+      "Docs/UI-Zhaoye-v1/source/restyle-ink.py",
+      "Docs/UI-Zhaoye-v1/source/replace-display-font.py"
+    ],
+    "removedRuntimeFiles": [
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/MaShanZheng-Regular.ttf",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/MaShanZheng-Regular.ttf.meta"
+    ]
+  },
+  "displayFont": "志莽行书 / Zhi Mang Xing",
+  "typographySpecification": "Docs/UI-Zhaoye-v1/字体与水墨Shader规范.md",
+  "replacementV14": {
+    "runtimeFiles": [
+      "Assets/Wuxia/WuxiaGameUi.cs",
+      "Assets/Wuxia/WuxiaInkText.cs",
+      "Assets/Wuxia/WuxiaInkText.cs.meta",
+      "Assets/Wuxia/Editor/ZhaoyeUiImport.cs",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader.meta",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/logo-zhaoye.png",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhiMangXing-OFL.txt",
+      "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhiMangXing-OFL.txt.meta"
+    ],
+    "documents": [
+      "Docs/UI-Zhaoye-v1/字体与水墨Shader规范.md",
+      "Docs/UI-Zhaoye-v1/按键提示UI规范.md",
+      "Docs/UI-Zhaoye-v1/按键提示规范.html",
+      "Docs/UI-Zhaoye-v1/asset-manifest.json",
+      "Docs/UI-Zhaoye-v1/README.md",
+      "Docs/UI-Zhaoye-v1/source/typography-verification.json",
+      "Docs/UI-Zhaoye-v1/source/png-source-sha256-v1.4.json"
+    ],
+    "sourceFrozen": true,
+    "interfaceChanges": "Three optional snapshot fields only; callback API unchanged",
+    "hostAction": "UI complete; no additional visual/source changes. Host may include frozen files and final reports in unified commit/build.",
+    "checkpointCopy": "Start at entrance; R/death retry nearest checkpoint and reset health/segment enemy; full victory retry entrance; checkpoints heal; boss defeat opens door, crossing exit completes level.",
+    "finalReports": [
+      "source/standalone-ui-review.json",
+      "source/standalone-non16x9-review.json",
+      "source/standalone-typography-colors.json",
+      "source/standalone-typography-colors-1920x929.json",
+      "source/standalone-color-check.json",
+      "source/standalone-color-check-1920x929.json"
+    ]
+  }
 }

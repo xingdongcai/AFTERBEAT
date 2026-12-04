@@ -1,0 +1,10 @@
+{
+  "generator": "Built-in image_gen color correction",
+  "source_texture": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/texture_diffuse.png",
+  "reference": "01-Outdoor-Block-Painterly-Reference.png",
+  "generated_source": "/Users/nova/.codex/generated_images/01a23d23-550b-7083-92f1-97eb29d8d0e0/exec-d6898a17-6fcf-4e71-ae67-9311cdd4c342.png",
+  "prompt": "Edit target: the red Rodin foliage albedo texture, first input. Supporting reference: the outdoor painterly reference, second input, only for the muted dark vermilion maple palette. Change ONLY the red texture's color palette: turn the very bright saturated scarlet into muted dark dusty vermilion / reddish burgundy, approximately dominant midtone RGB 112,58,64 (#703A40), lighter broad patches around #8A4C51 and dark patches around #43282F. Reduce saturation substantially and darken overall; do not turn purple or pink. Preserve the exact original texture canvas, organic patch positions, atlas coverage and UV-compatible pattern, with no added objects and no change in silhouette/layout. Keep all diffuse pattern detail and the flat albedo character, with NO new highlights, no lighting, no shadows, no labels, no frame. This is a game material color correction, not a new scene or leaf illustration.",
+  "project_path": "Assets/Wuxia/Resources/Wuxia/Environment/OutdoorPainted/MapleCanopyMuted.png",
+  "original_preserved": true,
+  "sha256": "96968147af75e2989171a38ec7eea7ede91dbd37a6f4dacf68576df70bf9b302"
+}

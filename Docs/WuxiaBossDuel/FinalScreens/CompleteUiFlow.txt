@@ -1,0 +1,3 @@
+PASS title, gameplay, pause, controls, settings, story, both confirmations, victory and defeat.
+PASS twelve real heavy contacts defeat the final enemy, followed by an explicit exit-position fixture; result retry restores health; five boss contacts reach defeat; confirmed return reaches title.
+Visual capture selects the final encounter and exit by fixture. This is not evidence of playing through the whole level. No player save data is changed.

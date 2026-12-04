@@ -31,11 +31,12 @@ namespace MidnightMusicRoom
             wood=Mat("老木","463934"); red=Mat("朱砂","982F31"); leaves=Mat("枫红","822B2B");
             white=Mat("月白","D9D5CB"); skin=Mat("肤色","C3967D"); gold=Mat("古铜","A78550");
             steel=Mat("剑锋","ABB9BE"); steel.SetFloat("_Metallic",.65f);
-            water=Mat("池水","3C515B"); water.SetFloat("_Smoothness",.78f);
-            water.SetFloat("_Metallic", .12f);
+            water = new Material(Resources.Load<Material>("Wuxia/Environment/PoolWater")) { name = "池水 · Uber Stylized Water" };
+            owned.Add(water);
+            mist=Mat("浮光","A4B1B1",.12f);
             StoneSurface();
             lamp=Mat("灯纸","FFBB68",1.8f);
-            foreach (string role in new[] { "Maple", "Lantern", "Flag", "Rocks", "RocksWide", "RocksTall", "Steps" })
+            foreach (string role in new[] { "Maple", "MapleFull", "Lantern", "Flag", "Rocks", "RocksWide", "RocksTall", "Steps" })
             {
                 var prefab = Resources.Load<GameObject>($"Wuxia/Rodin/{role}/{role}");
                 if (prefab != null) rodinPrefabs.Add(role, prefab);
@@ -166,6 +167,12 @@ namespace MidnightMusicRoom
 
         internal static bool IsWaterAt(Vector3 point)
         {
+            if (WuxiaLegacyLevel.Active) return WuxiaLegacyLevel.Active.IsWaterAt(point);
+            return IsOriginalCourtWaterAt(point);
+        }
+
+        internal static bool IsOriginalCourtWaterAt(Vector3 point)
+        {
             bool inside = false;
             for (int i = 0, previous = WaterOutline.Length - 1; i < WaterOutline.Length; previous = i++)
             {
@@ -181,61 +188,56 @@ namespace MidnightMusicRoom
             return inside;
         }
 
-        static float WaterHeight(float u, float v)
-        {
-            return Mathf.PerlinNoise(u * 2.3f + 14.7f, v * 2.3f + 8.5f) * .65f
-                + Mathf.PerlinNoise(u * 6.1f + 2.8f, v * 6.1f + 11.9f) * .35f;
-        }
-
         void WaterSurface(Transform court)
         {
-            const int size = 256;
-            var normal = new Texture2D(size, size, TextureFormat.RGBA32, true, true) { name = "细碎水纹", wrapMode = TextureWrapMode.Repeat };
-            var colors = new Color[size * size];
-            for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
-            {
-                float u = (float)x / size, v = (float)y / size;
-                float noise = WaterHeight(u, v);
-                float nx = .5f + (noise - WaterHeight(u + .005f, v)) * .24f;
-                float ny = .5f + (noise - WaterHeight(u, v + .005f)) * .24f;
-                colors[y * size + x] = new Color(nx, ny, 1, nx);
-            }
-            normal.SetPixels(colors); normal.Apply(true, true); owned.Add(normal);
-            water.EnableKeyword("_NORMALMAP"); water.SetTexture("_BumpMap", normal);
-            water.SetTextureScale("_BaseMap", new Vector2(2.4f, 2.4f));
-            water.SetFloat("_BumpScale", .55f);
-            water.SetFloat("_Smoothness", .82f);
-            Box("庭外池水", court, V(0, -.5f, 0), V(100, .03f, 100), water);
-            var shallow = new Material(water) { name = "浅水透石" }; owned.Add(shallow);
-            var tint = shallow.color; tint.a = .51f; shallow.color = tint;
-            shallow.SetFloat("_Surface", 1); shallow.SetFloat("_ZWrite", 0);
-            shallow.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            shallow.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-            shallow.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); shallow.renderQueue = 3000;
+            // Original MIT upstream shader, textures and Clear preset are in Assets/ThirdParty/UberStylizedWater.
+            // The two project materials only adjust that preset's published properties.
+            water.renderQueue = 3000;
+            var pool = new Mesh { name = "庭外池水平面" };
+            pool.vertices = new[] { V(-50, -.485f, -50), V(-50, -.485f, 50), V(50, -.485f, 50), V(50, -.485f, -50) };
+            pool.uv = new[] { new Vector2(-50, -50), new Vector2(-50, 50), new Vector2(50, 50), new Vector2(50, -50) };
+            pool.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            pool.RecalculateNormals(); pool.RecalculateTangents(); pool.RecalculateBounds(); owned.Add(pool);
+            CreateWaterRenderer("庭外池水", court, pool, water);
+            var shallow = new Material(Resources.Load<Material>("Wuxia/Environment/ShallowWater")) { name = "浅水 · Uber Stylized Water" };
+            owned.Add(shallow);
+            shallow.renderQueue = 3000;
             var vertices = new List<Vector3> { V(0, .003f, -3.5f) };
-            var uv = new List<Vector2> { new Vector2(0, -3.5f) * .12f };
+            var uv = new List<Vector2> { new Vector2(vertices[0].x, vertices[0].z) };
             var triangles = new List<int>();
-            for (int i = 0; i < WaterOutline.Length; i++)
+            // Preserve the existing water outline, mesh height and triangulation. Upstream ShoreFade uses camera depth.
+            foreach (float radius in new[] { .78f, .9f, 1f })
             {
-                Vector3 point = WaterOutline[i];
-                vertices.Add(point); uv.Add(new Vector2(point.x, point.z) * .12f);
-                triangles.AddRange(new[] { 0, (i + 1) % WaterOutline.Length + 1, i + 1 });
+                int start = vertices.Count;
+                for (int i = 0; i < WaterOutline.Length; i++)
+                {
+                    Vector3 point = Vector3.Lerp(vertices[0], WaterOutline[i], radius);
+                    vertices.Add(point); uv.Add(new Vector2(point.x, point.z));
+                    int next = (i + 1) % WaterOutline.Length;
+                    if (start == 1) triangles.AddRange(new[] { 0, start + next, start + i });
+                    else
+                    {
+                        int inner = start - WaterOutline.Length;
+                        triangles.AddRange(new[] { inner + i, inner + next, start + next,
+                            inner + i, start + next, start + i });
+                    }
+                }
             }
             var mesh = new Mesh { name = "浅水平面" };
             mesh.SetVertices(vertices); mesh.SetUVs(0, uv); mesh.SetTriangles(triangles, 0);
-            mesh.RecalculateNormals(); mesh.RecalculateTangents(); owned.Add(mesh);
-            var surface = Node("浅水庭", court, Vector3.zero);
-            surface.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
-            surface.gameObject.AddComponent<MeshRenderer>().sharedMaterial = shallow;
-            shallowWater = shallow;
+            mesh.RecalculateNormals(); mesh.RecalculateTangents(); mesh.RecalculateBounds(); owned.Add(mesh);
+            CreateWaterRenderer("浅水庭", court, mesh, shallow);
             mist=Mat("浮光","A4B1B1",.12f);
         }
-        Material shallowWater;
-        void Update()
+
+        static void CreateWaterRenderer(string name, Transform court, Mesh mesh, Material material)
         {
-            var drift = new Vector2(Time.time * .008f, Time.time * .004f);
-            if (water) water.SetTextureOffset("_BaseMap", drift);
-            if (shallowWater) shallowWater.SetTextureOffset("_BaseMap", drift);
+            var surface = Node(name, court, Vector3.zero);
+            surface.gameObject.layer = 4; // Built-in Water layer, excluded only from this court's reflection capture.
+            surface.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = surface.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
         internal void Court()
         {
@@ -311,6 +313,7 @@ namespace MidnightMusicRoom
             waterReflection.timeSlicingMode = UnityEngine.Rendering.ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
             waterReflection.size = V(40, 14, 44); waterReflection.resolution = 128;
             waterReflection.boxProjection = true; waterReflection.intensity = .6f;
+            waterReflection.cullingMask &= ~(1 << 4);
             waterReflection.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.Skybox;
             waterReflection.farClipPlane = 70;
             if (Application.isPlaying) StartCoroutine(CaptureCourtReflection());
@@ -454,105 +457,8 @@ namespace MidnightMusicRoom
         }
         void Tree(Transform parent,Vector3 at,int side,System.Random rng)
         {
-            var generatedTree = PlaceRodin("Maple", parent, at, side < 0 ? 22 : 161, side < 0 ? .72f : .55f);
-            if (generatedTree)
-            {
-                MapleFoliage(generatedTree, rng);
-                return;
-            }
-            var tree=Node("古枫",parent,at);
-            var trunk=Form("树干",tree,Vector3.zero,wood,9,V(0,.9f,.7f),V(.6f,.52f,.48f),V(2.4f,.37f,.31f),V(3.9f,.17f,.2f));
-            trunk.Rotate(0,0,side*15);
-            for(int i=0;i<13;i++)
-            {
-                float a=i*2.4f, r=1.1f+(float)rng.NextDouble()*2.1f;
-                var start=V(-side*.7f,2.8f,0);
-                var end=V(-side+Mathf.Cos(a)*r,4.2f+(float)rng.NextDouble()*1.5f,Mathf.Sin(a)*r);
-                var branch=Form("枝",tree,start,wood,7,V(0,.18f,.16f),V((end-start).magnitude,.05f,.05f));
-                branch.localRotation=Quaternion.FromToRotation(Vector3.up,end-start);
-                Canopy(tree,end,i%3==0?red:leaves,rng);
-            }
-        }
-        void MapleFoliage(Transform tree, System.Random random)
-        {
-            // Rodin supplied the bark and branches. Discrete lobed leaves complete the canopy.
-            var vertices = new List<Vector3>();
-            var triangles = new List<int>();
-            var normals = new List<Vector3>();
-            var leafOutline = new[]
-            {
-                new Vector2(0, .9f), new Vector2(.2f, .45f), new Vector2(.65f, .65f),
-                new Vector2(.42f, .13f), new Vector2(.9f, .06f), new Vector2(.38f, -.22f),
-                new Vector2(.25f, -.64f), new Vector2(0, -.42f), new Vector2(-.25f, -.64f),
-                new Vector2(-.38f, -.22f), new Vector2(-.9f, .06f), new Vector2(-.42f, .13f),
-                new Vector2(-.65f, .65f), new Vector2(-.2f, .45f)
-            };
-            var crowns = new[]
-            {
-                V(-2.9f, 3.7f, -.2f), V(-2.1f, 4.4f, .8f), V(-1.3f, 4.9f, -.9f),
-                V(-.4f, 5.6f, -.4f), V(.6f, 5.2f, .7f), V(1.5f, 4.9f, -.5f),
-                V(2.2f, 4.1f, .6f), V(2.9f, 3.6f, -.3f), V(.1f, 4.3f, 1.9f),
-                V(-1.2f, 4.5f, -2.1f), V(1.1f, 4.6f, -1.9f)
-            };
-            float RandomUnit() => (float)random.NextDouble();
-            foreach (Vector3 crown in crowns)
-            for (int leaf = 0; leaf < 170; leaf++)
-            {
-                float angle = RandomUnit() * Mathf.PI * 2;
-                float radius = Mathf.Sqrt(RandomUnit());
-                Vector3 center = crown + V(Mathf.Cos(angle) * radius * 1.18f,
-                    (1 - radius) * .28f + (RandomUnit() - .5f) * .35f,
-                    Mathf.Sin(angle) * radius * .92f);
-                float size = .1f + RandomUnit() * .1f;
-                var rotation = Quaternion.Euler(RandomUnit() * 48 - 24, RandomUnit() * 360, RandomUnit() * 36 - 18);
-                int first = vertices.Count;
-                vertices.Add(center + rotation * V(0, size * .15f, 0));
-                normals.Add(rotation * Vector3.up);
-                foreach (Vector2 edge in leafOutline)
-                {
-                    vertices.Add(center + rotation * V(edge.x * size, 0, edge.y * size));
-                    normals.Add(rotation * Vector3.up);
-                }
-                for (int edge = 0; edge < leafOutline.Length; edge++)
-                {
-                    int next = (edge + 1) % leafOutline.Length;
-                    triangles.AddRange(new[] { first, first + edge + 1, first + next + 1,
-                        first, first + next + 1, first + edge + 1 });
-                }
-            }
-            var mesh = new Mesh { name = "朱红枫叶" };
-            mesh.SetVertices(vertices);
-            mesh.SetTriangles(triangles, 0);
-            mesh.SetNormals(normals);
-            mesh.RecalculateBounds();
-            owned.Add(mesh);
-            var foliage = Node("枫叶", tree, Vector3.zero);
-            foliage.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
-            foliage.gameObject.AddComponent<MeshRenderer>().sharedMaterial = leaves;
-        }
-
-        void Canopy(Transform tree,Vector3 at,Material color,System.Random rng)
-        {
-            var points=new List<Vector3>(); var indices=new List<int>();
-            float Rand()=>(float)rng.NextDouble();
-            for(int i=0;i<440;i++)
-            {
-                float angle=Rand()*2*Mathf.PI, r=Mathf.Sqrt(Rand());
-                Vector3 center=V(Mathf.Cos(angle)*r*1.7f,(1-r)*.48f+(Rand()-.5f)*.55f,Mathf.Sin(angle)*r*1.4f);
-                float size=.08f+Rand()*.12f;
-                Vector3 axis=V(Mathf.Cos(angle),Rand()-.3f,Mathf.Sin(angle))*size;
-                Vector3 width=V(-Mathf.Sin(angle),.25f+Rand()*.6f,Mathf.Cos(angle))*size*.75f;
-                int n=points.Count;
-                points.AddRange(new[]{center-axis,center-width,center+axis,center+width,center+Vector3.up*size*.35f});
-                for(int j=0;j<4;j++) indices.AddRange(new[]{n+j,n+4,n+(j+1)%4,n+(j+1)%4,n+4,n+j});
-            }
-            var mesh=new Mesh{name="枫叶簇"}; mesh.SetVertices(points);mesh.SetTriangles(indices,0);
-            var normals=new Vector3[points.Count];
-            for(int i=0;i<normals.Length;i++) normals[i]=(Vector3.up+points[i]*.24f).normalized;
-            mesh.normals=normals;owned.Add(mesh);
-            var crown=Node("枫叶簇",tree,at);
-            crown.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
-            crown.gameObject.AddComponent<MeshRenderer>().sharedMaterial=color;
+            if (!PlaceRodin("MapleFull", parent, at, side < 0 ? 22 : 161, side < 0 ? .72f : .55f))
+                throw new System.InvalidOperationException("Missing complete Rodin MapleFull asset.");
         }
         void OnDestroy()
         {

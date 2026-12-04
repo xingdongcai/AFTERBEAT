@@ -1,0 +1,7 @@
+{
+  "accepted": false,
+  "reason": "Stop curves were copied from Unity editor PreviewAnimationClip (class 1108), which is stripped from standalone; all stopping/stopWeight values were zero. This trial does not test the intended new stop behavior.",
+  "frames": 850,
+  "stopActiveFrames": 0,
+  "maxStopWeight": 0.0
+}

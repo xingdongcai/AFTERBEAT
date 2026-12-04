@@ -1,0 +1,14 @@
+{
+  "accepted": false,
+  "runtimeStopActive": true,
+  "reason": "Runtime Stop layer was enabled but its AvatarMask omitted LeftFootIK and RightFootIK. Base Idle IK targets overrode the stop legs, pulling both feet toward the Idle pose. Isolated Raw/Layer comparisons later confirmed this cause; this trial does not show the true source 106 foot motion.",
+  "firstReleaseRootTravelMeters": 0.132,
+  "firstReleaseToeTravelMeters": [
+    0.331,
+    0.547
+  ],
+  "first012ToeTravelMeters": [
+    0.348,
+    0.512
+  ]
+}

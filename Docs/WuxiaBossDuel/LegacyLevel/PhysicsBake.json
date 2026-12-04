@@ -1,0 +1,111 @@
+{
+    "sourceScene": "Assets/Scenes/FreeCombatPrototype.unity",
+    "layout": "Assets/MidnightMusicRoom/Config/BC1RearLevel.asset",
+    "layoutGuid": "f3e23c38aec7642f9ba912dcc241c26b",
+    "notes": "OUTDOOR: only the 49 original walkable ground colliders plus 3 gate blockers. All old walls, roofs, ceilings, indoor columns and furniture colliders excluded. Original BuildFree + BuildLevel(connected=true), original BuildApproachRamp and DoorStop. E uses original private Slab constructors with original X/H arrays at static Upper+H. All platform gaps remain physical.",
+    "physicsColliders": 53,
+    "groundColliders": 49,
+    "artSurfaces": 250,
+    "bridgeSupports": [
+        {
+            "x": 8.399999618530273,
+            "y": 0.36000001430511475,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 10.800000190734863,
+            "y": 0.36000001430511475,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 13.199999809265137,
+            "y": 0.5099999904632568,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 15.600000381469727,
+            "y": 0.6600000262260437,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 18.0,
+            "y": 0.6600000262260437,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 20.399999618530273,
+            "y": 0.6600000262260437,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 22.799999237060547,
+            "y": 0.5099999904632568,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 25.200000762939453,
+            "y": 0.36000001430511475,
+            "z": 47.400001525878906
+        },
+        {
+            "x": 27.600000381469727,
+            "y": 0.36000001430511475,
+            "z": 47.400001525878906
+        }
+    ],
+    "colliderSources": [
+        "Clockyard_FreeCombat_Art/01_StaticArchitecture/FreeNorthBoundary_Run/WallSegment_FreeNorthBoundary_0/Ashlar",
+        "Clockyard_FreeCombat_Art/01_StaticArchitecture/FreeNorthBoundary_Run/WallSegment_FreeNorthBoundary_1/Ashlar",
+        "Clockyard_SixRegions/02_ReplaceableProps/04_ThresholdDoors/ClosedDoorCollision",
+        "Clockyard_SixRegions/02_ReplaceableProps/06_SideDoors/ClosedDoorCollision",
+        "Clockyard_FreeCombat_Art/01_StaticArchitecture/StoneFloor",
+        "Clockyard_SixRegions/01_StaticArchitecture/StoneFloor",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_0_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_0_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_0_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_0_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_0_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_1_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_1_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_1_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_1_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_1_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_2_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_2_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_2_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_2_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_2_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_3_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_3_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_3_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_3_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_3_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_4_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_4_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_4_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_4_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_4_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_5_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_5_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_5_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_5_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_5_4",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_6_0",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_6_1",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_6_2",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_6_3",
+        "Clockyard_SixRegions/BossHall_20x28_PhysicalShell/BossFloor_6_4",
+        "Clockyard_SixRegions/StairThreshold_ContinuousRamp",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/S_Fixed",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_1",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_2",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_3",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/REST_Fixed",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_5",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_6",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/Moving_7",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/E_SquareArena_9_6m",
+        "Clockyard_SixRegions/E_BeatStair_RealCollision/R2_FixedNeck",
+        "Clockyard_SixRegions/06_ExitLanding"
+    ]
+}

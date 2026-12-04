@@ -24,18 +24,22 @@ namespace MidnightMusicRoom.EditorTools
         [MenuItem("AFTERBEAT/Inspect Rodin Contact Geometry")]
         public static void InspectContacts() => Review(false);
 
-        static void Review(bool images)
+        [MenuItem("AFTERBEAT/Review Rodin Boss Slam")]
+        public static void ReviewBossSlam() => Review(true, true);
+
+        static void Review(bool images, bool bossSlam = false)
         {
-            string folder = "/tmp/afterbeat-animation-review";
+            string folder = bossSlam ? Path.GetFullPath("Docs/WuxiaBossDuel/BossSlamReview") : "/tmp/afterbeat-animation-review";
             Directory.CreateDirectory(folder);
             var scene = EditorSceneManager.NewPreviewScene();
             var type = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.RodinFighterVisual");
             var actionType = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.DuelAction");
-            object action = Enum.Parse(actionType, "Light");
+            object action = Enum.Parse(actionType, bossSlam ? "BossSlam" : "Light");
             var actor = new GameObject("Rodin candidate review");
             SceneManager.MoveGameObjectToScene(actor, scene);
             var visual = actor.AddComponent(type);
-            type.GetMethod("Initialize", Internal).Invoke(visual, new object[] { Resources.Load<GameObject>("Wuxia/Rodin/Hero/Hero"), actor.transform });
+            string role = bossSlam ? "Boss" : "Hero";
+            type.GetMethod("Initialize", Internal).Invoke(visual, new object[] { Resources.Load<GameObject>("Wuxia/Rodin/" + role + "/" + role), actor.transform });
             foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>())
                 skin.forceMatrixRecalculationPerRender = true;
             var grip = (Transform)type.GetProperty("SwordGrip", Internal).GetValue(visual);
@@ -48,7 +52,7 @@ namespace MidnightMusicRoom.EditorTools
             camera.scene = scene; camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(.15f, .17f, .19f);
             camera.transform.position = new Vector3(2.7f, 1.8f, 3.6f);
-            camera.transform.LookAt(new Vector3(0, .95f, 0)); camera.fieldOfView = 37;
+            camera.transform.LookAt(new Vector3(0, bossSlam ? 1.1f : .95f, 0)); camera.fieldOfView = bossSlam ? 43 : 37;
             var lightObject = new GameObject("Review light");
             SceneManager.MoveGameObjectToScene(lightObject, scene);
             var light = lightObject.AddComponent<Light>();
@@ -59,12 +63,13 @@ namespace MidnightMusicRoom.EditorTools
             floor.transform.position = new Vector3(0, -.005f, 0); floor.transform.localScale = Vector3.one * .5f;
             var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
             material.SetColor("_BaseColor", new Color(.21f, .23f, .25f)); floor.GetComponent<Renderer>().sharedMaterial = material;
-            var target = new RenderTexture(512, 512, 24); camera.targetTexture = target;
+            int size = bossSlam ? 768 : 512;
+            var target = new RenderTexture(size, size, 24); camera.targetTexture = target;
             var previous = RenderTexture.active;
             var csv = new StringBuilder("clip,phase,tip_x,tip_y,tip_z,sole_y,hand_x,hand_y,hand_z,elbow_x,elbow_y,elbow_z\n");
             try
             {
-                var candidates = new[] {
+                var candidates = bossSlam ? new[] { (Advanced, "Armature|Sword_Regular_C") } : new[] {
                     (Standard, "Armature|Idle_Loop"), (Standard, "Armature|Sword_Idle"),
                     (Combat, "Melee_2H_Idle"), (Combat, "Melee_Unarmed_Idle"),
                     (Combat, "Melee_1H_Attack_Chop"), (Combat, "Melee_1H_Attack_Slice_Diagonal"),
@@ -79,9 +84,10 @@ namespace MidnightMusicRoom.EditorTools
                     string name = candidate.Item2.Replace("Armature|", "");
                     var skins = actor.GetComponentsInChildren<SkinnedMeshRenderer>();
                     var baked = new Mesh();
-                    for (int i = 0; i <= 30; i++)
+                    int samples = bossSlam ? 60 : 30;
+                    for (int i = 0; i <= samples; i++)
                     {
-                        float phase = i / 30f;
+                        float phase = i / (float)samples;
                         type.GetMethod("SamplePose", Internal).Invoke(visual, new object[] { action, phase });
                         Vector3 tip = grip.TransformPoint(new Vector3(0, .90f, 0));
                         float sole = float.PositiveInfinity;
@@ -91,10 +97,10 @@ namespace MidnightMusicRoom.EditorTools
                             foreach (var vertex in baked.vertices) sole = Mathf.Min(sole, (skin.transform.position + skin.transform.rotation * vertex).y);
                         }
                         csv.AppendLine(FormattableString.Invariant($"{name},{phase:F4},{tip.x:F4},{tip.y:F4},{tip.z:F4},{sole:F4},{hand.position.x:F4},{hand.position.y:F4},{hand.position.z:F4},{elbow.position.x:F4},{elbow.position.y:F4},{elbow.position.z:F4}"));
-                        if (!images || i % 5 != 0) continue;
+                        if (!images || i % (bossSlam ? 3 : 5) != 0) continue;
                         camera.Render(); RenderTexture.active = target;
-                        var pixels = new Texture2D(512, 512, TextureFormat.RGB24, false);
-                        pixels.ReadPixels(new Rect(0, 0, 512, 512), 0, 0); pixels.Apply();
+                        var pixels = new Texture2D(size, size, TextureFormat.RGB24, false);
+                        pixels.ReadPixels(new Rect(0, 0, size, size), 0, 0); pixels.Apply();
                         File.WriteAllBytes(Path.Combine(folder, name + "_" + i.ToString("D2") + ".png"), pixels.EncodeToPNG());
                         Object.DestroyImmediate(pixels);
                     }

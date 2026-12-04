@@ -1,0 +1,291 @@
+{
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T07:04:11.949Z",
+  "captureDirectory": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929",
+  "captures": {
+    "ConfirmQuit.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "1139dffb1de9defbfe54dd5ba26eb7ef4aff153d6fad27907903a4318880bdf3",
+      "modifiedUtc": "2026-12-04T06:59:52.376Z"
+    },
+    "ConfirmTitle.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "f8761295ec571a7135cf874029b5d3203b3f856e0b078e347381e84ba9519a43",
+      "modifiedUtc": "2026-12-04T06:59:50.946Z"
+    },
+    "Controls.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "06e6e258532dff32e446da355568af94c7fdbfffea7ee27ca37ff714c2cbda21",
+      "modifiedUtc": "2026-12-04T06:59:49.467Z"
+    },
+    "Defeat.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "849b544094097544a86d6430418f88c6436d1e27c6681164812796d17d24a163",
+      "modifiedUtc": "2026-12-04T06:59:57.858Z"
+    },
+    "DefeatConfirmTitle.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "7a15244020df5c4ff5e6a605759562ef3c7098793883377fe168bcdec1e3dd39",
+      "modifiedUtc": "2026-12-04T06:59:58.574Z"
+    },
+    "Exploration.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "eccc3703c488d3c8ee4bc49f6fdeef7ef795f8911fda1ac21a699fed98690732",
+      "modifiedUtc": "2026-12-04T06:59:44.905Z"
+    },
+    "Gameplay.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "77be74e7df66e263ce64b4606d1a53ad6dc053e9e4e0007c0ae6d902ae10d9fa",
+      "modifiedUtc": "2026-12-04T06:59:48.275Z"
+    },
+    "Pause.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "9cb4794111555befdfc0b63333b48f624dd1cab42fda02b11b2f74b7e32c0e5a",
+      "modifiedUtc": "2026-12-04T06:59:48.898Z"
+    },
+    "Settings.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "70ef76d1455886fb8bf3437a07577a4d1d665b77b569e6cb6e6e4ea4f72cd27d",
+      "modifiedUtc": "2026-12-04T06:59:50.234Z"
+    },
+    "Story.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "311f3c2a99c16102f048a92f11c1dec147cfcc4c64cc64f1882ccf92c010376d",
+      "modifiedUtc": "2026-12-04T06:59:51.629Z"
+    },
+    "Title.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "4430e7edc97de3bc04df53efe2192d05a006e80596dd7ae0553024e1e6902cba",
+      "modifiedUtc": "2026-12-04T06:59:43.800Z"
+    },
+    "Victory.png": {
+      "resolution": [
+        1920,
+        929
+      ],
+      "sha256": "f57363b9bb26bb4c428c915f2e5d019268bb02b5818db236951458a286b84071",
+      "modifiedUtc": "2026-12-04T06:59:55.161Z"
+    }
+  },
+  "maskEdgeSampleMethod": "Median 11x11 sky patches x20/1900,y20, outside content canvas; comparison uses gameplay/pause/guide/settings/two-confirmation camera views. Defeat confirmation uses a different camera view and is checked visually instead.",
+  "edgeChecks": [
+    {
+      "screen": "Pause",
+      "side": "left",
+      "unmasked": [
+        78,
+        108,
+        140
+      ],
+      "masked": [
+        54,
+        76,
+        98
+      ],
+      "lumaRatio": 0.7015252221636371,
+      "pass": true
+    },
+    {
+      "screen": "Pause",
+      "side": "right",
+      "unmasked": [
+        96,
+        120,
+        147
+      ],
+      "masked": [
+        66,
+        84,
+        103
+      ],
+      "lumaRatio": 0.6978784222102408,
+      "pass": true
+    },
+    {
+      "screen": "Controls",
+      "side": "left",
+      "unmasked": [
+        78,
+        108,
+        140
+      ],
+      "masked": [
+        18,
+        23,
+        29
+      ],
+      "lumaRatio": 0.2152379816111242,
+      "pass": true
+    },
+    {
+      "screen": "Controls",
+      "side": "right",
+      "unmasked": [
+        96,
+        120,
+        147
+      ],
+      "masked": [
+        21,
+        25,
+        30
+      ],
+      "lumaRatio": 0.20976661788492645,
+      "pass": true
+    },
+    {
+      "screen": "Settings",
+      "side": "left",
+      "unmasked": [
+        78,
+        108,
+        140
+      ],
+      "masked": [
+        18,
+        23,
+        29
+      ],
+      "lumaRatio": 0.2152379816111242,
+      "pass": true
+    },
+    {
+      "screen": "Settings",
+      "side": "right",
+      "unmasked": [
+        96,
+        120,
+        147
+      ],
+      "masked": [
+        21,
+        25,
+        30
+      ],
+      "lumaRatio": 0.20976661788492645,
+      "pass": true
+    },
+    {
+      "screen": "ConfirmTitle",
+      "side": "left",
+      "unmasked": [
+        78,
+        108,
+        140
+      ],
+      "masked": [
+        32,
+        43,
+        59
+      ],
+      "lumaRatio": 0.40234421604812354,
+      "pass": true
+    },
+    {
+      "screen": "ConfirmTitle",
+      "side": "right",
+      "unmasked": [
+        96,
+        120,
+        147
+      ],
+      "masked": [
+        38,
+        48,
+        62
+      ],
+      "lumaRatio": 0.4012494972057477,
+      "pass": true
+    },
+    {
+      "screen": "ConfirmQuit",
+      "side": "left",
+      "unmasked": [
+        78,
+        108,
+        140
+      ],
+      "masked": [
+        32,
+        43,
+        59
+      ],
+      "lumaRatio": 0.40234421604812354,
+      "pass": true
+    },
+    {
+      "screen": "ConfirmQuit",
+      "side": "right",
+      "unmasked": [
+        96,
+        120,
+        147
+      ],
+      "masked": [
+        38,
+        48,
+        62
+      ],
+      "lumaRatio": 0.4012494972057477,
+      "pass": true
+    }
+  ],
+  "edgePass": true,
+  "status": "PASS",
+  "visuallyInspected": [
+    "ConfirmQuit",
+    "ConfirmTitle",
+    "Controls",
+    "Defeat",
+    "DefeatConfirmTitle",
+    "Exploration",
+    "Gameplay",
+    "Pause",
+    "Settings",
+    "Story",
+    "Title",
+    "Victory"
+  ],
+  "textScaleAndPositionPass": true,
+  "lastGlyphPass": true,
+  "keycapPass": true,
+  "fullWindowBackingVisualPass": true,
+  "letteringColorReport": "standalone-typography-colors-1920x929.json",
+  "backgroundColorReport": "standalone-color-check-1920x929.json",
+  "canvasScale": 0.8601851851851852,
+  "contentOffsetX": 134.22222222222217,
+  "scope": "12 UI screens, not full-level manual playthrough"
+}

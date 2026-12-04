@@ -1,0 +1,52 @@
+{
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T07:05:27.362157+00:00",
+  "sourceFrozen": true,
+  "sourceSha256": {
+    "Assets/Wuxia/WuxiaGameUi.cs": "fac865aba3c39674e098dbec31ebfaa50bf8b8b5e01951cfebd960a25c059b1f",
+    "Assets/Wuxia/WuxiaInkText.cs": "44e31f153ecb4e7d40f2c887fbc0da398ad6d5e29d211274dd444520b22c6ea6",
+    "Assets/Wuxia/WuxiaInkText.cs.meta": "4661d25b9cabf50cd495ad4f21157afb656f57482c3f1fdaaa5d57e936df2f9a",
+    "Assets/Wuxia/Editor/ZhaoyeUiImport.cs": "20e8654e9cff93e5740cd4630f67ad2e0b71cf40c2e4b391174e9779bb81618f",
+    "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader": "20fc6bda6ba0fa86e13ad09bb37eb27d5077152c845ad0ef671e435c3510e99b",
+    "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader.meta": "b64d355b83c262e7e8476284c8c339472ba7824d88029115a9d38d1e40bda3d3",
+    "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/logo-zhaoye.png": "23957a0d0a92c02d32b3975b3d03e228646d18fa9e2a7026ada49bd5377a6e57"
+  },
+  "isolatedCSharpCompile": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "unityVersion": "6000.6.12f1"
+  },
+  "flatPreview": {
+    "passed": true,
+    "screens": 11,
+    "visuallyInspected": [
+      "Defeat",
+      "Pause",
+      "ConfirmTitle",
+      "Title",
+      "Controls"
+    ],
+    "report": "preview-verification.json",
+    "shaderEffectSimulated": false
+  },
+  "glyphAudit": "font-verification.json",
+  "shader": {
+    "path": "Assets/Wuxia/Resources/Wuxia/UI/Zhaoye/ZhaoyeInkText.shader",
+    "runtimeCompilation": "PASS: host built updated shader and ran standalone",
+    "runtimeRendering": "PASS on1600x900 and1920x929: lettering, color, final glyphs, uniform scale, keycaps and full-window masks",
+    "noGlow": true,
+    "timeIndependent": true,
+    "materialsPerRendererInstance": true,
+    "fontAtlasInvalidation": true
+  },
+  "historicalPixelReports": "V1.1 reports do not validate V1.4 ink typography",
+  "diffWhitespaceCheck": "PASS",
+  "checkpointCopy": "Updated to host-confirmed entrance/checkpoint restart/heal/exit-to-complete semantics; no layout or shader changes",
+  "standaloneReport": "standalone-ui-review.json",
+  "fontColorEvidence": "standalone-typography-colors.json",
+  "standalone1600x900Passed": true,
+  "non16x9Status": "PASS1920x929",
+  "non16x9Report": "standalone-non16x9-review.json",
+  "standalonePassed": true
+}

@@ -1,0 +1,105 @@
+{
+  "title": "照夜 · 序章「水庭问剑」",
+  "date": "2026-12-04",
+  "timezone": "Asia/Hong_Kong",
+  "scope": "Single-court playable real-time 3D wuxia Boss duel demo in existing AFTERBEAT project",
+  "branch": "wuxia-competition",
+  "unity": "6000.6.12f1",
+  "renderer": "URP / Metal / macOS",
+  "build": "Builds/WuxiaBossDuel.app",
+  "status": "macos_playable_demo_verified",
+  "assets": {
+    "independentRodinPrefabTypes": 10,
+    "humanoidCharacters": 2,
+    "retargetedAnimationTypes": 10,
+    "sfxCueTypes": 30,
+    "sfxVariants": 70,
+    "environmentLoops": 3,
+    "uiTextures": 21,
+    "chineseFonts": 2
+  },
+  "verification": {
+    "core": {
+      "passed": true,
+      "assertions": 2568,
+      "report": "CoreValidation.txt"
+    },
+    "gameplay": {
+      "passed": true,
+      "checks": 68,
+      "report": "GameplayValidation.txt",
+      "simulatedFrameRates": [
+        30,
+        60,
+        144
+      ]
+    },
+    "vfx": {
+      "passed": true,
+      "assertions": 144,
+      "report": "VFXRedesign/Validation/Validation.txt",
+      "kind": "isolated actual Unity renders and fixed-pool/geometry checks"
+    },
+    "audio": {
+      "passed": true,
+      "checks": 55,
+      "report": "../WuxiaAudio/UnityValidation.txt"
+    },
+    "poses": {
+      "passed": true,
+      "report": "RodinPoses/Validation.txt",
+      "skinBinding": "RodinPoses/SkinBinding.txt"
+    },
+    "uiResources": {
+      "passed": true,
+      "report": "../UI-Zhaoye-v1/source/unity-resource-validation.json",
+      "resourceCount": 24
+    },
+    "standalone": {
+      "passed": true,
+      "resolution": [
+        1600,
+        900
+      ],
+      "captureReport": "ReleaseScreens/CaptureReport.json",
+      "screens": [
+        "ReleaseScreens/Title.png",
+        "ReleaseScreens/Gameplay.png",
+        "ReleaseScreens/Pause.png",
+        "ReleaseScreens/Controls.png"
+      ],
+      "playerLog": "ReleaseScreens/Player.log",
+      "exceptionsOrShaderErrors": false,
+      "telegraphVisibleInActualWaterCourt": true,
+      "titleAndHudColorsPassed": true,
+      "colorReport": "../UI-Zhaoye-v1/source/standalone-color-check.json",
+      "observedDevice": "Apple M4",
+      "uiReview": "../UI-Zhaoye-v1/source/standalone-ui-review.json",
+      "shutdownNotes": "Unity Mono printed thread-finalization notices during clean automatic exit; no gameplay exception or shader compile error was logged."
+    },
+    "build": {
+      "passed": true,
+      "platform": "macOS",
+      "unityBridgeResult": "success:true, action:build, message:Completed",
+      "executable": "Builds/WuxiaBossDuel.app/Contents/MacOS/Zhaoye - Water Court"
+    }
+  },
+  "music": {
+    "loadedMusicTracks": 0,
+    "reservedSlots": [
+      "Title",
+      "Battle",
+      "Victory",
+      "Defeat"
+    ],
+    "reason": "Explicit audio-chat instruction: keep slots for user-supplied Suno music; no replacement music."
+  },
+  "knownLimitations": [
+    "Single Boss demo, not a multi-level campaign.",
+    "Retargeted hands do not fully curl around the hilt; small source mesh fragments remain visible in close inspection.",
+    "Standalone verification covers macOS on Apple M4; other platforms are not built or certified.",
+    "Short frame-time capture is not a sustained combat performance benchmark."
+  ],
+  "provenance": "AssetProvenance.md",
+  "verifiedAt": "2026-12-04T03:58:40+08:00"
+}

@@ -1,0 +1,26 @@
+{
+  "source": "/Users/nova/Library/Messages/Attachments/56/06/74E45691-629C-4C17-8CF3-90D7A55155CA/Mist Courtyard Duel(1).m4a",
+  "archived_original": "Docs/WuxiaAudio/MusicSources/MistCourtyardDuel_Original.m4a",
+  "source_sha256": "3c774950f064900a5e28de4e03f2a94453ae908be14d5a3a16c6b2ba2773ecba",
+  "source_role": "User supplied title and ordinary-movement BGM; not a battle variation",
+  "source_duration_seconds": 204.8535,
+  "source_lufs": -16.6,
+  "source_true_peak_dbfs": -3.5,
+  "processing": {
+    "linear_gain_db": -3.4,
+    "trim_start_seconds": 0.0,
+    "trim_end_seconds": 0.5656666666666667,
+    "circular_overlap_seconds": 0.5,
+    "tempo_or_pitch_changed": false
+  },
+  "output": "Assets/Wuxia/Resources/Wuxia/Audio/Music/MistCourtyard_Title_Exploration.wav",
+  "output_seconds": 203.78783333333334,
+  "output_pcm_peak_dbfs": -6.898853830051584,
+  "output_sample_rate": 48000,
+  "output_channels": 2,
+  "loop_seam_sample_delta": 0.00011098171506041226,
+  "battle_variation": "Not yet provided. Keep original score playing on engagement until a separate battle asset is assigned.",
+  "output_measured_lufs": -20.0,
+  "output_measured_true_peak_dbfs": -6.9,
+  "output_measured_lra_lu": 7.8
+}

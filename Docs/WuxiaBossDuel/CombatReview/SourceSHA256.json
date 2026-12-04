@@ -1,0 +1,13 @@
+{
+  "Assets/Wuxia/WuxiaCombatRules.cs": "13b81bda85d96e21e4acef2f0e56116257bc38d1caa5d22e6fa10841f16064b5",
+  "Assets/Wuxia/WuxiaBossDuel.cs": "41b130f664a6329337eca426771090767428a4dfb898c470dafc85e0f4894084",
+  "Assets/Wuxia/WuxiaBossDuel.Presentation.cs": "928ff9e2a94efea5848ac225fa2230272ba92cf5388e2097b35738120451d7d4",
+  "Assets/Wuxia/WuxiaBossDuel.Review.cs": "449fbdf7725ae89357d66e84960a9d156d913eb2ce39bfb1ee43e202a85e1e2e",
+  "Assets/Wuxia/RodinFighterVisual.cs": "39aef6789ede516f6bdcdde62a3239491de1f3fb695384a2df97559e97e9e395",
+  "Assets/Wuxia/DuelFighter.cs": "aff0165a6678495dc978bda4e098dff850d13ec04c686c182967ca7eec510d74",
+  "Assets/Wuxia/WuxiaBossDuel.Level.cs": "0deb8f91e50ac41b905aa425630dbad21f2d5cb1a9db70d0ea15fa4be7d13825",
+  "Assets/Wuxia/Editor/RodinAnimationSetup.cs": "f6469f3709a782978f1364a78c95c517f87b9981125d3515279e686ee50cec4b",
+  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/BossSlam.anim": "7a004e7277e8591282c65653361b2672b277a0c45ce4456a01c843cb2aaa452e",
+  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/Walk.anim": "f50f91d9a8b62b8dcfe77ea72bdf7244e88ed11c01a459a84ae44bb46c77906e",
+  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/WalkMirror.anim": "80b9a82ba94c7cff0086edd9436f94398b995d5d6f4c305b0421dde561b240a8"
+}

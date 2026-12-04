@@ -1,0 +1,90 @@
+[
+  {
+    "id": "menu-default",
+    "size": [
+      480,
+      78
+    ],
+    "purpose": "暗墨菜单 default；浓墨干笔与朱印焦点"
+  },
+  {
+    "id": "menu-focus",
+    "size": [
+      480,
+      78
+    ],
+    "purpose": "暗墨菜单 focus；浓墨干笔与朱印焦点"
+  },
+  {
+    "id": "menu-pressed",
+    "size": [
+      480,
+      78
+    ],
+    "purpose": "暗墨菜单 pressed；浓墨干笔与朱印焦点"
+  },
+  {
+    "id": "menu-disabled",
+    "size": [
+      480,
+      78
+    ],
+    "purpose": "暗墨菜单 disabled；浓墨干笔与朱印焦点"
+  },
+  {
+    "id": "keycap",
+    "size": [
+      80,
+      56
+    ],
+    "purpose": "残墨断边键位签；独立功能字体"
+  },
+  {
+    "id": "divider",
+    "size": [
+      720,
+      20
+    ],
+    "purpose": "纸白飞白分隔线与朱点"
+  },
+  {
+    "id": "panel-dark",
+    "size": [
+      1024,
+      640
+    ],
+    "purpose": "墨晕面板；不规则墨缘与淡纸纤维"
+  },
+  {
+    "id": "sword-seal",
+    "size": [
+      96,
+      96
+    ],
+    "purpose": "墨底剑印；撤掉金色菱形边框"
+  },
+  {
+    "id": "health-frame",
+    "size": [
+      480,
+      28
+    ],
+    "purpose": "墨缘生命框"
+  },
+  {
+    "id": "boss-frame",
+    "size": [
+      720,
+      28
+    ],
+    "purpose": "墨缘生命框"
+  },
+  {
+    "id": "gold-fill",
+    "size": [
+      8,
+      8
+    ],
+    "purpose": "兼容旧资源ID；内容已替换为纸白，非金色"
+  }
+]

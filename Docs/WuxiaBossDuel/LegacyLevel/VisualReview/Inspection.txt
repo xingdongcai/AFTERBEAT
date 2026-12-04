@@ -1,0 +1,3 @@
+Actual baked original physics, all visible static mesh art instantiated from Rodin resources.
+Renderers: 1049
+Physical colliders: 406

@@ -1,5 +1,5 @@
 {
-  "status": "delivered_isolated_validation_and_full_scene_telegraph_review_passed",
+  "status": "delivered_legacy_terrain_pass208_and_full_map_opening_telegraph_reviewed",
   "namespace": "MidnightMusicRoom",
   "component": "WuxiaCombatEffects",
   "ownership": [
@@ -27,8 +27,8 @@
     "startup": "Add WuxiaCombatEffects once. Bind each actor using actual blade world-space base/tip anchors. Disable old sword TrailRenderer and old actor ripple LineRenderer to avoid doubling.",
     "blade": "Call SetBladeWindow every frame: player phase .30-.62 Light, .32-.66 Heavy as initial authored proposal (actual contact phase .48); boss only release window, never entire windup. Component samples in LateUpdate after bones settle.",
     "contact": "Only authoritative confirmed damage/guard/parry branches. Guard/parry use closest points of both real blade segments. Body hits use blade-to-torso estimate with fallback. GuardBreak only on confirmed guard-break branch; plain damaging hits use Hurt. No rejudging collisions.",
-    "water": "PlayStep on actual grounded travel accumulation for both water and stone; component uses DuelArt.IsWaterAt exact polygon. PlayDodge once on dodge start. No collision damage.",
-    "telegraph": "Start once at Boss windup with exact radius/halfAngle/duration; update origin/forward per frame so cue follows actual strike center; gameplay owns Clear on contact/recovery/death/end and Reset on restart/title. Pause freezes effects. Duration controls opacity only: visual clock never clears the warning. Original gameplay geometry stays 2.1/2.0/2.5m and half angles 76/32/76 degrees. Original input origin is retained; displayed Y=max(origin.y+0.028,0.028), XZ unchanged. Telegraph renderQueue3100 and ripple3050 draw after transparent water3000 with normal depth testing.",
+    "water": "PlayStep on actual grounded travel accumulation for both water and stone; PlayDodge once at dodge start. With a same-scene WuxiaLegacyLevel.Active, use its TryGroundHeight/IsWaterAt/WaterSurfaceHeightAt on the original event position. Otherwise use the original court polygon through DuelArt.IsOriginalCourtWaterAt. Missing legacy ground suppresses step/dodge emissions; no damage or collision changes.",
+    "telegraph": "Start once at windup with authoritative geometry, update origin/forward, gameplay owns Clear on contact/recovery/death/end and Reset on restart/title. Duration controls opacity only. With same-scene legacy ground, displayed Y=visible surfaceY+0.028; missing legacy ground uses original origin.y+0.028. Without same-scene legacy, original court uses max(origin.y+0.028,0.028). Original input origin/XZ/radius/angle remain unchanged. RenderQueue3100, ripple3050 after water3000 with normal depth testing.",
     "restart": "ResetEffects on restart. Stops pooled effects and clears ribbon history. No global timeScale changes."
   },
   "acceptance": {
@@ -50,13 +50,13 @@
     "disableLegacy": "DuelFighter.UseExternalEffects()"
   },
   "validationResult": {
-    "isolatedAssertions": 144,
+    "isolatedAssertions": 208,
     "result": "PASS",
-    "utc": "2026-12-03T19:50:13.1208830Z",
+    "utc": "2026-12-04T06:50:53.5277740Z",
     "report": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Validation.txt",
     "visualReview": "Docs/WuxiaBossDuel/VFXRedesign/VisualReview.md",
-    "captures": 9,
-    "scope": "Nine isolated Unity renders with actual Rodin actors, plus rebuilt 1600x900 full-game opening telegraph screenshot and same-frame diagnostics. Full gameplay regression and sustained combat performance remain with main integration thread."
+    "captures": 11,
+    "scope": "Repeated PASS208 after legacy water height query was aligned with the shallow-water triangle fan. Eleven isolated preview outputs retained; separate standalone terminal-encounter images confirm the opening thrust on the lower outdoor surface, including the revised soft water. Full-route gameplay and sustained performance remain outside this VFX review."
   },
   "resources": [
     "Assets/Wuxia/WuxiaCombatEffects.cs",
@@ -90,6 +90,77 @@
       "heroRootY": 0,
       "bossRootY": 0
     },
-    "limits": "Captured roots are zero; this confirms combined fixes, not a unique prior cause. Before/after are separate builds with concurrent environment and UI adjustments. No sustained combat performance claim."
+    "limits": "Captured roots are zero; this confirms combined fixes, not a unique prior cause. Before/after are separate builds with concurrent environment and UI adjustments. No sustained combat performance claim.",
+    "mapVersion": "Original small water court, before full Clockyard reuse"
+  },
+  "legacyTerrainAdaptation": {
+    "status": "delivered_pass208_diagnostic_previews_reviewed",
+    "specification": "Docs/WuxiaBossDuel/VFXRedesign/LegacyTerrainAdaptation.md",
+    "adapter": "WuxiaLegacyLevel.Active, only when its gameObject.scene equals this VFX component scene",
+    "queries": [
+      "TryGroundHeight(Vector3, out float)",
+      "IsWaterAt(Vector3)",
+      "WaterSurfaceHeightAt(Vector3)",
+      "BossBounds"
+    ],
+    "surfaceOffsetsMeters": {
+      "telegraph": 0.028,
+      "ripple": [
+        0.028,
+        0.03
+      ],
+      "step": 0.035,
+      "dodgeAndDeath": 0.04
+    },
+    "missingGround": "Keep telegraph and death at input level; suppress unsupported step/dodge and water ripples. Never clamp legacy effects to world Y=0.",
+    "ambientLeaves": "Sample inside current BossBounds using actual floor height; existing count/intensity/pool unchanged.",
+    "baselineEvidence": "Existing PASS144 and Gameplay-Telegraph-After prove the original court only; they do not certify the new multilevel map.",
+    "verifiedTelegraphWorldY": {
+      "entrance": 0.028,
+      "upperGuard": 0.388,
+      "lowerDry": -3.212,
+      "lowerWater": -3.209
+    },
+    "diagnosticPreviews": {
+      "review": "Water shows cold-gray droplets and thin broken ripple; stone shows soft translucent dust without a ripple. Both directly reviewed.",
+      "files": [
+        "Docs/WuxiaBossDuel/VFXRedesign/Validation/Step-Water-EffectsOnly.png",
+        "Docs/WuxiaBossDuel/VFXRedesign/Validation/Step-Stone-EffectsOnly.png"
+      ],
+      "limits": "Actors hidden at the same time and camera; confirms material rendering but does not certify in-game visibility or AAA material finish."
+    },
+    "latestValidationUtc": "2026-12-04T06:50:53.5277740Z"
+  },
+  "visualLimitations": [
+    "Ribbon regular diagonal texture/straight fragment edges still differ from the concept ink tail.",
+    "Guard/parry distinction is currently mainly gold particle count and spread; peak flash quality is not certified by static frames.",
+    "Current actor-context step images have foot occlusion; effects-only diagnostic captures do not certify gameplay visibility.",
+    "A standalone full-map terminal encounter image confirms the opening thrust only; the revised soft-water frame is also reviewed, while full-route gameplay and sustained performance remain outside this VFX review."
+  ],
+  "fullMapTelegraphReview": {
+    "result": "PASS",
+    "localDateTime": "2026-12-04 14:41:20 Asia/Hong_Kong",
+    "image": "Docs/WuxiaBossDuel/VFXRedesign/Validation/FullMap-OpeningThrust.png",
+    "diagnostics": "Docs/WuxiaBossDuel/VFXRedesign/Validation/FullMap-OpeningThrust-Diagnostics.json",
+    "observed": "Initial thrust narrow sector is legible on the lower outdoor court, follows the actual surface, and is normally occluded by character legs. No VFX blocker observed.",
+    "evidence": {
+      "heroAndBossRootYApprox": -3.215,
+      "telegraphPlaneY": -3.209,
+      "telegraphRenderQueue": 3100,
+      "telegraphActive": true,
+      "telegraphRendererEnabled": true,
+      "windupRemainingSecondsApprox": 0.757
+    },
+    "limits": "Standalone terminal encounter visual fixture, not full-route playthrough or sustained performance certification. Water appearance remains under main integration revision. Runtime VFX source remains frozen; no new test run required.",
+    "waterRevisionFollowup": {
+      "result": "PASS",
+      "localDateTime": "2026-12-04 14:58:30 Asia/Hong_Kong",
+      "image": "Docs/WuxiaBossDuel/VFXRedesign/Validation/FullMap-SoftWater-OpeningThrust.png",
+      "diagnostics": "Docs/WuxiaBossDuel/VFXRedesign/Validation/FullMap-SoftWater-OpeningThrust-Diagnostics.json",
+      "observed": "Soft water edge and muted cloud-color reflection are visible; opening thrust border remains legible with normal character occlusion.",
+      "telegraphPlaneY": -3.2089998722076416,
+      "telegraphRenderQueue": 3100,
+      "limits": "Single terminal encounter visual fixture; no full-route or sustained performance claim."
+    }
   }
 }

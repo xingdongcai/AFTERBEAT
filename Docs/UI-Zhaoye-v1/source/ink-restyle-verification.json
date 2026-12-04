@@ -1,0 +1,114 @@
+{
+  "version": "1.3",
+  "checkedUtc": "2026-12-04T05:23:37.637895+00:00",
+  "reference": "User: Phantom Blade Zero / 影之刃零",
+  "selection": "Opaque broken ink brush with dry grain and a small cinnabar seal; no glow, emission, bloom, luminous border or orange accent",
+  "componentColorChecks": [
+    {
+      "id": "menu-default",
+      "size": [
+        480,
+        78
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "menu-focus",
+      "size": [
+        480,
+        78
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "menu-pressed",
+      "size": [
+        480,
+        78
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "menu-disabled",
+      "size": [
+        480,
+        78
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "keycap",
+      "size": [
+        80,
+        56
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "divider",
+      "size": [
+        720,
+        20
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "panel-dark",
+      "size": [
+        1024,
+        640
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "sword-seal",
+      "size": [
+        96,
+        96
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "health-frame",
+      "size": [
+        480,
+        28
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "boss-frame",
+      "size": [
+        720,
+        28
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    },
+    {
+      "id": "gold-fill",
+      "size": [
+        8,
+        8
+      ],
+      "orangeGoldOpaquePixels": 0,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "title": "Replaced with built-in image_gen ink-wash painting; prompt: ink-title-prompt.txt",
+  "runtimeSourceSha256": "af3df2262abe39bebf788c1e5afa6d0a674e59e0b22ac10992e841b90124bad0",
+  "shaderUnchanged": true,
+  "interfaceChanges": false,
+  "standalone": "Awaiting host V1.3 capture",
+  "displayFontVerification": "font-verification.json"
+}

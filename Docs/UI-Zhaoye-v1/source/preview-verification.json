@@ -1,4 +1,5 @@
 {
+  "version": "1.4",
   "resolution": [
     1920,
     1080
@@ -27,10 +28,358 @@
     "story Esc returns title",
     "Enter activates selected button",
     "settings Esc returns pause",
-    "quit Esc returns title"
+    "quit Esc returns title",
+    "both result screens: R and Enter restart",
+    "both result screens: Esc opens confirmation; cancel returns result",
+    "both result screens: arrows + Enter return via confirmation",
+    "R does not bypass confirmation",
+    "settings left arrow adjusts by 5",
+    "all visible keycaps use NotoUI, 40/52 height, within screen bounds"
   ],
-  "pageErrors": [],
-  "uiAssets": "20 PNG assets match manifest sizes and preserve alpha",
-  "csharp": "isolated Unity-reference build passed: 0 warnings, 0 errors",
-  "manualReview": "All eleven flat screens visually inspected; Chinese glyphs, safe insets, menu layouts and control text checked"
+  "hintAudit": [
+    {
+      "screen": "title",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "↑ ↓",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "combat",
+      "keys": [
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "J / 左键",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "K / 右键",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "L / 左 Shift",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "空格",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "pause",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "↑ ↓",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "controls",
+      "keys": [
+        {
+          "text": "W / A / S / D",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "空格",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "R",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "J / 左键",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "K / 右键",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "L / 左 Shift",
+          "font": "NotoUI, sans-serif",
+          "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "confirm",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "← →",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "world",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "kit",
+      "keys": [
+        {
+          "text": "J",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "K",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "L",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "空格",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "settings",
+      "keys": [
+        {
+          "text": "↑ ↓",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "← →",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "quit",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "← →",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "victory",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "R",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "↑ ↓",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    },
+    {
+      "screen": "defeat",
+      "keys": [
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "R",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "↑ ↓",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Enter",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        },
+        {
+          "text": "Esc",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
+        }
+      ]
+    }
+  ],
+  "pageErrors": []
 }

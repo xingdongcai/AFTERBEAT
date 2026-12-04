@@ -1,0 +1,47 @@
+{
+  "generation_id": "a582d24f-bf3f-4665-8192-fb2ca87045fb",
+  "status": "rejected_visual",
+  "generator": "Hyper3D Rodin Gen-2.5-Medium",
+  "geometry": "Quad FBX",
+  "polygon_target": 8000,
+  "target_height_metres": 3.0,
+  "prompt": "Use the reference only for stone material. Generate ONE STRAIGHT RECTANGULAR CHINESE COURTYARD WALL PANEL, 1.2 metre wide, 3 metre tall, 0.30 metre thick. Flat vertical wall of large weathered blue-grey stone bricks, a narrow flat dark slate coping along the top, simple straight base. No opening, no stair, no door, no roof, no trees, no ornate carvings. Reusable repeatable module with flat ends. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+  "source": "Docs/WuxiaBossDuel/RodinSources/Steps.png",
+  "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+  "reference_note": "Reference is stone material only, requested new modular geometry.",
+  "files": [
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/base_basic_pbr.fbx",
+      "bytes": 11713052,
+      "sha256": "3c44352abfc4a0a3f1e80d9e714f9346e1845c53342249230aff6152c386b3aa"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_diffuse.png",
+      "bytes": 4735805,
+      "sha256": "55251a2fb6e2932007b38b541326628a5a711d9c27d1a0ade956a667a3ea2777"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_normal.png",
+      "bytes": 4666226,
+      "sha256": "47cc2ba292255676fd4b1d75c77e2bb3f2c2c2cd649c87da4a7e9fcdda701c36"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_roughness.png",
+      "bytes": 1106202,
+      "sha256": "f405b2083d7bdc8e81b2efeb11318c4101b39c13fa544b6b8724321d54d0c49d"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/WallModule/texture_metallic.png",
+      "bytes": 574502,
+      "sha256": "b3785ca51ad597e9516bae5f123d67a96dbd6d2a08edbda59af656c65880af77"
+    }
+  ],
+  "rejection_reason": "Actual Unity prop preview: inherited reference staircase with side railings instead of requested geometry",
+  "archived_files": [
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/base_basic_pbr.fbx",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_diffuse.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_normal.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_roughness.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/WallModule/a582d24f-bf3f-4665-8192-fb2ca87045fb/texture_metallic.png"
+  ]
+}

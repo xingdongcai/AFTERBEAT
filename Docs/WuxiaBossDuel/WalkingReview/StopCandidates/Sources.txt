@@ -1,0 +1,8 @@
+One paid 0.5-credit sample; original takes only. No runtime source selection changed.
+Armature|human_000088 length=1.36666679 speed=(-0.000006, 0.000000, 1.027135)
+Armature|human_000089 length=1.03333342 speed=(-0.002585, 0.000000, 1.743078)
+Armature|human_000090 length=8.333334 speed=(0.000000, 0.000000, 0.000000)
+Armature|human_000091 length=1.96666682 speed=(0.000015, 0.000000, -0.000001)
+Armature|human_000092 length=16.6333351 speed=(0.000001, 0.000000, -0.000001)
+Armature|human_000093 length=8.333334 speed=(0.000000, 0.000000, 0.000000)
+Armature|human_000106 length=1.4666667 speed=(0.005157, 0.000000, 1.545428)

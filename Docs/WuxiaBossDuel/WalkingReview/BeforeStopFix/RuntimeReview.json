@@ -1,0 +1,424 @@
+{
+  "verdict": "deliver_as_improved_build_but_full_start_stop_gait_acceptance_not_passed",
+  "natural_gait_unqualified_pass": false,
+  "source": "Rodin human_000089 Walking（固定反向采样 + 根位移提取）/ human_000093 Standing idle（原向播放）",
+  "evidence": "Runtime/Report.json; Runtime/Frames.csv; original PNGs and Wuxia-Walking-Review.mp4",
+  "frame_count": 903,
+  "wall_duration": 15.254471583999997,
+  "simulation_duration": 15.31981372833252,
+  "target_fps": 60,
+  "render_delta_seconds": {
+    "count": 903,
+    "median": 0.016666751354932785,
+    "p95": 0.016742872074246407,
+    "max": 0.0648585855960846
+  },
+  "render_delta_p99_seconds": 0.032415665686130524,
+  "cycle_distance_m": 1.8030924797058105,
+  "support_method": {
+    "marker": "Animator LeftToes / RightToes world-space landmarks, not mesh-contact sensors",
+    "steady": "both consecutive samples same segment, walkWeight > .98, actualSpeed > 1.75m/s, facingError <1 degree",
+    "low_marker": "both toe y<.03m and absolute vertical marker speed <.15m/s",
+    "velocity_timebase": "recorded simulation delta, not camera displacement",
+    "limitations": "This is a conditional marker-slip estimate, not a physical planted-sole constraint. The earlier independent CPU-skinned weighted toe trace agrees on travel direction."
+  },
+  "support": {
+    "leftToe": {
+      "horizontal_m_per_s": {
+        "count": 118,
+        "median": 0.10318218970340642,
+        "p95": 0.1378988622023886,
+        "max": 0.15744422218636142
+      },
+      "longitudinal_m_per_s": {
+        "count": 118,
+        "median": 0.046541853526591036,
+        "p95": 0.13115643770921928,
+        "max": 0.14858721911824843
+      },
+      "lateral_m_per_s": {
+        "count": 118,
+        "median": 0.06614685345276938,
+        "p95": 0.11810491325117527,
+        "max": 0.12034985214209558
+      },
+      "continuous_low_marker_runs_over_150ms": [
+        {
+          "first": "frame_00081.png",
+          "last": "frame_00096.png",
+          "seconds": 0.2835010290145874,
+          "net_horizontal_drift_m": 0.021301990672195546
+        },
+        {
+          "first": "frame_00137.png",
+          "last": "frame_00153.png",
+          "seconds": 0.2832486629486084,
+          "net_horizontal_drift_m": 0.02096474910205726
+        },
+        {
+          "first": "frame_00360.png",
+          "last": "frame_00377.png",
+          "seconds": 0.28333425521850586,
+          "net_horizontal_drift_m": 0.020778979050031614
+        },
+        {
+          "first": "frame_00427.png",
+          "last": "frame_00444.png",
+          "seconds": 0.28333377838134766,
+          "net_horizontal_drift_m": 0.020724695480444963
+        },
+        {
+          "first": "frame_00487.png",
+          "last": "frame_00504.png",
+          "seconds": 0.2833290100097656,
+          "net_horizontal_drift_m": 0.02059115013982425
+        },
+        {
+          "first": "frame_00653.png",
+          "last": "frame_00670.png",
+          "seconds": 0.28333473205566406,
+          "net_horizontal_drift_m": 0.020728754988971823
+        }
+      ]
+    },
+    "rightToe": {
+      "horizontal_m_per_s": {
+        "count": 104,
+        "median": 0.117767278995442,
+        "p95": 0.22300594677816707,
+        "max": 0.27401493437667346
+      },
+      "longitudinal_m_per_s": {
+        "count": 104,
+        "median": 0.05486557890950046,
+        "p95": 0.21106715537181153,
+        "max": 0.2642524019186369
+      },
+      "lateral_m_per_s": {
+        "count": 104,
+        "median": 0.09688878616995905,
+        "p95": 0.11752877865481474,
+        "max": 0.11958928287445215
+      },
+      "continuous_low_marker_runs_over_150ms": [
+        {
+          "first": "frame_00113.png",
+          "last": "frame_00124.png",
+          "seconds": 0.18345284461975098,
+          "net_horizontal_drift_m": 0.01739008093349753
+        },
+        {
+          "first": "frame_00171.png",
+          "last": "frame_00181.png",
+          "seconds": 0.1825721263885498,
+          "net_horizontal_drift_m": 0.017397748664847335
+        },
+        {
+          "first": "frame_00276.png",
+          "last": "frame_00287.png",
+          "seconds": 0.1833338737487793,
+          "net_horizontal_drift_m": 0.01748566530517667
+        },
+        {
+          "first": "frame_00335.png",
+          "last": "frame_00347.png",
+          "seconds": 0.2006525993347168,
+          "net_horizontal_drift_m": 0.01919929479090524
+        },
+        {
+          "first": "frame_00462.png",
+          "last": "frame_00473.png",
+          "seconds": 0.1833324432373047,
+          "net_horizontal_drift_m": 0.017430676533205593
+        },
+        {
+          "first": "frame_00522.png",
+          "last": "frame_00533.png",
+          "seconds": 0.1833324432373047,
+          "net_horizontal_drift_m": 0.017419087941221472
+        },
+        {
+          "first": "frame_00628.png",
+          "last": "frame_00639.png",
+          "seconds": 0.18340015411376953,
+          "net_horizontal_drift_m": 0.01747907917659278
+        },
+        {
+          "first": "frame_00688.png",
+          "last": "frame_00699.png",
+          "seconds": 0.18333148956298828,
+          "net_horizontal_drift_m": 0.017430331473000632
+        },
+        {
+          "first": "frame_00755.png",
+          "last": "frame_00767.png",
+          "seconds": 0.1999979019165039,
+          "net_horizontal_drift_m": 0.019082762192694915
+        }
+      ]
+    }
+  },
+  "seams": [
+    {
+      "from": "frame_00114.png",
+      "to": "frame_00115.png",
+      "dt": 0.016682539135217667,
+      "root_delta_m": 0.030028581619262695,
+      "hips_relative_root_delta_m": 0.0006629073171409768,
+      "right_support_toe_delta_m": 0.004499972770044874,
+      "left_swing_toe_delta_m": 0.0831142375938606
+    },
+    {
+      "from": "frame_00172.png",
+      "to": "frame_00173.png",
+      "dt": 0.032415665686130524,
+      "root_delta_m": 0.05834818631410599,
+      "hips_relative_root_delta_m": 0.0017752874686115354,
+      "right_support_toe_delta_m": 0.002916082717262595,
+      "left_swing_toe_delta_m": 0.17597435489544438
+    },
+    {
+      "from": "frame_00277.png",
+      "to": "frame_00278.png",
+      "dt": 0.016666743904352188,
+      "root_delta_m": 0.029999971389770508,
+      "hips_relative_root_delta_m": 0.000659003585996552,
+      "right_support_toe_delta_m": 0.004534280612425528,
+      "left_swing_toe_delta_m": 0.08308685760704333
+    },
+    {
+      "from": "frame_00337.png",
+      "to": "frame_00338.png",
+      "dt": 0.01671125367283821,
+      "root_delta_m": 0.030080199241638184,
+      "hips_relative_root_delta_m": 0.0007105322503026834,
+      "right_support_toe_delta_m": 0.004579133078514706,
+      "left_swing_toe_delta_m": 0.08315548235960554
+    },
+    {
+      "from": "frame_00463.png",
+      "to": "frame_00464.png",
+      "dt": 0.016665710136294365,
+      "root_delta_m": 0.02999824285507202,
+      "hips_relative_root_delta_m": 0.00047869072086349323,
+      "right_support_toe_delta_m": 0.002646312334350807,
+      "left_swing_toe_delta_m": 0.08682982522427964
+    },
+    {
+      "from": "frame_00523.png",
+      "to": "frame_00524.png",
+      "dt": 0.016666581854224205,
+      "root_delta_m": 0.029999852180480957,
+      "hips_relative_root_delta_m": 0.00046664833838433423,
+      "right_support_toe_delta_m": 0.0019250041658305695,
+      "left_swing_toe_delta_m": 0.08925920609026433
+    },
+    {
+      "from": "frame_00629.png",
+      "to": "frame_00630.png",
+      "dt": 0.016667956486344337,
+      "root_delta_m": 0.029999971389770508,
+      "hips_relative_root_delta_m": 0.0004970988066492711,
+      "right_support_toe_delta_m": 0.003406951976013159,
+      "left_swing_toe_delta_m": 0.08508582897839534
+    },
+    {
+      "from": "frame_00689.png",
+      "to": "frame_00690.png",
+      "dt": 0.016667913645505905,
+      "root_delta_m": 0.030000001192092896,
+      "hips_relative_root_delta_m": 0.00047945875321486926,
+      "right_support_toe_delta_m": 0.0026713425493566792,
+      "left_swing_toe_delta_m": 0.08677023495338719
+    },
+    {
+      "from": "frame_00757.png",
+      "to": "frame_00758.png",
+      "dt": 0.016666539013385773,
+      "root_delta_m": 0.02999977022409439,
+      "hips_relative_root_delta_m": 0.0009130951375417705,
+      "right_support_toe_delta_m": 0.004201578151093812,
+      "left_swing_toe_delta_m": 0.08432714910008719
+    }
+  ],
+  "segments": [
+    {
+      "name": "待机",
+      "frames": [
+        0,
+        54
+      ],
+      "seconds": 1.0023633241653442,
+      "facing_under_1degree_s": 0.019999992102384567,
+      "target_speed_or_stop_s": 0.019999992102384567,
+      "weight_95_or_5percent_s": 0.019999992102384567
+    },
+    {
+      "name": "起步 / 直走",
+      "frames": [
+        55,
+        192
+      ],
+      "seconds": 2.4003063440322876,
+      "facing_under_1degree_s": 0.016666650772094727,
+      "target_speed_or_stop_s": 0.13335347175598145,
+      "weight_95_or_5percent_s": 0.25003159046173096
+    },
+    {
+      "name": "松键 / 停步",
+      "frames": [
+        193,
+        240
+      ],
+      "seconds": 0.8159167766571045,
+      "facing_under_1degree_s": 0.01670527458190918,
+      "target_speed_or_stop_s": 0.11706876754760742,
+      "weight_95_or_5percent_s": 0.34924912452697754,
+      "toe_reposition_after_root_stop_m": {
+        "leftToe": 0.2575988385436518,
+        "rightToe": 0.19719588030932889
+      }
+    },
+    {
+      "name": "再次起步",
+      "frames": [
+        241,
+        305
+      ],
+      "seconds": 1.100508689880371,
+      "facing_under_1degree_s": 0.016666412353515625,
+      "target_speed_or_stop_s": 0.1333332061767578,
+      "weight_95_or_5percent_s": 0.2500004768371582
+    },
+    {
+      "name": "左转 90°",
+      "frames": [
+        306,
+        394
+      ],
+      "seconds": 1.5164718627929688,
+      "facing_under_1degree_s": 0.13335466384887695,
+      "target_speed_or_stop_s": 0.18336009979248047,
+      "weight_95_or_5percent_s": 0.016676902770996094
+    },
+    {
+      "name": "右向输入 / 转身",
+      "frames": [
+        395,
+        544
+      ],
+      "seconds": 2.4999947547912598,
+      "facing_under_1degree_s": 0.2500004768371582,
+      "target_speed_or_stop_s": 0.2500004768371582,
+      "weight_95_or_5percent_s": 0.016666889190673828
+    },
+    {
+      "name": "停步",
+      "frames": [
+        545,
+        592
+      ],
+      "seconds": 0.7999973297119141,
+      "facing_under_1degree_s": 0.016666412353515625,
+      "target_speed_or_stop_s": 0.11666393280029297,
+      "weight_95_or_5percent_s": 0.34999561309814453,
+      "toe_reposition_after_root_stop_m": {
+        "leftToe": 0.2669267847435328,
+        "rightToe": 0.21459049662373625
+      }
+    },
+    {
+      "name": "后向输入 / 转身行走",
+      "frames": [
+        593,
+        718
+      ],
+      "seconds": 2.1000728607177734,
+      "facing_under_1degree_s": 0.1333322525024414,
+      "target_speed_or_stop_s": 0.1333322525024414,
+      "weight_95_or_5percent_s": 0.2499980926513672
+    },
+    {
+      "name": "前向输入 / 反转",
+      "frames": [
+        719,
+        784
+      ],
+      "seconds": 1.099989891052246,
+      "facing_under_1degree_s": 0.2499990463256836,
+      "target_speed_or_stop_s": 0.2499990463256836,
+      "weight_95_or_5percent_s": 0.016666412353515625
+    },
+    {
+      "name": "短起停 A",
+      "frames": [
+        785,
+        804
+      ],
+      "seconds": 0.33333778381347656,
+      "facing_under_1degree_s": 0.016666412353515625,
+      "target_speed_or_stop_s": 0.11666488647460938,
+      "weight_95_or_5percent_s": null
+    },
+    {
+      "name": "短起停 B",
+      "frames": [
+        805,
+        831
+      ],
+      "seconds": 0.4500408172607422,
+      "facing_under_1degree_s": 0.13335132598876953,
+      "target_speed_or_stop_s": 0.13335132598876953,
+      "weight_95_or_5percent_s": 0.2500181198120117
+    },
+    {
+      "name": "最终停步",
+      "frames": [
+        832,
+        902
+      ],
+      "seconds": 1.2008132934570312,
+      "facing_under_1degree_s": 0.016666412353515625,
+      "target_speed_or_stop_s": 0.11668205261230469,
+      "weight_95_or_5percent_s": 0.3501138687133789,
+      "toe_reposition_after_root_stop_m": {
+        "leftToe": 0.1344088576675064,
+        "rightToe": 0.09063537711296522
+      }
+    }
+  ],
+  "phase_vs_actual_displacement_max_error_cycles": 5.231936624564004e-07,
+  "visual_review": {
+    "inspection": "Original rendered frame sequence, not an assertion inferred from telemetry alone",
+    "sampled_frames": [
+      90,
+      180,
+      310,
+      470,
+      640,
+      810,
+      440,
+      450,
+      460,
+      480,
+      490,
+      500,
+      194,
+      198,
+      202,
+      208,
+      218,
+      237
+    ],
+    "observed": "Facing follows movement. Side-view sequence alternates a raised forward foot, ground support and trailing leg; no whole-body wrap teleport, reversed-facing travel or detached sword observed. Stopping blends the feet inward toward idle while the root has already stopped. Long strides and modest lateral toe drift remain.",
+    "limitations": "Frame-sequence inspection is not full-speed human motion capture assessment; 960x540 follow-camera framing makes very small heel/toe contacts hard to judge. Reverse sampling remains explicitly disclosed.",
+    "independent_review": "rodin_integration independently inspected frames 440/450/460/470/480/490/500 and confirmed forward reach, landing, support and trailing order without old wrap teleport; did not claim zero sliding."
+  },
+  "scope_limitations": [
+    "One Hero run at a 60fps target on flat gray fixture; Boss locomotion, slopes and multiple hardware/frame-rate targets are not independently accepted by this recording.",
+    "14 of 903 render deltas exceed 25ms; recording PNG work is included, so no claim of a perfectly constant 60fps.",
+    "No new source curves, foot locking or corrective bone animation were created during acceptance.",
+    "Steady support-marker drift is about 1.7–2.1cm, while idle blending after root stop repositions near-ground toes by up to 26.7cm. The latter remains a visible stopping-quality issue. Earlier .02–.04m/s predicted steady slip was replaced by actual measurements."
+  ],
+  "remaining_quality_issue": "After root stops, idle blending slides the near-ground left toe back 0.258–0.267m in the first two stops; right toe 0.197–0.215m. This is not a natural completed stopping step."
+}

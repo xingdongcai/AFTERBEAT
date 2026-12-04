@@ -9,8 +9,10 @@ namespace MidnightMusicRoom
         const int MaxBossHP = 36;
         const float SimulationStep = 1f / 120f;
         const float DodgeDuration = .37f;
-        readonly FreeCombatRules rules = new();
-        static readonly string[] Names = { "横斩", "突进斩", "破势重斩" };
+        const float EncounterDistance = 4.8f;
+        const float WalkSpeed = 1.8f;
+        readonly WuxiaCombatRules rules = new();
+        static readonly string[] Names = { "横斩", "突进斩", "下劈砸地" };
         static readonly float[] Windups = { .65f, .82f, 1.16f };
         static readonly float[] Ranges = { 2.1f, 2f, 2.5f };
 
@@ -22,7 +24,7 @@ namespace MidnightMusicRoom
         [SerializeField] WuxiaAudioProfile audioProfile;
         public WuxiaAudio Audio { get; private set; }
         public int BossHealth => bossHP;
-        public int BossMaximumHealth => MaxBossHP;
+        public int BossMaximumHealth => legacyLevel ? EncounterHealth[encounterIndex] : MaxBossHP;
         public int PlayerHealth => rules.Health;
         public bool Won => rules.Won;
         public bool Dead => rules.Dead;
@@ -33,8 +35,8 @@ namespace MidnightMusicRoom
         float heroFootDistance, bossFootDistance, cameraYaw, cameraYawVelocity;
         float bufferedAttackTime, comboGrace;
         int moveIndex, bossHP, comboStep;
-        bool heavy, contact, guard, bufferedHeavy, audioStarted;
-        Vector3 dodgeDirection;
+        bool heavy, contact, guard, bufferedHeavy, audioStarted, combatEngaged;
+        Vector3 dodgeDirection, walkVelocity;
         string feedback;
 
         void Start()
@@ -43,9 +45,11 @@ namespace MidnightMusicRoom
             input.Enable();
             art = gameObject.AddComponent<DuelArt>();
             art.Prepare();
-            art.Court();
+            if (UseCombatFixture()) art.Court();
+            else legacyLevel = WuxiaLegacyLevel.Create(transform);
             hero = new DuelFighter(art, false);
             enemy = new DuelFighter(art, true);
+            CreateLevelActors();
             cameraRig = DuelArt.Node("跟随镜头", transform, Vector3.zero).gameObject.AddComponent<RearFollowCameraRig>();
             cameraRig.distance = 4.6f;
             cameraRig.height = 2.3f;
@@ -65,34 +69,46 @@ namespace MidnightMusicRoom
 
         void ResetDuel()
         {
-            FreeRhythmCombatController.Teleport(hero.body, new Vector3(0, 0, -3.5f));
-            FreeRhythmCombatController.Teleport(enemy.body, new Vector3(0, 0, 4));
-            hero.Root.rotation = Quaternion.identity;
-            enemy.Root.rotation = Quaternion.Euler(0, 180, 0);
+            if (legacyLevel) ResetLevelActors();
+            else
+            {
+                FreeRhythmCombatController.Teleport(hero.body, new Vector3(0, 0, -3.5f));
+                FreeRhythmCombatController.Teleport(enemy.body, new Vector3(0, 0, 4));
+            }
+            hero.Root.rotation = Quaternion.Euler(0, legacyLevel ? CheckpointYaw : 0, 0);
+            if (!legacyLevel) enemy.Root.rotation = Quaternion.Euler(0, 180, 0);
             rules.Reset();
-            bossHP = MaxBossHP;
+            bossHP = BossMaximumHealth;
             state = BossState.Approach;
             moveIndex = comboStep = 0;
             stateTime = attackTime = dodgeTime = dodgeCooldown = feedbackTime = staggerTime = 0;
             bufferedAttackTime = comboGrace = guardAge = 0;
             guard = contact = false;
+            walkVelocity = Vector3.zero;
+            combatEngaged = false;
             feedback = string.Empty;
-            cameraYaw = -10;
+            cameraYaw = legacyLevel ? CheckpointYaw : -10;
             cameraYawVelocity = 0;
             if (cameraRig.OutputCamera == null) cameraRig.Initialize(hero.ground);
             cameraRig.ResetView(new Cell(0, 1));
             cameraRig.SetOrbitAngles(cameraYaw, 13);
             cameraRig.OutputCamera.backgroundColor = RenderSettings.fogColor;
             cameraRig.OutputCamera.clearFlags = CameraClearFlags.Skybox;
+            cameraRig.OutputCamera.farClipPlane = legacyLevel ? 420 : 90;
+            var cameraData = cameraRig.OutputCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            cameraData.requiresDepthTexture = true;
+            cameraData.requiresColorTexture = true;
             hero.ResetPose();
             enemy.ResetPose();
             heroFootDistance = bossFootDistance = 0;
             effects.ResetEffects();
+            effects.BindFighter(true, enemy.Root, enemy.BladeBase, enemy.SwordTip);
         }
 
         // The original test entry point and the UI share this restart path.
         void Restart()
         {
+            if (legacyLevel && rules.Won) ResetLevelProgress();
             SetPaused(false);
             ResetDuel();
             duelStarted = true;
@@ -103,8 +119,11 @@ namespace MidnightMusicRoom
 
         void Update()
         {
+            if (reviewOwnsInput) return;
             if (!duelStarted || hero == null) return;
-            if (input.Restart.WasPressedThisFrame() && (!paused || rules.Won || rules.Dead))
+            bool canRestart = ui && (ui.AcceptsGameplayInput ||
+                ui.ScreenState == WuxiaUiScreen.Victory || ui.ScreenState == WuxiaUiScreen.Defeat);
+            if (input.Restart.WasPressedThisFrame() && canRestart)
             {
                 Restart();
                 return;
@@ -118,10 +137,12 @@ namespace MidnightMusicRoom
             if (paused || (ui && !ui.AcceptsGameplayInput)) return;
 
             float dt = Mathf.Min(Time.deltaTime, .1f);
-            Vector3 toward = enemy.Root.position - hero.Root.position;
+            TickPassiveLevelActors(dt);
+            Vector3 toward = legacyLevel && !combatEngaged ? LevelForward : enemy.Root.position - hero.Root.position;
+            toward.y = 0;
             if (toward.sqrMagnitude > .001f)
             {
-                float targetYaw = Quaternion.LookRotation(toward).eulerAngles.y - 10;
+                float targetYaw = Quaternion.LookRotation(toward).eulerAngles.y - (legacyLevel && !combatEngaged ? 0 : 10);
                 cameraYaw = Mathf.SmoothDampAngle(cameraYaw, targetYaw, ref cameraYawVelocity, .16f, 200, dt);
             }
             cameraRig.SetOrbitAngles(cameraYaw, 13);
@@ -139,14 +160,22 @@ namespace MidnightMusicRoom
                 float step = Mathf.Min(delta, SimulationStep);
                 delta -= step;
                 feedbackTime = Mathf.Max(0, feedbackTime - step);
+                TickLevelProgress(step);
+                if (rules.Won || rules.Dead) break;
                 if (attackTime <= 0 && dodgeTime <= 0 && staggerTime <= 0)
                 {
-                    Vector3 toward = enemy.Root.position - hero.Root.position;
+                    Vector3 facingMotion = movement.sqrMagnitude > .01f ? movement : walkVelocity;
+                    bool walkingFreely = facingMotion.sqrMagnitude > .0001f && !block && !light && !strong && bufferedAttackTime <= 0;
+                    Vector3 toward = walkingFreely ? facingMotion :
+                        combatEngaged || block || light || strong ? enemy.Root.position - hero.Root.position : hero.Root.forward;
+                    toward.y = 0;
                     if (toward.sqrMagnitude > .001f)
                         hero.Root.rotation = Quaternion.RotateTowards(hero.Root.rotation, Quaternion.LookRotation(toward), 720 * step);
                 }
                 TickPlayer(step, movement, dodge, light, strong, block);
-                if (!rules.Won) TickBoss(step);
+                if (!rules.Won && EnemyCanFight) TickBoss(step);
+                hero.TickGravity(step);
+                if (EnemyCanFight) enemy.TickGravity(step);
                 dodge = light = strong = false;
             }
         }
@@ -170,6 +199,7 @@ namespace MidnightMusicRoom
             if (free && dodge && dodgeCooldown <= 0)
             {
                 dodgeTime = DodgeDuration;
+                walkVelocity = Vector3.zero;
                 dodgeCooldown = .65f;
                 bufferedAttackTime = 0;
                 dodgeDirection = movement.sqrMagnitude > .01f ? movement.normalized : -hero.Root.forward;
@@ -179,6 +209,7 @@ namespace MidnightMusicRoom
             else if (free && !guard && bufferedAttackTime > 0)
             {
                 heavy = bufferedHeavy;
+                walkVelocity = Vector3.zero;
                 bufferedAttackTime = 0;
                 comboStep = heavy || comboGrace <= 0 ? 1 : comboStep % 3 + 1;
                 comboGrace = 1.1f;
@@ -207,19 +238,20 @@ namespace MidnightMusicRoom
                 if (!contact && phase >= .48f)
                 {
                     contact = true;
-                    bool hit = InSector(hero, enemy, heavy ? 2.25f : 1.9f, 58);
-                    var result = rules.ResolveSequencedAttack(comboStep, heavy, false, false, hit, !heavy && comboStep == 3);
+                    bool hit = EnemyCanFight && InSector(hero, enemy, heavy ? 2.25f : 1.9f, 58);
+                    int damage = rules.ResolveAttack(heavy, hit, !heavy && comboStep == 3);
                     if (hit)
                     {
+                        BeginEncounter();
                         enemy.Flinch();
-                        bossHP = Mathf.Max(0, bossHP - result.Damage);
+                        bossHP = Mathf.Max(0, bossHP - damage);
                         Signal(heavy ? "重创" : "中", heavy ? DuelCue.HitHeavy : DuelCue.HitLight, enemy.Root.position);
                         effects.PlayContact(ContactPoint(hero, enemy), hero.Root.forward,
                             heavy ? WuxiaContactKind.HeavyHit : WuxiaContactKind.Hit);
                         if (bossHP == 0)
                         {
-                            rules.MarkWon();
-                            FinishDuel(true);
+                            if (legacyLevel) DefeatLevelEnemy();
+                            else { rules.MarkWon(); FinishDuel(true); }
                         }
                     }
                 }
@@ -227,15 +259,19 @@ namespace MidnightMusicRoom
             else if (staggerTime <= 0)
             {
                 Vector3 before = hero.Root.position;
-                hero.Move(movement * (guard ? 1.1f : 3.35f) * dt);
+                Vector3 wantedVelocity = Vector3.ClampMagnitude(movement, 1) * (guard ? 1.1f : WalkSpeed);
+                float acceleration = WalkSpeed / (wantedVelocity.sqrMagnitude > .001f ? .12f : .10f);
+                walkVelocity = Vector3.MoveTowards(walkVelocity, wantedVelocity, acceleration * dt);
+                if (guard) hero.Move(walkVelocity * dt);
+                else hero.MoveLocomotion(walkVelocity * dt, movement.sqrMagnitude > .01f, dt);
                 Footstep(hero, before, ref heroFootDistance);
-                stride = Mathf.Sin(Time.time * 11) * movement.magnitude;
             }
             hero.Pose(stride, swing, guard ? 1 : 0, crouch, 0, dt);
             effects.SetBladeWindow(false, bladeActive && !rules.Won, heavy ? WuxiaStrikeKind.Heavy : WuxiaStrikeKind.Light);
         }
 
         static bool InSector(DuelFighter from, DuelFighter to, float radius, float halfAngle) =>
+            Mathf.Abs(from.Root.position.y - to.Root.position.y) < 1.1f &&
             FreeRhythmCombatController.ContainsEnemySector(to.Root.position, from.Root.position, from.Root.forward, radius, halfAngle);
 
         static Vector3 ContactPoint(DuelFighter attacker, DuelFighter target)
@@ -265,6 +301,17 @@ namespace MidnightMusicRoom
         void TickBoss(float dt)
         {
             Vector3 delta = hero.Root.position - enemy.Root.position;
+            delta.y = 0;
+            if (!combatEngaged)
+            {
+                if (delta.sqrMagnitude > EncounterDistance * EncounterDistance)
+                {
+                    enemy.Pose(0, 0, 0, 0, 0, dt);
+                    effects.SetBladeWindow(true, false);
+                    return;
+                }
+                BeginEncounter();
+            }
             float stride = 0, swing = 0;
             bool bladeActive = false;
             stateTime -= dt;
@@ -275,8 +322,7 @@ namespace MidnightMusicRoom
                     if (delta.magnitude > (moveIndex == 1 ? 3.3f : 1.75f))
                     {
                         Vector3 before = enemy.Root.position;
-                        enemy.Move(delta.normalized * (dt * 2.05f));
-                        stride = Mathf.Sin(Time.time * 8);
+                        MoveEnemy(delta.normalized * (dt * WalkSpeed));
                         Footstep(enemy, before, ref bossFootDistance);
                     }
                     else
@@ -295,7 +341,7 @@ namespace MidnightMusicRoom
                     if (moveIndex == 1 && stateTime < .25f)
                     {
                         float travelTime = Mathf.Clamp(stateTime + dt, 0, .25f) - Mathf.Clamp(stateTime, 0, .25f);
-                        enemy.Move(enemy.Root.forward * (travelTime * 6));
+                        MoveEnemy(enemy.Root.forward * (travelTime * 6));
                     }
                     effects.UpdateTelegraph(enemy.Root.position, enemy.Root.forward);
                     if (stateTime <= 0) ResolveBossContact();
@@ -308,13 +354,20 @@ namespace MidnightMusicRoom
                     bladeActive = phase < .2f;
                     if (stateTime <= 0)
                     {
-                        moveIndex = (moveIndex + 1) % 3;
+                        moveIndex = (moveIndex + 1) % (legacyLevel && encounterIndex < 2 ? encounterIndex + 1 : 3);
                         state = BossState.Approach;
                     }
                     break;
             }
             enemy.Pose(stride, swing, 0, 0, 0, dt);
             effects.SetBladeWindow(true, bladeActive && !rules.Dead, StrikeKind());
+        }
+
+        void BeginEncounter()
+        {
+            if (combatEngaged || !EnemyCanFight) return;
+            combatEngaged = true;
+            Audio.SetCombatEngaged(true);
         }
 
         void ResolveBossContact()
@@ -342,6 +395,7 @@ namespace MidnightMusicRoom
             }
 
             hero.Flinch();
+            walkVelocity = Vector3.zero;
             rules.Hurt(moveIndex == 2 ? 4 : 2);
             attackTime = bufferedAttackTime = 0;
             staggerTime = .22f;
@@ -355,14 +409,15 @@ namespace MidnightMusicRoom
 
         void FinishDuel(bool won)
         {
+            combatEngaged = false;
             effects.ClearTelegraph();
             effects.SetBladeWindow(false, false);
             effects.SetBladeWindow(true, false);
-            effects.PlayDeath((won ? enemy : hero).Root.position);
+            if (!legacyLevel || !won) effects.PlayDeath((won ? enemy : hero).Root.position);
             Audio.EndDuel(won);
         }
 
-        DuelAction BossAction() => moveIndex == 2 ? DuelAction.Heavy : moveIndex == 1 ? DuelAction.Thrust : DuelAction.Light;
+        DuelAction BossAction() => moveIndex == 2 ? DuelAction.BossSlam : moveIndex == 1 ? DuelAction.Thrust : DuelAction.Light;
         WuxiaStrikeKind StrikeKind() => moveIndex == 2 ? WuxiaStrikeKind.Heavy : moveIndex == 1 ? WuxiaStrikeKind.Thrust : WuxiaStrikeKind.Light;
 
         void Footstep(DuelFighter fighter, Vector3 before, ref float distance)

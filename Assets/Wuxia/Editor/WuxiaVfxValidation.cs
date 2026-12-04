@@ -65,6 +65,7 @@ namespace MidnightMusicRoom.EditorTools
                 VerifyMaterials(fixture);
                 VerifySurfaceAndPause(fixture);
                 VerifyContactAndPoolBudget(fixture);
+                VerifyLegacySurfaceHeights(fixture);
                 VerifyReset(fixture);
                 Require(Time.timeScale == originalTimeScale, "Effects leave global timeScale unchanged");
             }
@@ -443,6 +444,192 @@ namespace MidnightMusicRoom.EditorTools
             return properties.GetColor("_BaseColor");
         }
 
+        static void VerifyLegacySurfaceHeights(Fixture f)
+        {
+            var levelType = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.WuxiaLegacyLevel", true);
+            var activeProperty = levelType.GetProperty("Active", BindingFlags.Static | BindingFlags.Public);
+            var originalActive = activeProperty.GetValue(null) as Component;
+            var prefab = Resources.Load<GameObject>("Wuxia/LegacyLevel/WuxiaLegacyCollision");
+            Require(prefab, "Baked original Clockyard collision prefab is available for surface regression");
+            GameObject levelRoot = null;
+            IDisposable activeScope = null;
+            try
+            {
+                // Instantiate collision only. Do not call Create/Dress: they register global
+                // state or change lighting. The editor scope restores any previous Active.
+                levelRoot = Object.Instantiate(prefab, f.root.transform, false);
+                var level = levelRoot.GetComponent(levelType);
+                Require(level && level.gameObject.scene == f.fx.gameObject.scene,
+                    "Real legacy collision adapter belongs to the isolated VFX scene");
+                activeScope = Call(level, "EditorActivateForValidation") as IDisposable;
+                Require(activeScope != null && activeProperty.GetValue(null) as Component == level,
+                    "Scoped editor activation selects the isolated legacy adapter");
+                Physics.SyncTransforms();
+                var cases = new[]
+                {
+                    (name: "Entrance", point: new Vector3(0, 0, -10.6f), height: 0f, water: false),
+                    (name: "Upper guard court", point: new Vector3(30.6f, .36f, 51.6f), height: .36f, water: false),
+                    (name: "Lower dry floor", point: new Vector3(50.2f, -3.24f, 44.5f), height: -3.24f, water: false),
+                    (name: "Lower shallow water", point: new Vector3(60.6f, -3.24f, 53.4f), height: -3.24f, water: true)
+                };
+                foreach (var sample in cases)
+                {
+                    Reset(f);
+                    Require(GroundHeight(level, sample.point, out float ground) && Mathf.Abs(ground - sample.height) < .015f,
+                        sample.name + " queries the actual baked ground height");
+                    bool water = (bool)Call(level, "IsWaterAt", sample.point);
+                    Require(water == sample.water, sample.name + " uses the legacy map's water classification");
+                    float surface = water ? Mathf.Max(ground, (float)Call(level, "WaterSurfaceHeightAt", sample.point)) : ground;
+                    if (water) Require(Mathf.Abs(surface - (-3.237f)) < .001f,
+                        "Legacy shallow water retains its authored world surface at -3.237 m");
+                    Vector3 origin = sample.point - Vector3.up * .04f;
+                    Call(f.fx, "BeginTelegraph", origin, Vector3.forward, 2.1f, 76f, .65f, false);
+                    RequireTelegraphHeight(f, surface + .028f, sample.name);
+                    Require(Vector3.Distance(Read<Vector3>(f.fx, "TelegraphOrigin"), origin) < .0001f,
+                        sample.name + " surface projection does not modify authoritative attack origin");
+                    Call(f.fx, "ClearTelegraph");
+                    Call(f.fx, "PlayStep", origin, false);
+                    Require(Read<int>(f.fx, "ActiveParticleCount") > 0,
+                        sample.name + " emits outside the original small court bounds");
+                    RequireParticleHeight(f, water ? "WaterDroplets" : "StoneDust", surface + .035f, water ? .037f : .082f,
+                        sample.name + " step particles use actual surface height");
+                    Require(Particles(f, water ? "StoneDust" : "WaterDroplets").Length == 0,
+                        sample.name + " does not emit the opposite surface material");
+                    if (water) RequireRippleHeight(f, surface, sample.name);
+                    else Require(Read<int>(f.fx, "ActiveRippleCount") == 0, sample.name + " has no water ripple");
+                }
+
+                // Updating the existing warning must move its actual mesh between floors.
+                Reset(f);
+                var upper = cases[1].point; var lower = cases[2].point;
+                Call(f.fx, "BeginTelegraph", upper, Vector3.forward, 2f, 32f, .82f, false);
+                RequireTelegraphHeight(f, .36f + .028f, "Cross-floor warning at upper floor");
+                Call(f.fx, "UpdateTelegraph", lower, Vector3.right);
+                RequireTelegraphHeight(f, -3.24f + .028f, "Cross-floor warning at lower floor");
+                ValidateSectorMesh(f, lower, Vector3.right, 2f, 32f, "Cross-floor warning");
+
+                // Dodge shares the same ground query and must keep both secondary rings low.
+                Reset(f);
+                Call(f.fx, "PlayDodge", cases[3].point, Vector3.right);
+                RequireParticleHeight(f, "WaterDroplets", -3.237f + .04f, .001f,
+                    "Lower-floor dodge droplets retain their surface-relative launch height");
+                RequireRippleHeight(f, -3.237f, "Lower-floor dodge");
+
+                Reset(f);
+                Call(f.fx, "PlayDeath", cases[3].point);
+                RequireParticleHeight(f, "StoneDust", -3.237f + .12f, .082f,
+                    "Supported lower-floor death dust stays relative to its surface, never clamped to zero");
+                RequireRippleHeight(f, -3.237f, "Supported lower-floor death");
+
+                var absent = new Vector3(999, -5.4f, 999);
+                Require(!GroundHeight(level, absent, out _), "Missing-ground fixture has no legacy support collider");
+                Reset(f);
+                Call(f.fx, "BeginTelegraph", absent, Vector3.forward, 2.5f, 76f, 1.16f, true);
+                RequireTelegraphHeight(f, absent.y + .028f, "Missing-ground warning preserves supplied negative height");
+                Reset(f);
+                Call(f.fx, "PlayStep", absent, false);
+                Call(f.fx, "PlayDodge", absent, Vector3.right);
+                Require(Read<int>(f.fx, "ActiveParticleCount") == 0 && Read<int>(f.fx, "ActiveRippleCount") == 0,
+                    "Missing-ground steps and dodges emit no floating dust or water");
+                Call(f.fx, "PlayDeath", absent);
+                RequireParticleHeight(f, "StoneDust", absent.y + .12f, .082f,
+                    "Missing-ground death dust retains supplied negative height");
+                RequireParticleHeight(f, "MapleLeaves", absent.y + .16f, .182f,
+                    "Missing-ground death leaves retain supplied negative height");
+                Require(Read<int>(f.fx, "ActiveRippleCount") == 0, "Missing-ground death creates no water ripple");
+
+                Reset(f);
+                Step(f, 2.39f); Step(f, .02f);
+                var leaves = Particles(f, "MapleLeaves");
+                var bounds = Read<Bounds>(level, "BossBounds");
+                Require(leaves.Length > 0 && leaves.All(p => p.x >= bounds.min.x && p.x <= bounds.max.x
+                    && p.z >= bounds.min.z && p.z <= bounds.max.z && p.y >= bounds.min.y - .02f && p.y <= bounds.max.y + .02f),
+                    "Ambient leaves stay inside legacy BossBounds in world space (2 cm simulation tolerance)");
+                VerifyForeignSceneIsolation(f, level, activeProperty);
+            }
+            finally
+            {
+                Reset(f);
+                activeScope?.Dispose();
+                if (levelRoot) Object.DestroyImmediate(levelRoot);
+            }
+            Require(activeProperty.GetValue(null) as Component == originalActive,
+                "Legacy preview restores the previously active level adapter");
+        }
+
+        static bool GroundHeight(Component level, Vector3 point, out float height)
+        {
+            object[] args = { point, 0f };
+            bool found = (bool)Call(level, "TryGroundHeight", args);
+            height = (float)args[1];
+            return found;
+        }
+
+        static void RequireTelegraphHeight(Fixture f, float expected, string label)
+        {
+            var filter = EffectMesh(f, "AttackTelegraph");
+            var vertices = filter.sharedMesh.vertices;
+            Require(Read<bool>(f.fx, "TelegraphActive") && vertices.Length > 0
+                && vertices.All(v => Mathf.Abs(filter.transform.TransformPoint(v).y - expected) < .004f),
+                label + " has actual warning geometry at world Y=" + expected.ToString("F3"));
+        }
+
+        static Vector3[] Particles(Fixture f, string name)
+        {
+            var system = f.fx.GetComponentsInChildren<ParticleSystem>(true).Single(p => p.name == name);
+            var buffer = new ParticleSystem.Particle[system.main.maxParticles];
+            int count = system.GetParticles(buffer);
+            var positions = new Vector3[count];
+            var space = system.main.simulationSpace;
+            var basis = space == ParticleSystemSimulationSpace.Custom ? system.main.customSimulationSpace : system.transform;
+            for (int i = 0; i < count; i++)
+                positions[i] = space == ParticleSystemSimulationSpace.World ? buffer[i].position : basis.TransformPoint(buffer[i].position);
+            return positions;
+        }
+
+        static void RequireParticleHeight(Fixture f, string system, float expected, float tolerance, string label)
+        {
+            var particles = Particles(f, system);
+            Require(particles.Length > 0 && particles.All(p => Finite(p) && Mathf.Abs(p.y - expected) <= tolerance), label);
+        }
+
+        static void RequireRippleHeight(Fixture f, float surface, string label)
+        {
+            var rings = f.fx.GetComponentsInChildren<MeshRenderer>(true)
+                .Where(r => r.enabled && r.name.StartsWith("WaterRipple_", StringComparison.Ordinal)).ToArray();
+            Require(rings.Length > 0 && rings.All(r => r.transform.position.y >= surface + .0279f
+                && r.transform.position.y <= surface + .0301f), label + " actual water rings sit above their own surface");
+        }
+
+        static void VerifyForeignSceneIsolation(Fixture f, Component activeLevel, PropertyInfo activeProperty)
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            var other = new Fixture { root = new GameObject("Foreign-scene VFX isolation") };
+            SceneManager.MoveGameObjectToScene(other.root, scene);
+            try
+            {
+                other.fx = other.root.AddComponent(f.fxType);
+                Require(activeLevel.gameObject.scene != other.fx.gameObject.scene,
+                    "Cross-scene regression uses an adapter in a different preview scene");
+                Call(other.fx, "BeginTelegraph", new Vector3(0, -.04f, -3), Vector3.forward, 2.1f, 76f, .65f, false);
+                RequireTelegraphHeight(other, .028f, "Foreign adapter cannot override original court anti-burial projection");
+                Reset(other);
+                Call(other.fx, "PlayStep", new Vector3(0, 0, -3), false);
+                RequireParticleHeight(other, "WaterDroplets", .035f, .037f,
+                    "Foreign adapter cannot change original court shallow-water classification");
+                RequireRippleHeight(other, 0, "Foreign-adapter original court");
+                Require(Particles(other, "StoneDust").Length == 0,
+                    "Foreign legacy dry-floor query cannot replace original court water with dust");
+                Require(activeProperty.GetValue(null) as Component == activeLevel,
+                    "Cross-scene checks do not replace the active legacy adapter");
+            }
+            finally
+            {
+                if (other.root) Object.DestroyImmediate(other.root);
+                if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
         static void VerifyReset(Fixture f)
         {
             Window(f, false, true); Window(f, true, true, "Heavy");
@@ -539,6 +726,8 @@ namespace MidnightMusicRoom.EditorTools
             var heroPosition = f.heroRoot.position; var heroRotation = f.heroRoot.rotation;
             var otherRenderers = f.bossRoot.GetComponentsInChildren<Renderer>(true);
             var otherEnabled = otherRenderers.Select(r => r.enabled).ToArray();
+            var heroRenderers = f.heroRoot.GetComponentsInChildren<Renderer>(true);
+            var heroEnabled = heroRenderers.Select(r => r.enabled).ToArray();
             try
             {
                 // Keep the existing verified event at its water/dry-court coordinates.
@@ -551,10 +740,15 @@ namespace MidnightMusicRoom.EditorTools
                 f.camera.transform.LookAt(eventPoint + Vector3.up * .12f);
                 f.camera.fieldOfView = 36;
                 Capture(f, file);
+                // Preserve the actor-context image, then inspect the same particles at
+                // the same instant without a newly retargeted boot occluding them.
+                foreach (var renderer in heroRenderers) renderer.enabled = false;
+                Capture(f, Path.GetFileNameWithoutExtension(file) + "-EffectsOnly.png");
             }
             finally
             {
                 for (int i = 0; i < otherRenderers.Length; i++) otherRenderers[i].enabled = otherEnabled[i];
+                for (int i = 0; i < heroRenderers.Length; i++) heroRenderers[i].enabled = heroEnabled[i];
                 f.heroRoot.SetPositionAndRotation(heroPosition, heroRotation);
                 f.camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
                 f.camera.fieldOfView = fov;

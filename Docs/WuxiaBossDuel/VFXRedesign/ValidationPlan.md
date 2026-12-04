@@ -1,6 +1,6 @@
 # 水庭动作特效独立验收
 
-状态：主集成已执行最终版本，通过144项断言；实际结果见 `Validation/Validation.txt`。9张独立检视图均已人工复核，1600×900真实游戏初段横斩预警可见性也已确认，结论见 `VisualReview.md`。
+状态：主集成已执行完整关卡地表适配版本，通过208项断言；实际结果见 `Validation/Validation.txt`。此前原庭144项报告归档为 `Validation/OriginalCourt-144-Validation.txt`。独立图与原庭1600×900实机复核范围见 `VisualReview.md`，完整旧关卡实机仍由主集成继续。
 
 入口为 Unity 菜单 `AFTERBEAT → Validate Wuxia VFX (Isolated Preview)`，或编辑器桥调用 `MidnightMusicRoom.EditorTools.WuxiaVfxValidation.Run`。须先退出 Play，等待脚本编译完成；此脚本本身不进入 Play、不构建、不保存或替换场景。由主集成对话独占 Unity 桥执行。
 
@@ -17,6 +17,7 @@
 7. **重开清理**：在粒子、两把刀轨、预警同时活跃时 Reset；检查粒子实际数量、实际刀轨顶点和各通道活动数归零，保留两角色绑定。
 8. **水陆区分与暂停**：脚步在 `(0,0,4)` 的干燥庭院只产生尘土、不产生水纹或水滴；在 `(0,0,-3)` 的浅水区产生水滴与水纹、不产生干尘。刀轨、预警和水纹同时活跃时连续输入零步长，检查实际刀轨顶点、活动状态、变换和材质颜色不推进。
 9. **实机预警回归**：输入原点Y=-0.04时，保留原始诊断原点、半径和半角，实际网格顶点仍高于0.0279米；预警透明队列高于水面3000。视觉时钟超过duration仍保持预警及有效网格，只有显式Clear才移除，避免与截断步长的战斗时钟不同步。
+10. **完整旧关卡地表**：实例化真实烘焙碰撞prefab，不调用Dress。通过 `EditorActivateForValidation()` 临时激活并在结束时恢复原引用。检查入口0、守卫0.36、下层-3.24和浅水-3.237的实际预警网格、粒子发射位置、水纹位置；跨层更新、下层闪避和死亡、缺面回退及BossBounds落叶；第二PreviewScene验证foreign Active不影响原庭水域和防埋规则。
 
 ## 产物与人工复核
 
@@ -28,6 +29,7 @@
 - `Parry-Contact.png`、`Guard-Contact.png`：同机位交刃反馈对照。
 - `Step-Water.png`、`Step-Stone.png`：同坐标事件的水陆脚步近景。
 - `Opening-Blockable-Telegraph.png`：初始0.04秒预警，防止只审阅后段高对比画面。
+- `Step-Water-EffectsOnly.png`、`Step-Stone-EffectsOnly.png`：保留原人物图后，在同一时间、同一相机隐藏角色，单独检查粒子材质；不改变运行时强度，不作为实机无遮挡证据。
 
 另由主集成实际构建输出并归档：`Gameplay-Telegraph-Before.png`、`Gameplay-Telegraph-After.png` 与 `Gameplay-Telegraph-Diagnostics.json`。它们是实际游戏画面及同帧诊断，不由本专项菜单生成。此次确认初段预警清晰且受角色正常深度遮挡，不代表完整持续战斗性能认证。
 
@@ -40,3 +42,4 @@
 - 特效节点使用 `HeroBladeRibbon`、`BossBladeRibbon`、`AttackTelegraph` 命名。
 - 两角色真实刃根／刃尖锚点已由主集成代码接入。
 - 需要 Unity 编辑器有效图形设备与 URP 渲染上下文；`-nographics` 不适合此验收。
+- 新增旧关卡专项需要先执行 `AFTERBEAT/Bake Wuxia Legacy Level`，生成 `Resources/Wuxia/LegacyLevel/WuxiaLegacyCollision`；仅使用真实碰撞，不依赖新Rodin装饰模型。

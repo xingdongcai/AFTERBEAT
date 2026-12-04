@@ -1,1 +1,1 @@
-PASS Hero and Boss Humanoid avatars, mapped arms and legs, ten retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.
+PASS Hero and Boss Humanoid avatars, mapped arms and legs, eleven retargeted animations including original Quaternius Sword_Regular_C BossSlam, hand-attached independent sword. Pose PNG files rendered from Unity.

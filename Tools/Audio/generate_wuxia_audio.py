@@ -172,6 +172,14 @@ def write_wav(path,y):
         f.writeframes(np.rint(y*32767).astype('<i2').tobytes())
 
 
+def soften_ambience(kind, y):
+    # Filter the periodic signal in its steady state, without re-normalizing the noise back up.
+    # Water's former 700–7000 Hz wash masked music and sword detail when combined with wind/leaves.
+    cutoff = {'Water': 2600, 'Wind': 750, 'Leaves': 4200}[kind]
+    sos = butter(2, cutoff, fs=SR, btype='lowpass', output='sos')
+    return sosfilt(sos, np.tile(y, (3, 1)), axis=0)[-len(y):]
+
+
 def guid(path):
     return uuid.uuid5(uuid.NAMESPACE_URL,'afterbeat-wuxia-audio/'+str(path.relative_to(ROOT))).hex
 
@@ -237,7 +245,7 @@ def main():
     for kind,band,peak in [('Water',(700,7000),.38),('Wind',(70,1100),.30),('Leaves',(1600,11000),.23)]:
         t=clock(13)
         y=np.column_stack([noise(t,*band)*(1+.22*np.sin(t*.8+phase)+.12*np.sin(t*2.1+phase)) for phase in (0,1.3)])
-        y=finish(y,peak,True); path=OUT/'Ambience'/f'{kind}Loop.wav'
+        y=soften_ambience(kind,finish(y,peak,True)); path=OUT/'Ambience'/f'{kind}Loop.wav'
         write_wav(path,y); loops[kind]=meta(path,True)
     for name in ('WuxiaAudioProfile','WuxiaAudio'):
         meta(ROOT/f'Assets/Wuxia/{name}.cs')
@@ -245,8 +253,8 @@ def main():
     profile=OUT/'WuxiaAudioProfile.asset'
     if not profile.exists() or args.write_profile:
         profile.write_text('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n'+f'  m_Script: {{fileID: 11500000, guid: {script}, type: 3}}\n  m_Name: WuxiaAudioProfile\n  m_EditorClassIdentifier:\n'+
-            ''.join(f'  {slot}Music: {{fileID: 0}}\n' for slot in ('title','battle','victory','defeat'))+
-            '  musicFadeSeconds: 1.2\n  masterVolume: 0.8\n  effectsVolume: 0.8\n  musicVolume: 0.4\n  ambienceVolume: 0.22\n  uiVolume: 0.55\n'+
+            ''.join(f'  {slot}Music: {{fileID: 0}}\n' for slot in ('title','exploration','battle','victory','defeat'))+
+            '  synchronizeExplorationAndBattle: 0\n  musicFadeSeconds: 1.2\n  combatFadeInSeconds: 1.5\n  combatFadeOutSeconds: 3\n  combatExitHoldSeconds: 4\n  masterVolume: 0.8\n  effectsVolume: 0.8\n  musicVolume: 0.4\n  ambienceVolume: 0.12\n  uiVolume: 0.55\n  waterVolume: 0.32\n  windVolume: 0.45\n  leavesVolume: 0.2\n  combatAmbienceMultiplier: 0.55\n  menuAmbienceMultiplier: 0.2\n'+
             ''.join(f'  {kind.lower()}Loop: {{fileID: 8300000, guid: {uid}, type: 3}}\n' for kind,uid in loops.items())+'  cues:\n'+''.join(entries))
         meta(profile)
     montage=[]; timeline=[]; time=0

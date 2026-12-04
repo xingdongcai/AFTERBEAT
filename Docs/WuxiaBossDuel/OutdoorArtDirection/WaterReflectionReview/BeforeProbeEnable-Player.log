@@ -1,0 +1,48 @@
+Mono path[0] = '/Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M4 (high power)
+Metal devices available: 1
+0: Apple M4 (high power)
+Using device Apple M4 (high power)
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/nova/Projects/AFTERBEAT/Builds/WuxiaBossDuel.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Initializing Metal device caps: Apple M4
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Metal RecreateSurface[0x8f8d54600]: surface size 1600x900
+UnloadTime: 0.609541 ms
+WUXIA_CAPTURE_COMPLETE /Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens
+Thread 0x17144b000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x1700db000 may have been prematurely finalized
+Thread 0x17027f000 may have been prematurely finalized
+Thread 0x1701f3000 may have been prematurely finalized
+Thread 0x170397000 may have been prematurely finalized
+Thread 0x17030b000 may have been prematurely finalized
+Thread 0x170167000 may have been prematurely finalized
+Thread 0x1704af000 may have been prematurely finalized
+Thread 0x170423000 may have been prematurely finalized
+Thread 0x17053b000 may have been prematurely finalized
+CodeReloadManager destroyed

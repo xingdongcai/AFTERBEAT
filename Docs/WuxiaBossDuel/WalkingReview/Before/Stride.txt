@@ -1,0 +1,12 @@
+Original Rodin human_000089; no source curve changes.
+length=1.03333342, averageSpeed=(0.000000, 0.000000, 0.000000)
+Hero: humanScale=1.12742364, parentScale=(0.912550, 0.912550, 0.912550)
+  LeftFoot: minY=0.065234, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  RightFoot: minY=0.062066, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  LeftToes: minY=0.008046, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  RightToes: minY=0.009718, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+Boss: humanScale=1.11372793, parentScale=(0.935618, 0.935618, 0.935618)
+  LeftFoot: minY=0.081904, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  RightFoot: minY=0.075085, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  LeftToes: minY=0.013094, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000
+  RightToes: minY=0.011206, endpointGap=0.000000, stanceSamples=0, medianStride=0.000000

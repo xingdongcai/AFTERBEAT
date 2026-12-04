@@ -140,8 +140,39 @@ namespace MidnightMusicRoom
             direction.y = 0;
             return Direction(direction);
         }
-        static bool InWater(Vector3 point) => DuelArt.IsWaterAt(point);
         static bool InCourt(Vector3 point) => Mathf.Abs(point.x) <= 7.1f && Mathf.Abs(point.z) <= 9.1f;
+        WuxiaLegacyLevel LegacyLevel
+        {
+            get
+            {
+                var level = WuxiaLegacyLevel.Active;
+                // Editor preview scenes must not query the loaded gameplay level.
+                return level && level.gameObject.scene == gameObject.scene ? level : null;
+            }
+        }
+        bool TrySurface(Vector3 point, out float surfaceY, out bool water)
+        {
+            var level = LegacyLevel;
+            surfaceY = point.y; water = false;
+            if (level)
+            {
+                // Query with the unmodified event Y so stacked floors stay distinct.
+                if (!level.TryGroundHeight(point, out float groundY) || !Finite(groundY)) return false;
+                surfaceY = groundY;
+                water = level.IsWaterAt(point);
+                if (water)
+                {
+                    float waterY = level.WaterSurfaceHeightAt(point);
+                    if (Finite(waterY)) surfaceY = Mathf.Max(groundY, waterY);
+                    else water = false;
+                }
+                return true;
+            }
+            // The original isolated water court has one authored surface near Y=0.
+            surfaceY = 0;
+            water = DuelArt.IsOriginalCourtWaterAt(point);
+            return InCourt(point);
+        }
         float Range(float low, float high) => Mathf.Lerp(low, high, (float)random.NextDouble());
         Vector3 Scatter() => new Vector3(Range(-1, 1), Range(-1, 1), Range(-1, 1));
 
@@ -364,9 +395,11 @@ namespace MidnightMusicRoom
 
         public void PlayStep(Vector3 point, bool heavy = false)
         {
-            if (!Finite(point) || !InCourt(point)) return;
-            EnsureInitialized(); point.y = .035f;
-            if (!InWater(point)) { EmitDust(point, Vector3.zero, heavy ? 7 : 3, heavy ? .18f : .11f); return; }
+            if (!Finite(point) || !TrySurface(point, out float surfaceY, out bool water)) return;
+            EnsureInitialized();
+            Vector3 surfacePoint = new Vector3(point.x, surfaceY, point.z);
+            point.y = surfaceY + .035f;
+            if (!water) { EmitDust(point, Vector3.zero, heavy ? 7 : 3, heavy ? .18f : .11f); return; }
             int count = heavy ? 10 : 5;
             for (int i = 0; i < count; i++)
             {
@@ -375,14 +408,17 @@ namespace MidnightMusicRoom
                 Vector3 velocity = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * Range(.18f, heavy ? .85f : .55f) + Vector3.up * vertical;
                 Emit(droplets, point + Scatter() * .035f, velocity, WithAlpha(Water, Range(.42f, .75f)), Range(.024f, .045f), Mathf.Min(.48f, vertical * .2f));
             }
-            StartRipple(point, .1f, heavy ? .72f : .48f, heavy ? .72f : .6f, heavy ? .4f : .29f);
-            if (heavy) StartRipple(point + new Vector3(.025f, .002f, -.02f), .06f, .47f, .48f, .22f);
+            StartRipple(surfacePoint, .1f, heavy ? .72f : .48f, heavy ? .72f : .6f, heavy ? .4f : .29f);
+            if (heavy) StartRipple(surfacePoint + new Vector3(.025f, 0, -.02f), .06f, .47f, .48f, .22f);
         }
         public void PlayDodge(Vector3 point, Vector3 direction)
         {
-            if (!Finite(point) || !Finite(direction) || !InCourt(point)) return;
-            EnsureInitialized(); point.y = .04f; direction = GroundDirection(direction);
-            if (!InWater(point)) { EmitDust(point, -direction * .65f, 10, .16f); return; }
+            if (!Finite(point) || !Finite(direction) || !TrySurface(point, out float surfaceY, out bool water)) return;
+            EnsureInitialized(); direction = GroundDirection(direction);
+            Vector3 eventPoint = point;
+            Vector3 surfacePoint = new Vector3(point.x, surfaceY, point.z);
+            point.y = surfaceY + .04f;
+            if (!water) { EmitDust(point, -direction * .65f, 10, .16f); return; }
             Vector3 side = Vector3.Cross(direction, Vector3.up);
             for (int i = 0; i < 17; i++)
             {
@@ -390,18 +426,25 @@ namespace MidnightMusicRoom
                 var velocity = -direction * Range(.6f, 1.8f) + side * Range(-.65f, .65f) + Vector3.up * vertical;
                 Emit(droplets, point + side * Range(-.12f, .12f), velocity, WithAlpha(Water, Range(.4f, .7f)), Range(.023f, .052f), vertical * .19f);
             }
-            StartRipple(point, .12f, .65f, .62f, .3f);
-            Vector3 second = point + direction * .26f;
-            if (InWater(second)) StartRipple(second, .05f, .38f, .46f, .21f);
+            StartRipple(surfacePoint, .12f, .65f, .62f, .3f);
+            Vector3 second = eventPoint + direction * .26f;
+            if (TrySurface(second, out float secondY, out bool secondWater) && secondWater)
+            {
+                second.y = secondY;
+                StartRipple(second, .05f, .38f, .46f, .21f);
+            }
         }
         public void PlayDeath(Vector3 point)
         {
             if (!Finite(point)) return;
-            EnsureInitialized(); point.y = Mathf.Max(.04f, point.y);
+            EnsureInitialized();
+            bool hasSurface = TrySurface(point, out float surfaceY, out bool water);
+            Vector3 surfacePoint = new Vector3(point.x, surfaceY, point.z);
+            point.y = LegacyLevel ? surfaceY + .04f : Mathf.Max(.04f, point.y);
             EmitDust(point + Vector3.up * .08f, Vector3.zero, 12, .15f);
             for (int i = 0; i < 3; i++)
                 Emit(leaves, point + Scatter() * .18f + Vector3.up * .12f, new Vector3(Range(-.32f, .32f), Range(.15f, .35f), Range(-.28f, .28f)), WithAlpha(Cinnabar, .45f), Range(.055f, .085f), Range(.65f, 1.1f));
-            if (InWater(point)) StartRipple(point, .18f, .85f, 1, .19f);
+            if (hasSurface && water) StartRipple(surfacePoint, .18f, .85f, 1, .19f);
         }
 
         void Emit(ParticleSystem ps, Vector3 point, Vector3 velocity, Color color, float size, float lifetime)
@@ -436,7 +479,7 @@ namespace MidnightMusicRoom
             var ripple = ripples[nextRipple]; nextRipple = (nextRipple + 1) % ripples.Length;
             ripple.active = true; ripple.started = clock; ripple.duration = duration;
             ripple.startRadius = startRadius; ripple.endRadius = endRadius; ripple.alpha = alpha;
-            ripple.transform.SetPositionAndRotation(new Vector3(point.x, .028f + Range(0, .002f), point.z), Quaternion.Euler(0, Range(0, 360), 0));
+            ripple.transform.SetPositionAndRotation(new Vector3(point.x, point.y + .028f + Range(0, .002f), point.z), Quaternion.Euler(0, Range(0, 360), 0));
             ripple.transform.localScale = new Vector3(startRadius, 1, startRadius);
             ripple.renderer.enabled = true;
             ripple.properties.SetColor(BaseColorId, WithAlpha(Water, alpha)); ripple.renderer.SetPropertyBlock(ripple.properties);
@@ -457,11 +500,18 @@ namespace MidnightMusicRoom
         {
             if (!telegraphActive || !Finite(origin) || !Finite(forward)) return;
             telegraphOrigin = origin; telegraphForward = GroundDirection(forward);
-            // The controller can settle on the collision plinth at -0.04 m, below
-            // visible stone (-0.006 m) and shallow water (0.003 m). The indicator
-            // follows the attack's XZ, but sits above the visible court surface.
             Vector3 surfaceOrigin = origin;
-            surfaceOrigin.y = Mathf.Max(origin.y + .028f, .028f);
+            if (LegacyLevel)
+            {
+                TrySurface(origin, out float surfaceY, out _);
+                // Missing ground retains the event's level instead of jumping to Y=0.
+                surfaceOrigin.y = surfaceY + .028f;
+            }
+            else
+            {
+                // Preserve the original court's -0.04 m collision-plinth regression.
+                surfaceOrigin.y = Mathf.Max(origin.y + .028f, .028f);
+            }
             telegraphTransform.SetPositionAndRotation(surfaceOrigin, Quaternion.LookRotation(telegraphForward));
         }
         public void ClearTelegraph()
@@ -575,7 +625,18 @@ namespace MidnightMusicRoom
             {
                 nextLeafAt = clock + Range(profile.ambientLeafIntervalMin, profile.ambientLeafIntervalMax);
                 float side = random.Next(2) == 0 ? -1 : 1;
-                Vector3 point = new Vector3(side * Range(6.6f, 7.8f), Range(1.7f, 3.1f), Range(-5.7f, 6.3f));
+                Vector3 point;
+                var level = LegacyLevel;
+                if (level)
+                {
+                    Bounds bounds = level.BossBounds;
+                    point = new Vector3(bounds.center.x + side * bounds.extents.x * Range(.72f, .9f),
+                        bounds.center.y, Mathf.Lerp(bounds.min.z, bounds.max.z, Range(.15f, .85f)));
+                    if (!Finite(point) || !level.TryGroundHeight(point, out float groundY) || !Finite(groundY)) return;
+                    point.y = Range(Mathf.Clamp(groundY + 1.7f, bounds.min.y, bounds.max.y),
+                        Mathf.Clamp(groundY + 3.1f, bounds.min.y, bounds.max.y));
+                }
+                else point = new Vector3(side * Range(6.6f, 7.8f), Range(1.7f, 3.1f), Range(-5.7f, 6.3f));
                 Emit(leaves, point, new Vector3(-side * Range(.15f, .3f), -.12f, Range(-.15f, .2f)), WithAlpha(Cinnabar, .72f), Range(.07f, .105f), Range(2.4f, 3.8f));
             }
         }

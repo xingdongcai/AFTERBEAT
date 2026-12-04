@@ -1,0 +1,55 @@
+AFTERBEAT water integration
+
+Source: MatrixRex/Uber-Stylized-Water v1.1.5, commit
+1fdd16c6312611fef7fb248dee86cdd3fd456a1e.
+The generated Shader/UberStylizedWater.shader, original normal textures and Clear
+preset remain byte-identical to upstream. CubeMap.hlsl has the compatibility patch
+listed below; it is not accurate to describe all HLSL as unchanged.
+Original SHA-256 values and installed compatibility-patch hashes are in SOURCE.json.
+MIT notices for MatrixRex and both bundled Cyanilux sources are retained.
+
+Runtime uses project material instances derived from UWa-Template-Clear:
+Assets/Wuxia/Resources/Wuxia/Environment/PoolWater.mat
+Assets/Wuxia/Resources/Wuxia/Environment/ShallowWater.mat
+Only published material parameters are adjusted; the upstream depth, Fresnel,
+refraction and normal algorithms are retained. The HLSL patch only supplies the
+correct screen-coordinate argument to the existing URP reflection API.
+
+Requires Depth Texture and Opaque Texture on the Wuxia main camera.
+The level owns one 128px HDR cubemap and an outdoor reflection probe covering the
+220m outer water plane. Because project quality tiers disable realtime probes,
+the existing ClockyardLowerHallAtmosphere capture pattern is reused: save the
+runtime quality flag, enable it temporarily, RenderProbe(ownedTexture), wait at
+most 5 real-time seconds, assign customBakedTexture and switch to Custom mode,
+then restore the original flag. Failure, disable and destruction paths restore
+the setting; the successful texture remains owned until level destruction.
+No QualitySettings asset is changed. Optional upstream planar components are
+included but are not instantiated.
+Gerstner displacement, surface foam, intersection foam, shoreline foam, underwater layer and caustics are disabled.
+Render queue 3000, ZTest LEqual, ZWrite Off are preserved.
+
+The 64-edge gameplay water outline in XZ and the central height (-3.237m) are
+unchanged. The outer 14% radial rim slopes to -3.241m, 1mm below the original
+terrain, so the upstream depth-based intersection fade reaches zero at shore.
+WaterSurfaceHeightAt follows the same fan/rim geometry. Walking terrain and
+collisions are unchanged. The retired custom water shader is not reimplemented.
+
+Three recorded Unity 6000.6 / URP 17.6 compatibility patches:
+1. Planner Reflection/UberWaterPlannerReflection.asmdef: replace the Editor-only
+   Universal.Editor dependency with Core.Runtime for player builds.
+2. Planner Reflection/PlanarReflectionManager.cs: use GetEntityId instead of
+   obsolete-as-error GetInstanceID for the reflection camera debug name.
+3. SubGraphs/CubeMap.hlsl: replace constant float2(0,0) passed to
+   GlossyEnvironmentReflection with ComputeScreenPos(TransformWorldToHClip(...))
+   divided by w, matching bundled upstream CustomLighting's Forward+ screen UV.
+   This selects the actual fragment's reflection-probe cluster, including the
+   render-target projection Y flip. No new water shading algorithm is introduced.
+
+Actual standalone Player validation on 2026-12-04 confirmed capture completion,
+mode Custom, retained 128px texture, original realtime flag restored False, and
+both water renderers supported with one probe and queue 3000. Shallow water shows
+environmental cloud colors, visible stone paving and a soft shore transition.
+Evidence: Docs/WuxiaBossDuel/OutdoorArtDirection/WaterReflectionReview/Review.json
+and AfterGameplay.png, AfterExploration.png, AfterPlayer.log in that directory.
+The single-point 128px cubemap has approximate parallax and is captured once;
+it is not a continuously updated planar mirror or an AAA/photorealism claim.

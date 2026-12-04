@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -36,8 +37,8 @@ namespace MidnightMusicRoom.EditorTools
                     catch (Exception exception) { Debug.LogException(exception); failure = exception; }
                 }
                 if (failure != null) throw failure;
-                Debug.Log("RODIN PASS both Humanoid avatars and ten animated poses, swords follow hands.");
-                File.WriteAllText(Path.Combine(output, "Validation.txt"), "PASS Hero and Boss Humanoid avatars, mapped arms and legs, ten retargeted animations, hand-attached independent sword. Pose PNG files rendered from Unity.\n");
+                Debug.Log("RODIN PASS both Humanoid avatars and eleven animated poses, swords follow hands.");
+                File.WriteAllText(Path.Combine(output, "Validation.txt"), "PASS Hero and Boss Humanoid avatars, mapped arms and legs, eleven retargeted animations including original Quaternius Sword_Regular_C BossSlam, hand-attached independent sword. Pose PNG files rendered from Unity.\n");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); Object.DestroyImmediate(floorMaterial); }
         }
@@ -111,7 +112,7 @@ namespace MidnightMusicRoom.EditorTools
                 Object.DestroyImmediate(reference);
                 actor.SetActive(true);
                 camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
-                foreach (string action in new[] { "Idle", "Walk", "Light", "Heavy", "Thrust", "Guard", "Parry", "Dodge", "Hurt", "Death" })
+                foreach (string action in new[] { "Idle", "Walk", "Light", "Heavy", "Thrust", "BossSlam", "Guard", "Parry", "Dodge", "Hurt", "Death" })
                 {
                     object kind = Enum.Parse(actionType, action);
                     var sample = type.GetMethod("SamplePose", Internal);
@@ -119,7 +120,7 @@ namespace MidnightMusicRoom.EditorTools
                     var firstHand = hand.position;
                     var firstFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
                     float phase = action == "Death" ? .95f : .5f;
-                    if (action == "Light" || action == "Heavy" || action == "Thrust")
+                    if (action == "Light" || action == "Heavy" || action == "Thrust" || action == "BossSlam")
                         phase = (float)type.GetMethod("MapAttackPhase", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { kind, .48f });
                     sample.Invoke(visual, new object[] { kind, phase });
                     Require(grip.parent == hand && (grip.localPosition - gripPosition).sqrMagnitude < .0001f, role + " sword detached in " + action);
@@ -144,11 +145,12 @@ namespace MidnightMusicRoom.EditorTools
                     Capture(camera, target, Path.Combine(output, role + "_" + action + ".png"));
                     if (action == "Idle") idleGround = minimumY;
                     Require(!float.IsNaN(bounds.size.x) && bounds.size.magnitude < 8, role + " exploded skin in " + action);
-                    if (action == "Walk" || action == "Light" || action == "Heavy" || action == "Death")
+                    if (action == "Walk" || action == "Light" || action == "Heavy" || action == "BossSlam" || action == "Death")
                         Require(Vector3.Distance(firstHand, hand.position) + Vector3.Distance(firstFoot, animator.GetBoneTransform(HumanBodyBones.LeftFoot).position) > .005f,
                             role + " pose did not animate in " + action);
                 }
                 Require(idleGround > -.08f && idleGround < .08f, role + " idle feet off ground " + idleGround);
+                RecordLocomotion(role, visual, type, actionType, animator, output);
             }
             finally
             {
@@ -160,6 +162,29 @@ namespace MidnightMusicRoom.EditorTools
                 Object.DestroyImmediate(actor);
             }
         }
+
+        static void RecordLocomotion(string role, Component visual, Type type, Type actionType, Animator animator, string output)
+        {
+            var csv = new StringBuilder("action,phase,hips_y,left_foot_y,right_foot_y,skin_bottom_y\n");
+            var sample = type.GetMethod("SamplePose", Internal);
+            var bottom = type.GetMethod("BakedBottom", Internal);
+            foreach (string action in new[] { "Idle", "Walk" })
+            {
+                object kind = Enum.Parse(actionType, action);
+                float min = float.PositiveInfinity, max = float.NegativeInfinity;
+                for (int i = 0; i <= 60; i++)
+                {
+                    float phase = i / 60f;
+                    sample.Invoke(visual, new object[] { kind, phase });
+                    float sole = (float)bottom.Invoke(visual, null);
+                    min = Mathf.Min(min, sole); max = Mathf.Max(max, sole);
+                    csv.AppendLine(FormattableString.Invariant($"{action},{phase:F4},{animator.GetBoneTransform(HumanBodyBones.Hips).position.y:F4},{animator.GetBoneTransform(HumanBodyBones.LeftFoot).position.y:F4},{animator.GetBoneTransform(HumanBodyBones.RightFoot).position.y:F4},{sole:F4}"));
+                }
+                Debug.Log($"RODIN LOCOMOTION {role} {action} skinned sole range {min:F4} .. {max:F4} m");
+            }
+            File.WriteAllText(Path.Combine(output, role + "_Locomotion.csv"), csv.ToString());
+        }
+
         static void Capture(Camera camera, RenderTexture target, string path)
         {
             camera.Render();

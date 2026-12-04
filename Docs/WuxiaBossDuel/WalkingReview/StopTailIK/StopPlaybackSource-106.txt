@@ -1,0 +1,26 @@
+Original Rodin stop-tail test adaptation — 2026-12-04
+
+This is a testable adaptation, not a claim that stopping has passed visual review.
+Catalog take human_000106 is "Running with a rifle, then stopping"; it is not labeled WalkingStop. One authorized Rodin rigging job sampled seven existing catalog takes. Observed cost: 0.5 credits. No animation was authored or generated from a motion prompt.
+Job: 30e4adb8-7f18-451a-9ef7-67b8275e952d.
+Original file: Assets/Wuxia/Editor/AnimationSources/RodinStopCandidates.fbx.
+Original SHA256: 409152ac1d8c689cb51f670b80ae0f9c727ea75ac99d0c96d584104dcd75279d.
+Derived file: Assets/Wuxia/Editor/AnimationSources/RodinStopCandidatesGrounded.fbx.
+Derived SHA256: 1d5c1a15fbae2ffe62d79bc6d2d9d711b30012267be7bd4d66cac033470ebd48.
+Source record: Assets/Wuxia/Editor/AnimationSources/RodinStopCandidates.json.
+
+The original source uses a body-centered coordinate origin. Its native skin minimum was Y=-0.944698 m. The derived FBX applies one +0.944698 m world-origin translation to the armature and mesh scene roots, seven root Y value arrays, and 210 global bind/Pose matrices. Geometry, skin weights, 3332 other curves and curve tangents are unchanged. The original bytes are preserved. Reproduction script: Tools/Animation/normalize_rodin_fbx_origin.py. Transformation record: Assets/Wuxia/Editor/AnimationSources/RodinStopCandidatesGrounded.json.
+The grounded source is imported as Humanoid using Unity's solved Avatar T-pose. The raw A-pose is not substituted for that T-pose.
+
+Runtime adaptation being tested:
+- Existing original human_000089 Walking and human_000093 Standing idle stay in use; attacks/BossSlam stay unchanged.
+- Source human_000106's lower-body tail is layered over the original 093 upper body with a Humanoid root/legs mask.
+- On input release, choose the closest sampled foot pose from phases .86 through .98, including Unity's standard mirrored source variant.
+- Sample that original tail backward to .80 over .30 seconds and hold the original cropped final lower-body pose. This is disclosed reverse playback and cropping, not the original forward full run-stop action.
+- Original RootT.x/z curves provide actual displacement through CharacterController.Move. No visual-root offset accumulates, no limb keys or foot IK corrections are authored.
+- The new source alone receives a constant RootT.y offset equivalent to +.041869 m on the reviewed Hero, retaining original tangents. This does not alter existing Idle/CC0/BossSlam or global sole calibration.
+- Starting again matches the original Walk phase once, then fades out the stop layer. Attacks, guard, dodge, hurt, death and reset immediately cancel the layer.
+
+Required acceptance: real frame capture, all release-to-rest world foot travel (without reusing the old toe-height cutoff), visible sole contact, root travel direction, restart responsiveness, and no combat/BossSlam geometry regression. The earlier 25cm stop glide is a failed baseline, not a passing result.
+
+Rodin account-provided assets are not CC0. Official API reference: https://docs.hyper3d.ai/en/api-specification/rigging

@@ -12,16 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6871ec524b665238ab488b813ea39ee3, type: 3}
   m_Name: WuxiaAudioProfile
   m_EditorClassIdentifier:
-  titleMusic: {fileID: 0}
-  battleMusic: {fileID: 0}
+  titleMusic: {fileID: 8300000, guid: bf891314639d54af80b046e2aca5bd97, type: 3}
+  explorationMusic: {fileID: 8300000, guid: 2fb402057fce5702b56ce34981fdcaef, type: 3}
+  battleMusic: {fileID: 8300000, guid: 2abc10cd04525e03a177dc731aa6c777, type: 3}
+  synchronizeExplorationAndBattle: 1
   victoryMusic: {fileID: 0}
   defeatMusic: {fileID: 0}
   musicFadeSeconds: 1.2
+  combatFadeInSeconds: 4
+  combatFadeOutSeconds: 4
+  combatExitHoldSeconds: 4
   masterVolume: 0.8
   effectsVolume: 0.8
   musicVolume: 0.4
-  ambienceVolume: 0.22
+  ambienceVolume: 0.12
   uiVolume: 0.55
+  waterVolume: 0.32
+  windVolume: 0.45
+  leavesVolume: 0.2
+  combatAmbienceMultiplier: 0.55
+  menuAmbienceMultiplier: 0.2
   waterLoop: {fileID: 8300000, guid: dce011e60ca45d9984b3ecd58c7b830e, type: 3}
   windLoop: {fileID: 8300000, guid: e0728d83bc9b52d7ab916dd67e55a1d1, type: 3}
   leavesLoop: {fileID: 8300000, guid: 4f22984b3d2d5fc8840070633d0a1be3, type: 3}

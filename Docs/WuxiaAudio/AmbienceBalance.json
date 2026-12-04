@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-04",
+  "scope": "Global Water/Wind/Leaves ambience; measured steady exploration at default profile and user sliders=1",
+  "before": {
+    "LUFS": -29.91,
+    "true_peak_dBTP": -18.65
+  },
+  "after_exploration": {
+    "LUFS": -49.34,
+    "true_peak_dBTP": -37.72
+  },
+  "reduction_LU": 19.43,
+  "battle_attenuation_dB": -5.19,
+  "menu_attenuation_dB": -13.98,
+  "loop_checks": {
+    "Water": {
+      "sample_rate": 48000,
+      "frames": 576000,
+      "channels": 2,
+      "peak_dBFS": -13.15,
+      "seam_delta": 0.01580810546875,
+      "adjacent_delta_p999": 0.04296875,
+      "seam_pass": true,
+      "source_gain": 0.03072
+    },
+    "Wind": {
+      "sample_rate": 48000,
+      "frames": 576000,
+      "channels": 2,
+      "peak_dBFS": -13.09,
+      "seam_delta": 0.00738525390625,
+      "adjacent_delta_p999": 0.0111083984375,
+      "seam_pass": true,
+      "source_gain": 0.0432
+    },
+    "Leaves": {
+      "sample_rate": 48000,
+      "frames": 576000,
+      "channels": 2,
+      "peak_dBFS": -17.89,
+      "seam_delta": 0.002471923828125,
+      "adjacent_delta_p999": 0.040802001953125,
+      "seam_pass": true,
+      "source_gain": 0.019200000000000002
+    }
+  },
+  "unchanged_sfx_files": 70,
+  "music_processing": "unchanged",
+  "filters_Hz": {
+    "Water": 2600,
+    "Wind": 750,
+    "Leaves": 4200
+  },
+  "runtime_validation": "PASS: execution thread refreshed Unity and ran dedicated Play Mode check, 94 checks passed, including per-layer ambience gains, isolated slider, smooth state transitions and existing aligned music transport",
+  "compile": "PASS: Unity 6000.6.12f1 Roslyn, current runtime and audio-specific test assemblies",
+  "delivery": "Pending next build by execution thread; old build does not include rebalance"
+}

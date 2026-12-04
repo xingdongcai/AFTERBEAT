@@ -12,18 +12,23 @@ namespace MidnightMusicRoom.EditorTools
     public static class RodinPropPreview
     {
         [MenuItem("AFTERBEAT/Review Rodin Props")]
-        public static void Run()
+        public static void Run() => RunSet(new[] { "MapleCanopy", "Lantern", "Flag", "Rocks", "Steps", "Sword" }, "RodinProps");
+
+        [MenuItem("AFTERBEAT/Review Legacy Rodin Modules")]
+        public static void RunLegacy() => RunSet(new[] { "GateFrame", "DoorLeaf", "MapleCanopy" }, "OutdoorArtDirection/RodinModules");
+
+        static void RunSet(string[] roles, string directory)
         {
-            string output = Path.GetFullPath("Docs/WuxiaBossDuel/RodinProps");
+            string output = Path.GetFullPath("Docs/WuxiaBossDuel/" + directory);
             Directory.CreateDirectory(output);
             var scene = EditorSceneManager.NewPreviewScene();
             var report = new StringBuilder();
             try
             {
-                foreach (string role in new[] { "Maple", "Lantern", "Flag", "Rocks", "Steps", "Sword" })
+                foreach (string role in roles)
                     Capture(scene, role, output, report);
                 File.WriteAllText(Path.Combine(output, "Inspection.txt"), report.ToString());
-                Debug.Log("RODIN PROPS rendered six independent generated assets.");
+                Debug.Log("RODIN PROPS rendered " + roles.Length + " independent generated assets.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -61,21 +66,12 @@ namespace MidnightMusicRoom.EditorTools
                         throw new InvalidOperationException(role + " has unsupported material");
                     report.AppendLine("  " + material.name + " shader=" + material.shader.name + " emission=" + material.IsKeywordEnabled("_EMISSION"));
                 }
-                Vector3 direction = role == "Sword" || role == "Flag" ? new Vector3(0, .035f, 1) : new Vector3(.55f, .3f, 1);
+                Vector3 direction = role == "Sword" || role == "Flag" || role == "GateFrame" || role == "DoorLeaf" ? new Vector3(0, .035f, 1) : new Vector3(.55f, role == "FloorSlab" ? .9f : .3f, 1);
                 camera.transform.position = bounds.center + direction.normalized * 22;
                 camera.transform.LookAt(bounds.center);
                 camera.orthographicSize = Mathf.Max(bounds.size.y, Mathf.Max(bounds.size.x, bounds.size.z)) * .62f;
                 camera.targetTexture = target;
                 Save(camera, target, Path.Combine(output, role + ".png"));
-                if (role == "Maple")
-                {
-                    var artType = typeof(WuxiaBossDuel).Assembly.GetType("MidnightMusicRoom.DuelArt");
-                    var art = model.AddComponent(artType);
-                    const System.Reflection.BindingFlags methods = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                    artType.GetMethod("Prepare", methods).Invoke(art, null);
-                    artType.GetMethod("MapleFoliage", methods).Invoke(art, new object[] { model.transform, new System.Random(415) });
-                    Save(camera, target, Path.Combine(output, "Maple_Foliage.png"));
-                }
                 if (role == "Sword")
                 {
                     camera.transform.position = bounds.center + Vector3.right * 22;

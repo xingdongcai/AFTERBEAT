@@ -1,0 +1,12 @@
+{
+  "source": "Assets/Wuxia/Resources/Wuxia/Rodin/MapleCanopy/base_basic_pbr.fbx",
+  "method": "Direct FBX binary geometry parsing; projected every polygon face double-sided with no materials, no opacity and no Unity import. Diagnostic image only; no model modifications.",
+  "meshes": 1,
+  "vertices": 16431,
+  "triangles": 32858,
+  "raw_bounds_size": [
+    1.8057700395584106,
+    1.8694120049476624,
+    0.6953059732913971
+  ]
+}

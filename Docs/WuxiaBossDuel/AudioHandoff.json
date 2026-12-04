@@ -1,5 +1,5 @@
 {
-  "status": "audio_package_ready; unity_audio_validation_passed",
+  "status": "ambience_rebalanced_and_unity_validated_94_PASS; audio_source_frozen; next_build_owned_by_execution_thread",
   "game": "照夜 / 水庭问剑",
   "shared_files_finalized": [
     "Assets/Wuxia/WuxiaBossDuel.cs",
@@ -15,16 +15,18 @@
     "sample_rate": 48000,
     "encoding": "16-bit PCM"
   },
-  "music": "titleMusic/battleMusic/victoryMusic/defeatMusic 均留空。用户提供一首后优先赋给 battleMusic；titleMusic 可以选用同一首。不再自动播放 WaterCourt.wav。",
+  "music": "Title保留Mist；Exploration=WaterCourt_Aligned_FadeIn；Battle=WaterCourt_Aligned_Battle。用户提供两曲并声明起点对齐；配对DSP同步启动，保持静音伙伴进度，用4秒等功率曲线过渡。",
   "api": {
     "gameplay": "WuxiaBossDuel.Audio 是场景中的 WuxiaAudio 实例；Initialize(audioProfile) 默认加载 Resources/Wuxia/Audio/WuxiaAudioProfile。",
     "play": "Audio.Play(DuelCue.XXX, optionalWorldPosition)，无位置则居中；自动变体、轻微变调、冷却与20路优先级声部池。",
-    "title": "Audio.ResetDuelEffects(); Audio.SetMusic(WuxiaMusicState.Title); 停止残留SFX和低血量心跳、清冷却并清显式音频暂停，不额外播放再战音。主控制器自行管理 Time.timeScale。",
-    "new_duel": "Audio.BeginDuel(false)；重开用 Audio.BeginDuel(true)。均清理上一局声音并切 Battle。",
-    "pause": "Audio.Play(DuelCue.PauseOpen); Audio.SetPaused(true); 继续用 SetPaused(false) 和 PauseClose。Time.timeScale=0 也自动暂停战斗声部，音乐与环境声降音量，UI声音仍可播放。",
+    "title": "Audio.ResetDuelEffects(); Audio.SetMusic(WuxiaMusicState.Title); 停止战斗残留、结算声和心跳，清战斗冷却与显式暂停，保留触发返回的UI确认音及UI冷却；主控制器管理Time.timeScale。完整卸载通过OnDisable停止所有声部。",
+    "new_duel": "BeginDuel(bool restart) 清战斗声部/心跳/遭遇计时，保留UI确认音，播放开局/再战短音并选Exploration；不再直接选Battle。",
+    "pause": "暂停时只将Battle音乐压到25%，Title/Exploration保持设定电平；战斗声部暂停、环境降音、UI继续。弹反短暂duck保留。",
     "ui": "DuelCue.UiHover/UiConfirm/UiCancel/PauseOpen/PauseClose；请只在状态改变或点击时播放，避免 OnGUI 每帧触发。",
     "volumes": "Audio.SetVolumes(master,effects,music,ambience,ui)，每项0..1，是相对 Profile 默认混音值的乘数。master=0 可静音；持久化由设置UI负责。",
-    "end": "Audio.EndDuel(won) 播放死亡和胜负短音、清除心跳，并切换胜负音乐槽位。主控制器应仅在状态首次改变时调用。"
+    "end": "Audio.EndDuel(won) 播放死亡和胜负短音、清除心跳，并切换胜负音乐槽位。主控制器应仅在状态首次改变时调用。",
+    "encounter": "SetCombatEngaged(bool)，true渐变至同步战斗曲，false持续4秒后用4秒回探索；两首始终处于同一进度，不能在交战时把新曲从0重播。主控接口未改。",
+    "timing": "Profile: musicFadeSeconds=1.2, combatFadeInSeconds=4, combatFadeOutSeconds=4, combatExitHoldSeconds=4。同步配对两源+标题/结果两源，MusicSourceCount=4。"
   },
   "connected_events": [
     "轻重斩",
@@ -42,17 +44,11 @@
     "胜负",
     "开局与再战"
   ],
-  "ui_integration_pending": [
-    "标题音乐状态",
-    "按钮悬停/确认/取消",
-    "暂停/继续",
-    "返回标题清残留",
-    "设置音量"
-  ],
+  "ui_integration_pending": [],
   "preview": "Docs/WuxiaAudio/Wuxia_SFX_Preview.wav",
   "validation": {
     "offline": "PASS：73 WAV格式/削波/静音/首尾/循环接缝/73资源GUID/4空音乐槽位；4种代表性叠音峰值 -5.22 至 -5.84 dBFS，详见 Docs/WuxiaAudio/OfflineValidation.json。",
-    "unity": "PASS：主对话统一运行音效Play验收，55项通过。覆盖实际播放的音乐/SFX/UI/环境静音、立即生效与恢复、空闲声部清零、交叉淡化、空槽位及退出清理。报告 Docs/WuxiaAudio/UnityValidation.txt。",
+    "unity": "PASS：执行对话刷新后完成最新Unity Play Mode验收，94项通过，包括环境分层/独立滑杆/平滑状态过渡、暂停/标题降环境，以及既有配对音乐同步与静音卸载。报告 Docs/WuxiaAudio/UnityValidation.txt。",
     "compile": "PASS：使用 Unity 6000.6.12f1 自带 Roslyn 与工程实际 Unity 引用，独立编译 WuxiaAudio.cs + WuxiaAudioProfile.cs 成功；不修改工程程序集或切换Unity状态。",
     "mute_fix": {
       "status": "PASS: Unity runtime retest completed by main thread",
@@ -64,8 +60,56 @@
         "Regression test starts actual music and UI, verifies immediate mute and subsequent unmute"
       ],
       "compile": "WuxiaAudio/Profile and WuxiaAudioCheck separately compiled successfully with Unity Roslyn/reference assemblies"
+    },
+    "ui_transition_fix": {
+      "status": "PASS: tested in latest Unity runtime validation",
+      "root_cause": "UI Activate plays confirm before invoking start/restart/return-title callback; ResetDuelEffects previously stopped both combat and reserved UI voices in the same frame.",
+      "changes": [
+        "ResetDuelEffects skips UI pool voices",
+        "Only combat cooldown and variant histories are cleared; UI anti-double-click cooldown survives",
+        "Full OnDisable teardown remains unchanged and stops all audio"
+      ],
+      "tests_added": [
+        "Return-to-title cleanup stops combat while keeping triggering confirm source playing",
+        "Confirmation survives subsequent frames",
+        "UI cooldown remains effective through transition",
+        "Restart and new duel preserve confirm alongside start cue",
+        "Existing final teardown still checks all sources stopped"
+      ],
+      "compile": "WuxiaAudio/Profile and audio regression code independently compiled using Unity Roslyn/references"
+    },
+    "music_expansion": "PASS：运行时代码与专属测试独立编译，随后主对话统一Unity Play复验全部通过。源码冻结，等待主集成最终构建。",
+    "aligned_pair": {
+      "offline": "PASS: 共用起点与样本数、响度/峰值、11种混音比例，详见AlignedPair_Preparation.json",
+      "compile": "PASS: 当前完整运行时代码及音频专属测试使用Unity Roslyn实际引用独立编译",
+      "unity": "PASS: latest Unity Play Mode report verified; 86 total passing checks"
+    },
+    "ambience_balance": {
+      "status": "PASS: offline measurements, compile, and latest Unity Play Mode validation (94 total PASS)",
+      "measurements": "Docs/WuxiaAudio/AmbienceBalance.json",
+      "before_LUFS": -29.91,
+      "after_exploration_LUFS": -49.34,
+      "reduction_LU": 19.43,
+      "changes": "环境总线.12，Water/Wind/Leaves权重.32/.45/.20；2阶低通2600/750/4200Hz；战斗乘.55，标题/胜败乘.2，暂停乘.25，状态平滑过渡",
+      "unchanged": "70 SFX hashes, music assets/pair DSP clock, public APIs",
+      "test_menu": "AFTERBEAT/Audio/Validate Audio in Play Mode",
+      "delivery": "音频源码冻结；执行对话下一构建包含新均衡，实际听感以该新版本为准。"
     }
   },
   "suno_prompts": "Docs/WuxiaAudio/SunoPrompts.txt",
-  "runtime_notes": "16个战斗声部+4个UI预留声部，暂停时战斗音不占用UI通道；同一音乐clip切不同状态也会正确切换loop。"
+  "runtime_notes": "16个战斗声部+4个UI预留声部，暂停时战斗音不占用UI通道；同一音乐clip切不同状态也会正确切换loop。",
+  "ui_integration_verified": "标题/暂停/确认/返回标题/设置均已接入；本次保持主控接口，仅扩展音频内部同步配对。",
+  "music_status": {
+    "state": "all_requested_music_assets_bound_and_unity_verified",
+    "source": "用户提供battlemusic(1).m4a和fadeinwav(1).m4a，说明二者起点对齐、前者为战斗音乐。随后讨论按地图主题/战斗强度分层：本地图fadein探索、battle交战，标题仍Mist。",
+    "title_asset": "Assets/Wuxia/Resources/Wuxia/Audio/Music/MistCourtyard_Title_Exploration.wav",
+    "exploration_asset": "Assets/Wuxia/Resources/Wuxia/Audio/Music/WaterCourt_Aligned_FadeIn.wav",
+    "battle_asset": "Assets/Wuxia/Resources/Wuxia/Audio/Music/WaterCourt_Aligned_Battle.wav",
+    "pair_record": "Docs/WuxiaAudio/MusicSources/AlignedPair_Preparation.json",
+    "alignment": "两首各9874368帧，48kHz立体声，205.716秒；无裁剪/补样本/变速，首尾相同5ms包络。Unity配对同一DSP启动，零音量伙伴持续推进。",
+    "mix": "共同降3.64dB，保留相对响度，11种等功率混音比例均无削波，最坏峰值-5.86dBFS。",
+    "preview": "Docs/WuxiaAudio/Aligned_Music_Preview.wav",
+    "remaining_input": "无；独立胜负长曲仍是可选。",
+    "runtime_validation": "执行对话已刷新并完成最新配对音频Play Mode验收；最终完整旧关卡构建与多遭遇实机由执行对话继续。音频源码冻结。"
+  }
 }

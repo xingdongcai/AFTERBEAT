@@ -1,0 +1,23 @@
+{
+  "boss-fill.png": "03e69bf6972e5e875d76128780391d32280abe343f072ee428fd4f73e0f310f2",
+  "boss-frame.png": "3daad2c1a906a677fad41ce52075dabc7029a4db0067bfb1370306f4d03cb587",
+  "divider.png": "561195533fb6d29035e97b6a3e3abd6b212fd132de611fb304d5d930849b50eb",
+  "gold-fill.png": "794b0920b2195b59ab3bbce9506f4203bd60f4fc22396f3ea69d840a1e43a3b5",
+  "health-fill.png": "794b0920b2195b59ab3bbce9506f4203bd60f4fc22396f3ea69d840a1e43a3b5",
+  "health-frame.png": "b4a5e59a8f9ebac9fd5f1ee23f326a7d54f45cc9bf76a239936880bc52548118",
+  "icon-dodge.png": "071995cd61e52be71b76523e05a1abddfc4cc301e170194dae9568a2ff31713b",
+  "icon-guard.png": "d55205d45bf2807328645ad435747a559a29b81bf6c786f0a32f404ae8873eb3",
+  "icon-heavy.png": "81467e27b25f7aaf5ba4ab1cde4cdca49470e1e858db659b769ae56fb7555513",
+  "icon-light.png": "36ab4cfa05886c2c3d2af21cd35dedd971c4a65f26e095149f9182ed9f31497e",
+  "icon-sword.png": "fd637a33e123d713e28c92cf9f632c1f48f8e39fedd8b86183882a1379edd3e1",
+  "icon-warning.png": "270434ce9aaef8ea6965515f655d64e469232a79968b46e92d347a0be686c05f",
+  "keycap.png": "38e6b8a3b69b3c4ed0a04bbe484ae2e15f02a04c416909826bbfafb230eca19d",
+  "logo-zhaoye.png": "e20616b2434ad2d3b6579bd358716cbaea6b53f2233f07f72960e47bab28e7c9",
+  "menu-default.png": "6422dc7d2e2d820da844dac3a3598fa87194c964a8ec56ef9cc5c7f306a7c341",
+  "menu-disabled.png": "783eb5ef85ca30d6cee5ca12a476875248eac906139bb006d3bf8c459141d826",
+  "menu-focus.png": "a8d2ce82dd89c558ebd91ae045777d31f7d88cb4e075cf66fc3cd4859230bea4",
+  "menu-pressed.png": "0e955012758f59725265eb5b9c4a9e78a27cee1b2391b110b180592cb229b4bd",
+  "panel-dark.png": "e6c4381189023cd48097fb196f05c698fc69caf826ed1c6b43a8bffc988b563c",
+  "sword-seal.png": "ad8c55443d4e967601efc180fedd7d553b4ff1b8a69abde571cea6a1f5181d5f",
+  "title-background.png": "8ff2861f128f524d5092a10d181097c1c9e364aa2848b1877a67bf8db44232dc"
+}

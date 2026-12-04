@@ -16,7 +16,9 @@ namespace MidnightMusicRoom.EditorTools
             "panel-dark", "divider", "keycap", "icon-light", "icon-heavy", "icon-guard", "icon-dodge", "icon-sword", "icon-warning",
             "health-frame", "health-fill", "boss-frame", "boss-fill", "gold-fill"
         };
-        static readonly string[] FontNames = { "MaShanZheng-Regular", "NotoSansSC-Regular" };
+        static readonly string[] FontNames = { "ZhiMangXing-Regular", "NotoSansSC-Regular" };
+
+        static readonly string[] ShaderNames = { "ZhaoyeUiTexture", "ZhaoyeInkText" };
 
         [Serializable]
         sealed class Probe
@@ -77,7 +79,7 @@ namespace MidnightMusicRoom.EditorTools
                 report.forcedUiReimport = true;
                 foreach (string id in TextureNames) Reimport(Folder + id + ".png", report);
                 foreach (string id in FontNames) Reimport(Folder + id + ".ttf", report);
-                Reimport(Folder + "ZhaoyeUiTexture.shader", report);
+                foreach (string id in ShaderNames) Reimport(Folder + id + ".shader", report);
                 passed = ProbeAll("after-synchronous-ui-import", report);
             }
             report.passed = passed && report.importErrors.Count == 0;
@@ -85,7 +87,7 @@ namespace MidnightMusicRoom.EditorTools
             File.WriteAllText(ReportPath, JsonUtility.ToJson(report, true));
             if (!report.passed)
                 throw new InvalidOperationException("ZHAOYE UI resource validation failed. AssetDatabase and Resources results are in " + ReportPath + ". No editor-only loading fallback is accepted as a runtime pass.");
-            Debug.Log("ZHAOYE UI PASS: 21 textures, 2 Chinese fonts and the explicit UI shader load through both AssetDatabase and Resources at matching paths. Report: " + ReportPath);
+            Debug.Log("ZHAOYE UI PASS: 21 textures, 2 Chinese fonts and 2 explicit UI shaders load through both AssetDatabase and Resources at matching paths. Report: " + ReportPath);
         }
 
         static void Reimport(string path, Report report)
@@ -100,7 +102,7 @@ namespace MidnightMusicRoom.EditorTools
             bool passed = true;
             foreach (string id in TextureNames) passed &= ProbeAsset<Texture2D>(id, ".png", stage, report);
             foreach (string id in FontNames) passed &= ProbeAsset<Font>(id, ".ttf", stage, report);
-            passed &= ProbeAsset<Shader>("ZhaoyeUiTexture", ".shader", stage, report);
+            foreach (string id in ShaderNames) passed &= ProbeAsset<Shader>(id, ".shader", stage, report);
             return passed;
         }
 

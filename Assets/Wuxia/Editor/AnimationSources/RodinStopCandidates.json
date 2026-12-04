@@ -1,0 +1,28 @@
+{
+  "requested": "2026-12-04",
+  "purpose": "One bounded sampling task for original Rodin stopping/idle compatibility; no new motion authored.",
+  "estimatedCredits": 0.5,
+  "maximumPaidSubmissions": 1,
+  "pricingSource": "https://docs.hyper3d.ai/en/api-specification/rigging#pricing",
+  "sourceModel": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBody.glb",
+  "sourceSha256": "17da5d75998cee3e1f981af561bae5249b66399ac9b7e089d110c2efac71557b",
+  "boneTemplate": "human",
+  "format": "fbx",
+  "presets": [
+    "human_000090",
+    "human_000091",
+    "human_000092",
+    "human_000106",
+    "human_000088",
+    "human_000089",
+    "human_000093"
+  ],
+  "status": "completed",
+  "submission": {
+    "generation_id": "30e4adb8-7f18-451a-9ef7-67b8275e952d",
+    "status": "queued"
+  },
+  "observedWalletDebitOrReservation": 0.5,
+  "downloadSha256": "409152ac1d8c689cb51f670b80ae0f9c727ea75ac99d0c96d584104dcd75279d",
+  "downloadBytes": 10353308
+}

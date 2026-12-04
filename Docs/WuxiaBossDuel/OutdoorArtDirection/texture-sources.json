@@ -1,0 +1,28 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "Docs/WuxiaBossDuel/OutdoorArtDirection/01-Outdoor-Block-Painterly-Reference.png",
+  "reference_status": "Shown to user before design; no claim of user approval",
+  "assets": [
+    {
+      "name": "Stone",
+      "prompt": "Use case: stylized-concept. Create a production game albedo TEXTURE, square, seamless tileable on all four edges. Reference image is ONLY palette and broad painterly brushwork, not layout. Direct orthographic top-down close view of blue-grey Chinese outdoor stone paving, about four large irregular squared slate slabs each direction, quiet clean rectangular masses, few small restrained seams and only occasional simple cracks. Matte grey-blue midtones with broad painted value planes, subtly different stone values. Completely flat even ambient illumination, no cast shadows, no directional light, no bright bevel highlights, no moisture glare, no perspective, no objects, no red leaves, no water, no moss, no border, no text. NON-PHOTOREALISTIC low-frequency painted stone, no photographic pores/grain/noise, no intricate surface damage. The full image is only usable stone surface. Match the restrained large color masses in the reference.",
+      "source_path": "/Users/nova/.codex/generated_images/01a23d23-550b-7083-92f1-97eb29d8d0e0/exec-2839fc46-5ab5-4dcc-918a-819a3e4691a1.png",
+      "project_path": "Assets/Wuxia/Resources/Wuxia/Environment/OutdoorPainted/StonePainted.png",
+      "sha256": "dfc19a6b8078afc2df2f320b9e2c04d266e70aaaa860b40f56428578139cbd02"
+    },
+    {
+      "name": "Rock",
+      "prompt": "Use case: stylized-concept. Create a production game albedo TEXTURE, square, seamless tileable on all four edges. Reference image ONLY for painted blue-grey rock palette and broad graphic color masses. A continuous natural slate rock face seen straight-on, very simple large angular faceted value planes, quiet muted blue grey, few broad darker fissures. No recognizable separate boulders, no landscape, no perspective, no sky, no vegetation, no trees, no red leaves, no border, no text. Flat diffuse illumination, no baked specular highlights or cast shadows. Strongly painterly and slightly blocky, not photographic PBR, absolutely no fine grain/pore noise or tiny cracks. Full-frame clean low-frequency rock surface texture that works on terrain side faces and simple distant formations.",
+      "source_path": "/Users/nova/.codex/generated_images/01a23d23-550b-7083-92f1-97eb29d8d0e0/exec-ceed113e-846f-4dbb-b029-79f27a650cbb.png",
+      "project_path": "Assets/Wuxia/Resources/Wuxia/Environment/OutdoorPainted/RockPainted.png",
+      "sha256": "44952a9b988efe1c520742ea8deef7a292630022fd841e36f92ebd780653a4cb"
+    },
+    {
+      "name": "Sky",
+      "prompt": "Use case: stylized-concept. Create one wide 3:1 production game distant outdoor panorama background, NOT a gameplay concept scene. Reference image ONLY for painted broad color masses, cloud brushwork and atmospheric depth. Full-width blue-grey dusk sky fills upper 65%; broad chunky painterly clouds with restrained peach warm gaps. Lower 35% contains three or four overlapping Chinese mountain-ridge silhouettes receding into blue-grey mist, progressively lighter and lower contrast toward horizon. Bottom 10% dissolves into a simple uniform muted blue-grey haze for blending behind terrain. Keep horizon level around lower third. No buildings of ANY kind, no city, no castle, no temple, no walls, no palaces, no foreground trees, no stone path, no water shoreline, no lanterns, no people, no UI, no text. Painterly moderately blocky, large calm shapes, not photorealistic, no photographic noise. Both left and right edges should have compatible cloud values and mountain height for a continuous panoramic wrap. No dramatic sun disk or sunbeams. This image will be placed far beyond real 3D terrain.",
+      "source_path": "/Users/nova/.codex/generated_images/01a23d23-550b-7083-92f1-97eb29d8d0e0/exec-6cc093f8-a916-4a3d-81e1-2dc4adfaa166.png",
+      "project_path": "Assets/Wuxia/Resources/Wuxia/Environment/OutdoorPainted/SkyPainted.png",
+      "sha256": "57ea9d42f879bdc3223eddf6514168225452c5e5183564ce5949b1fa1f4d5616"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "generation_id": "b637543d-357e-444f-82c7-4f560d229c7a",
+  "status": "rejected_visual",
+  "generator": "Hyper3D Rodin Gen-2.5-Medium",
+  "geometry": "Quad FBX",
+  "polygon_target": 8000,
+  "target_height_metres": 0.18,
+  "prompt": "Use the reference only for the weathered blue-grey stone material and restrained architectural style. Generate ONE FLAT SQUARE STONE PLATFORM SLAB, 1.2 metre wide by 1.2 metre deep and 0.18 metre thick. A single horizontal level top surface, no stairs, no tiers, no railings, no vertical pillars. Straight modular sides with subtle bevels, small stone pores, understated joints on the top, flat usable walking surface. Bottom at origin. Realistic game-ready Chinese wuxia courtyard asset, restrained weathered blue-grey stone #59636B, charcoal #25282D, dark aged wood, small dark vermilion #982F31 accents, no neon, no text, no baked lighting, PBR, isolated single independent object, no environment, no additional props.",
+  "source": "Docs/WuxiaBossDuel/RodinSources/Steps.png",
+  "reference_document": "指南.docx: scene/style palette and isolated prop reference image3.png",
+  "reference_note": "Reference is stone material only, requested new modular geometry.",
+  "files": [
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/base_basic_pbr.fbx",
+      "bytes": 12691484,
+      "sha256": "8fdc932b255aa4b27b62946b107397ab4396c47a8b2918df29981f4babd8d67e"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_diffuse.png",
+      "bytes": 5119304,
+      "sha256": "57f0ceb214881b1bfe9335f6dd3b73e3d4f73b82e3ae4046151227e002145803"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_normal.png",
+      "bytes": 5283943,
+      "sha256": "2ba6bce8edd021ef0be2b174db162fd847ffd8a33a8e9f1af7b9a0a6b1f3ac92"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_roughness.png",
+      "bytes": 1253770,
+      "sha256": "45a2dd346e829337fd8e504584a27e5baf223ea98665d9f82a9c69a955c0bd08"
+    },
+    {
+      "path": "Assets/Wuxia/Resources/Wuxia/Rodin/FloorSlab/texture_metallic.png",
+      "bytes": 530636,
+      "sha256": "8e91f628c27895b6676fb354fd1a31678838a47888a4651a38844e0a64089797"
+    }
+  ],
+  "rejection_reason": "Actual Unity prop preview: inherited reference staircase with side railings instead of requested geometry",
+  "archived_files": [
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/base_basic_pbr.fbx",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_diffuse.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_normal.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_roughness.png",
+    "Docs/WuxiaBossDuel/RodinSources/RejectedLegacy/FloorSlab/b637543d-357e-444f-82c7-4f560d229c7a/texture_metallic.png"
+  ]
+}

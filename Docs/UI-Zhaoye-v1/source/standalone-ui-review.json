@@ -1,204 +1,179 @@
 {
-  "scope": "Final standalone UI rendering review at 1600x900; host owns full gameplay and build acceptance",
-  "checkedUtc": "2026-12-03T19:58:03.241619+00:00",
-  "passed": true,
-  "captureEvidence": [
-    {
-      "screen": "Title",
-      "path": "/Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens/Title.png",
-      "modifiedUtc": "2026-12-03T19:53:27.633282+00:00",
-      "sha256": "5ef4469c04b7a3ac3d7e1bc39fbc8fff308a67175aee72f0c11214e1590e7e71"
-    },
-    {
-      "screen": "Gameplay",
-      "path": "/Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens/Gameplay.png",
-      "modifiedUtc": "2026-12-03T19:53:31.236232+00:00",
-      "sha256": "5a24a789e66560633a7332ce9947b247ef06903cc6a1039cc19de98cee173b76"
-    },
-    {
-      "screen": "Pause",
-      "path": "/Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens/Pause.png",
-      "modifiedUtc": "2026-12-03T19:53:31.839441+00:00",
-      "sha256": "c5e112472d3e836f304055114e19b7593d881845b592a2bcfba0d8be0dcd267e"
-    },
-    {
-      "screen": "Controls",
-      "path": "/Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens/Controls.png",
-      "modifiedUtc": "2026-12-03T19:53:32.428922+00:00",
-      "sha256": "d51a4d4c84cc1197f8888ca15a4d8c63ff99c1dbb305ea4197a2f0be2ddb093e"
-    }
-  ],
-  "resolution": [
-    1600,
-    900
-  ],
-  "findings": {
-    "chineseGlyphs": "PASS: no missing or malformed glyphs observed",
-    "textBounds": "PASS: no clipped text or overlapping controls observed",
-    "layoutAt16x9": "PASS: title/pause/controls content inside view, scale and crop correct; full-window dimmers cover capture",
-    "colorStatus": "PASS: explicit image shader eliminates repeated gamma conversion; solid Fill remains correct",
-    "titleReadability": "PASS: title, secondary text and footer readable against original dark backdrop",
-    "textureReadability": "PASS: menu brushes, seal, action icons and keycaps restore original tonal range",
-    "non16x9Overlay": "Not recaptured in this round; backing is implemented in physical full-window coordinates"
-  },
-  "pixelEvidence": {
-    "bossRed": {
-      "expected": [
-        152,
-        47,
-        49
-      ],
-      "observed": [
-        152,
-        46,
-        49
-      ],
-      "maxChannelError": 1,
-      "pass": true
-    },
-    "titleSamples": [
-      {
-        "designPoint": [
-          850,
-          120
-        ],
-        "originalUnfilteredPatch": [
-          47,
-          51,
-          54
-        ],
-        "expectedFiltered": [
-          47,
-          51,
-          54
-        ],
-        "captured": [
-          47,
-          51,
-          54
-        ],
-        "maxChannelError": 0
-      },
-      {
-        "designPoint": [
-          920,
-          300
-        ],
-        "originalUnfilteredPatch": [
-          65,
-          70,
-          74
-        ],
-        "expectedFiltered": [
-          66,
-          70,
-          74
-        ],
-        "captured": [
-          66,
-          70,
-          74
-        ],
-        "maxChannelError": 0
-      },
-      {
-        "designPoint": [
-          1480,
-          650
-        ],
-        "originalUnfilteredPatch": [
-          100,
-          102,
-          100
-        ],
-        "expectedFiltered": [
-          88,
-          90,
-          90
-        ],
-        "captured": [
-          88,
-          90,
-          90
-        ],
-        "maxChannelError": 0
-      },
-      {
-        "designPoint": [
-          1200,
-          100
-        ],
-        "originalUnfilteredPatch": [
-          87,
-          94,
-          97
-        ],
-        "expectedFiltered": [
-          87,
-          94,
-          97
-        ],
-        "captured": [
-          87,
-          94,
-          97
-        ],
-        "maxChannelError": 0
-      },
-      {
-        "designPoint": [
-          1720,
-          850
-        ],
-        "originalUnfilteredPatch": [
-          158,
-          149,
-          144
-        ],
-        "expectedFiltered": [
-          162,
-          151,
-          144
-        ],
-        "captured": [
-          162,
-          151,
-          144
-        ],
-        "maxChannelError": 0
-      }
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T07:05:27.362157+00:00",
+  "status": "PASS for UI scope at1600x900 and1920x929",
+  "sourceFrozen": true,
+  "testedResolutions": [
+    [
+      1600,
+      900
     ],
-    "titleBackgroundRegion": {
-      "designRect": [
-        768,
-        0,
-        1152,
-        960
-      ],
-      "physicalPixelStride": 2,
-      "pixelCount": 192000,
-      "maxChannelError": 1,
-      "meanChannelError": 0.036895833333333336,
-      "channelsOverTolerance": 0,
-      "pass": true
+    [
+      1920,
+      929
+    ]
+  ],
+  "captureSets": {
+    "1600x900": {
+      "captureDirectory": "Docs/WuxiaBossDuel/ReleaseScreens",
+      "captures": {
+        "ConfirmQuit": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/ConfirmQuit.png",
+          "sha256": "2f46359d258d94f5b2fd8cad897efc35b0e0596bd123a9b7c5c71f5e647de35e",
+          "modifiedUtc": "2026-12-04T06:58:34.709320+00:00"
+        },
+        "ConfirmTitle": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/ConfirmTitle.png",
+          "sha256": "103a3208a09a40bc62021539388258b7b65bdd09f137849982f5765072884e9e",
+          "modifiedUtc": "2026-12-04T06:58:33.297261+00:00"
+        },
+        "Controls": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Controls.png",
+          "sha256": "dc1dcee3d9b85f7e38cee4d012f812b762cbb47b1637f900c8336c96ebcd3921",
+          "modifiedUtc": "2026-12-04T06:58:31.805364+00:00"
+        },
+        "Defeat": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Defeat.png",
+          "sha256": "c0a0ec3ca5deacdede3634e03c5c16dcc43ec0f25ebb60bf2b00bc21af286a92",
+          "modifiedUtc": "2026-12-04T06:58:40.201923+00:00"
+        },
+        "DefeatConfirmTitle": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/DefeatConfirmTitle.png",
+          "sha256": "b2fe6499dff698420df68784e6eb9d51b4c39d05656fe28189957237c1c8acb8",
+          "modifiedUtc": "2026-12-04T06:58:40.910699+00:00"
+        },
+        "Exploration": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Exploration.png",
+          "sha256": "df5f03b956206860e34ca2c399d39dc1c576623d2047442773fd825d5e3d0b5f",
+          "modifiedUtc": "2026-12-04T06:58:27.241733+00:00"
+        },
+        "Gameplay": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Gameplay.png",
+          "sha256": "41994894b8686826aa0d942245cc59898d4746928509015b5f7a70318756f05b",
+          "modifiedUtc": "2026-12-04T06:58:30.612113+00:00"
+        },
+        "Pause": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Pause.png",
+          "sha256": "e250789a049ec590bbfba5b46c0e25602093630285c648616408a32c0dd58839",
+          "modifiedUtc": "2026-12-04T06:58:31.231399+00:00"
+        },
+        "Settings": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Settings.png",
+          "sha256": "c32dc1456bc3b7da537f15e38b88a8c3dec0ded62bf233de2884ab3b9c75890b",
+          "modifiedUtc": "2026-12-04T06:58:32.580063+00:00"
+        },
+        "Story": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Story.png",
+          "sha256": "70cf9d4768dc9555a8fa82dc17b89ff97d6f437c6512a4e28b14ff0544c5711e",
+          "modifiedUtc": "2026-12-04T06:58:33.978585+00:00"
+        },
+        "Title": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Title.png",
+          "sha256": "05676af735a4196a49b9537da0d8fcc50ce6626bec883f0df8a7f0ff6905431b",
+          "modifiedUtc": "2026-12-04T06:58:26.159992+00:00"
+        },
+        "Victory": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens/Victory.png",
+          "sha256": "7aea9308642f8cc136193d88214dc80f5c62674837feeaf3d28f1c2ab4d9f6f7",
+          "modifiedUtc": "2026-12-04T06:58:37.490971+00:00"
+        }
+      },
+      "uiFlow": {
+        "file": "Docs/WuxiaBossDuel/ReleaseScreens/CompleteUiFlow.txt",
+        "sha256": "939edae4f19e4065b876893b948fe96bfdf728d67dd958d10c52e0a050e19923",
+        "result": "PASS host fixture; final encounter/exit selected by fixture, not a route playthrough"
+      },
+      "colorReport": "standalone-color-check.json",
+      "typographyColorReport": "standalone-typography-colors.json"
+    },
+    "1920x929": {
+      "captureDirectory": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929",
+      "captures": {
+        "ConfirmQuit": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/ConfirmQuit.png",
+          "sha256": "1139dffb1de9defbfe54dd5ba26eb7ef4aff153d6fad27907903a4318880bdf3",
+          "modifiedUtc": "2026-12-04T06:59:52.375937+00:00"
+        },
+        "ConfirmTitle": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/ConfirmTitle.png",
+          "sha256": "f8761295ec571a7135cf874029b5d3203b3f856e0b078e347381e84ba9519a43",
+          "modifiedUtc": "2026-12-04T06:59:50.946072+00:00"
+        },
+        "Controls": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Controls.png",
+          "sha256": "06e6e258532dff32e446da355568af94c7fdbfffea7ee27ca37ff714c2cbda21",
+          "modifiedUtc": "2026-12-04T06:59:49.466565+00:00"
+        },
+        "Defeat": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Defeat.png",
+          "sha256": "849b544094097544a86d6430418f88c6436d1e27c6681164812796d17d24a163",
+          "modifiedUtc": "2026-12-04T06:59:57.857845+00:00"
+        },
+        "DefeatConfirmTitle": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/DefeatConfirmTitle.png",
+          "sha256": "7a15244020df5c4ff5e6a605759562ef3c7098793883377fe168bcdec1e3dd39",
+          "modifiedUtc": "2026-12-04T06:59:58.574154+00:00"
+        },
+        "Exploration": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Exploration.png",
+          "sha256": "eccc3703c488d3c8ee4bc49f6fdeef7ef795f8911fda1ac21a699fed98690732",
+          "modifiedUtc": "2026-12-04T06:59:44.905049+00:00"
+        },
+        "Gameplay": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Gameplay.png",
+          "sha256": "77be74e7df66e263ce64b4606d1a53ad6dc053e9e4e0007c0ae6d902ae10d9fa",
+          "modifiedUtc": "2026-12-04T06:59:48.275104+00:00"
+        },
+        "Pause": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Pause.png",
+          "sha256": "9cb4794111555befdfc0b63333b48f624dd1cab42fda02b11b2f74b7e32c0e5a",
+          "modifiedUtc": "2026-12-04T06:59:48.898287+00:00"
+        },
+        "Settings": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Settings.png",
+          "sha256": "70ef76d1455886fb8bf3437a07577a4d1d665b77b569e6cb6e6e4ea4f72cd27d",
+          "modifiedUtc": "2026-12-04T06:59:50.234059+00:00"
+        },
+        "Story": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Story.png",
+          "sha256": "311f3c2a99c16102f048a92f11c1dec147cfcc4c64cc64f1882ccf92c010376d",
+          "modifiedUtc": "2026-12-04T06:59:51.629416+00:00"
+        },
+        "Title": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Title.png",
+          "sha256": "4430e7edc97de3bc04df53efe2192d05a006e80596dd7ae0553024e1e6902cba",
+          "modifiedUtc": "2026-12-04T06:59:43.800079+00:00"
+        },
+        "Victory": {
+          "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/Victory.png",
+          "sha256": "f57363b9bb26bb4c428c915f2e5d019268bb02b5818db236951458a286b84071",
+          "modifiedUtc": "2026-12-04T06:59:55.160837+00:00"
+        }
+      },
+      "uiFlow": {
+        "file": "Docs/WuxiaBossDuel/ReleaseScreens-1920x929/CompleteUiFlow.txt",
+        "sha256": "939edae4f19e4065b876893b948fe96bfdf728d67dd958d10c52e0a050e19923",
+        "result": "PASS host fixture; final encounter/exit selected by fixture, not a route playthrough"
+      },
+      "colorReport": "standalone-color-check-1920x929.json",
+      "typographyColorReport": "standalone-typography-colors-1920x929.json"
     }
   },
-  "validationMethod": "Source PNG sampled at screenshot pixel centers, centered ScaleAndCrop, sRGB decode + bilinear filtering + sRGB encode; original unfiltered patch retained for comparison. Tolerances unchanged: image 5, solid fill 3.",
-  "resources": {
-    "passed": true,
-    "assetCount": 24,
-    "types": "21 Texture2D, 2 Font, 1 Shader",
-    "report": "unity-resource-validation.json"
-  },
-  "originalPngIntegrity": {
-    "checkedFiles": 21,
-    "allSha256Match": true,
-    "manifest": "png-source-sha256.json"
-  },
-  "limitations": [
-    "Only Title/Gameplay/Pause/Controls were recaptured for this rendering check; other UI flows retain prior validation.",
-    "Non-16:9 runtime capture has not been repeated after the full-window backing change."
-  ],
-  "recommendation": "UI rendering is ready for host delivery. Preserve PNG bytes, explicit image material, Default+sRGB texture import, existing Fill and GUIStyle colors. No further UI source changes required.",
-  "reference": "https://docs.unity3d.com/ScriptReference/Graphics.DrawTexture.html"
+  "layoutPass": true,
+  "lastGlyphPass": true,
+  "keycapsPass": true,
+  "fontShaderVisible": true,
+  "fontShaderColorPass": true,
+  "fullWindowBackingPass": true,
+  "selection": "Dry ink stroke and small red seal; no glow or orange highlighting",
+  "visualReviewScope": "12-page current1920x929 review;1600x900 twelve-page earlier same-layout review and fixed-shader Title/Pause/Defeat reinspection, plus latest14:58 image/color resampling. Only scene water changed in the latest1600 capture.",
+  "non16x9Report": "standalone-non16x9-review.json",
+  "priorFontColorFailure": "standalone-typography-before-fix.json",
+  "fontFix": "_InkColor uses Vector to preserve already-linear RGBA; fresh captures pass both resolutions",
+  "samplingAlignment": "Screen destination boundaries are pixel-snapped; raw fractional-sampler diagnostic retained at standalone-color-check-1920x929-unsnapped-diagnostic.json. Correct aligned comparison keeps original image5/fill3 thresholds and max observed error1.",
+  "scopeLimits": [
+    "These two sizes were tested; no claim of every aspect ratio or platform",
+    "GPU lettering evaluated in macOS Metal screenshots; no separate temporal flicker recording",
+    "Scene/water/animation/gameplay full-route acceptance belongs to host"
+  ]
 }

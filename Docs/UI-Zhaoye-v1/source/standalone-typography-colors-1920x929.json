@@ -1,0 +1,270 @@
+{
+  "version": "1.4",
+  "checkedUtc": "2026-12-04T07:02:09.106Z",
+  "resolution": [
+    1920,
+    929
+  ],
+  "sources": {
+    "Title": {
+      "sha256": "4430e7edc97de3bc04df53efe2192d05a006e80596dd7ae0553024e1e6902cba",
+      "modifiedUtc": "2026-12-04T06:59:43.800Z"
+    },
+    "Pause": {
+      "sha256": "9cb4794111555befdfc0b63333b48f624dd1cab42fda02b11b2f74b7e32c0e5a",
+      "modifiedUtc": "2026-12-04T06:59:48.898Z"
+    },
+    "Defeat": {
+      "sha256": "849b544094097544a86d6430418f88c6436d1e27c6681164812796d17d24a163",
+      "modifiedUtc": "2026-12-04T06:59:57.858Z"
+    },
+    "Victory": {
+      "sha256": "f57363b9bb26bb4c428c915f2e5d019268bb02b5818db236951458a286b84071",
+      "modifiedUtc": "2026-12-04T06:59:55.161Z"
+    }
+  },
+  "expectedPaperSrgb": [
+    238,
+    230,
+    216
+  ],
+  "wrongLinearAsDisplay": [
+    218,
+    202,
+    175
+  ],
+  "method": "Brightest 10% of warm neutral lettering pixels within glyph-only ROIs mapped through the runtime canvas transform; nominal-paper tolerance 10 allows grain and dry-brush coverage. No claim of per-fragment equality or alpha-edge verification.",
+  "regions": [
+    {
+      "screen": "Title",
+      "label": "wordmark",
+      "physicalRect": [
+        279,
+        206,
+        320,
+        165
+      ],
+      "candidatePixels": 12069,
+      "brightestTenPercentPixels": 1207,
+      "coreMean": [
+        235.76,
+        227.8,
+        213.89
+      ],
+      "topColors": [
+        [
+          "234,226,212",
+          510
+        ],
+        [
+          "233,225,211",
+          486
+        ],
+        [
+          "235,227,213",
+          451
+        ],
+        [
+          "230,222,209",
+          445
+        ],
+        [
+          "236,228,214",
+          397
+        ],
+        [
+          "232,224,210",
+          393
+        ]
+      ],
+      "maxChannelErrorToNominalPaper": 2.240000000000009,
+      "maxChannelErrorToWrongLinearDisplay": 38.889999999999986,
+      "pass": true
+    },
+    {
+      "screen": "Title",
+      "label": "selected menu",
+      "physicalRect": [
+        299,
+        511,
+        155,
+        57
+      ],
+      "candidatePixels": 1104,
+      "brightestTenPercentPixels": 111,
+      "coreMean": [
+        236.48,
+        228.5,
+        214.53
+      ],
+      "topColors": [
+        [
+          "236,228,214",
+          75
+        ],
+        [
+          "235,227,213",
+          68
+        ],
+        [
+          "237,229,215",
+          48
+        ],
+        [
+          "234,226,212",
+          47
+        ],
+        [
+          "233,225,211",
+          28
+        ],
+        [
+          "229,221,208",
+          23
+        ]
+      ],
+      "maxChannelErrorToNominalPaper": 1.5200000000000102,
+      "maxChannelErrorToWrongLinearDisplay": 39.53,
+      "pass": true
+    },
+    {
+      "screen": "Pause",
+      "label": "heading",
+      "physicalRect": [
+        258,
+        186,
+        206,
+        103
+      ],
+      "candidatePixels": 4216,
+      "brightestTenPercentPixels": 422,
+      "coreMean": [
+        235.26,
+        227.34,
+        213.54
+      ],
+      "topColors": [
+        [
+          "233,225,211",
+          156
+        ],
+        [
+          "229,221,208",
+          147
+        ],
+        [
+          "234,226,212",
+          146
+        ],
+        [
+          "235,227,213",
+          139
+        ],
+        [
+          "232,224,210",
+          136
+        ],
+        [
+          "230,222,209",
+          134
+        ]
+      ],
+      "maxChannelErrorToNominalPaper": 2.740000000000009,
+      "maxChannelErrorToWrongLinearDisplay": 38.53999999999999,
+      "pass": true
+    },
+    {
+      "screen": "Defeat",
+      "label": "heading",
+      "physicalRect": [
+        779,
+        206,
+        351,
+        103
+      ],
+      "candidatePixels": 7111,
+      "brightestTenPercentPixels": 712,
+      "coreMean": [
+        235.48,
+        227.59,
+        213.73
+      ],
+      "topColors": [
+        [
+          "234,226,212",
+          267
+        ],
+        [
+          "233,225,211",
+          250
+        ],
+        [
+          "230,222,209",
+          246
+        ],
+        [
+          "229,221,208",
+          245
+        ],
+        [
+          "235,227,213",
+          243
+        ],
+        [
+          "231,223,210",
+          243
+        ]
+      ],
+      "maxChannelErrorToNominalPaper": 2.5200000000000102,
+      "maxChannelErrorToWrongLinearDisplay": 38.72999999999999,
+      "pass": true
+    },
+    {
+      "screen": "Victory",
+      "label": "heading",
+      "physicalRect": [
+        779,
+        206,
+        351,
+        103
+      ],
+      "candidatePixels": 6341,
+      "brightestTenPercentPixels": 635,
+      "coreMean": [
+        235.33,
+        227.44,
+        213.63
+      ],
+      "topColors": [
+        [
+          "233,225,211",
+          215
+        ],
+        [
+          "234,226,212",
+          215
+        ],
+        [
+          "232,224,210",
+          203
+        ],
+        [
+          "235,227,213",
+          203
+        ],
+        [
+          "231,223,210",
+          195
+        ],
+        [
+          "229,221,208",
+          190
+        ]
+      ],
+      "maxChannelErrorToNominalPaper": 2.6699999999999875,
+      "maxChannelErrorToWrongLinearDisplay": 38.629999999999995,
+      "pass": true
+    }
+  ],
+  "passed": true
+}

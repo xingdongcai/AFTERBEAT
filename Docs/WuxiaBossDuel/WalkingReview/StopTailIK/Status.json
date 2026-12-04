@@ -1,0 +1,10 @@
+{
+  "accepted": false,
+  "runtimeStopActive": true,
+  "reason": "FootIK mask fix exposes actual Rodin 106 lower body. Initial crossfade still shifts the feet and reversed tail slows then accelerates before rest. Full original forward 106 is a backward brake on this retargeted rig; not suitable for forward walking. Candidate rejected; use original Walking landing phase instead.",
+  "sourceHashes": {
+    "Assets/Wuxia/RodinFighterVisual.cs": "01547226efabc5bf15a23c7f940a964f9de8cf7a6c84250210ae95c85ee9a83f",
+    "Assets/Wuxia/Editor/RodinAnimationSetup.cs": "c90ed01a1baff296b761489645ace57bf7141cfa21b68fe84c9cfa5d5f1563b9",
+    "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/Stop.anim": "e929508f054d720ab73cb57c75517db5ebdf2450dd84eff9c776442e0e5d0b40"
+  }
+}

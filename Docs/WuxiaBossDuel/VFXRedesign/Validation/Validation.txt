@@ -1,5 +1,5 @@
-PASS — 144 assertions
-UTC: 2026-12-03T19:50:13.1208830Z
+PASS — 208 assertions
+UTC: 2026-12-04T06:50:53.5277740Z
 PASS Both actual Rodin Humanoid character visuals are present
 PASS Both actual sword anchors bind to initialized effects
 PASS Hero blade endpoints belong to actual fighter hierarchy
@@ -100,9 +100,13 @@ PASS VFX add no damage or movement colliders
 PASS Dry-court step emits dust without water droplets or ripples
 PASS Preview has no material-error magenta region: Step-Stone.png
 PASS Preview contains visible rendered content: Step-Stone.png
+PASS Preview has no material-error magenta region: Step-Stone-EffectsOnly.png
+PASS Preview contains visible rendered content: Step-Stone-EffectsOnly.png
 PASS Shallow-water step emits water droplets and ripples without dry dust
 PASS Preview has no material-error magenta region: Step-Water.png
 PASS Preview contains visible rendered content: Step-Water.png
+PASS Preview has no material-error magenta region: Step-Water-EffectsOnly.png
+PASS Preview contains visible rendered content: Step-Water-EffectsOnly.png
 PASS Pause fixture has active blade ribbon, water ripple and telegraph
 PASS Zero-delta pause retains active effects and identical sword-ribbon geometry
 PASS Zero-delta pause does not advance ripple growth or telegraph opacity
@@ -126,6 +130,66 @@ PASS Particle system obeys local budget: WaterDroplets
 PASS Particle system obeys local budget: StoneDust
 PASS Particle system obeys local budget: MapleLeaves
 PASS Particle system obeys local budget: InkFragments
+PASS Baked original Clockyard collision prefab is available for surface regression
+PASS Real legacy collision adapter belongs to the isolated VFX scene
+PASS Scoped editor activation selects the isolated legacy adapter
+PASS Entrance queries the actual baked ground height
+PASS Entrance uses the legacy map's water classification
+PASS Entrance has actual warning geometry at world Y=0.028
+PASS Entrance surface projection does not modify authoritative attack origin
+PASS Entrance emits outside the original small court bounds
+PASS Entrance step particles use actual surface height
+PASS Entrance does not emit the opposite surface material
+PASS Entrance has no water ripple
+PASS Upper guard court queries the actual baked ground height
+PASS Upper guard court uses the legacy map's water classification
+PASS Upper guard court has actual warning geometry at world Y=0.388
+PASS Upper guard court surface projection does not modify authoritative attack origin
+PASS Upper guard court emits outside the original small court bounds
+PASS Upper guard court step particles use actual surface height
+PASS Upper guard court does not emit the opposite surface material
+PASS Upper guard court has no water ripple
+PASS Lower dry floor queries the actual baked ground height
+PASS Lower dry floor uses the legacy map's water classification
+PASS Lower dry floor has actual warning geometry at world Y=-3.212
+PASS Lower dry floor surface projection does not modify authoritative attack origin
+PASS Lower dry floor emits outside the original small court bounds
+PASS Lower dry floor step particles use actual surface height
+PASS Lower dry floor does not emit the opposite surface material
+PASS Lower dry floor has no water ripple
+PASS Lower shallow water queries the actual baked ground height
+PASS Lower shallow water uses the legacy map's water classification
+PASS Legacy shallow water retains its authored world surface at -3.237 m
+PASS Lower shallow water has actual warning geometry at world Y=-3.209
+PASS Lower shallow water surface projection does not modify authoritative attack origin
+PASS Lower shallow water emits outside the original small court bounds
+PASS Lower shallow water step particles use actual surface height
+PASS Lower shallow water does not emit the opposite surface material
+PASS Lower shallow water actual water rings sit above their own surface
+PASS Cross-floor warning at upper floor has actual warning geometry at world Y=0.388
+PASS Cross-floor warning at lower floor has actual warning geometry at world Y=-3.212
+PASS Cross-floor warning has nonempty sector geometry
+PASS Cross-floor warning sector geometry is finite
+PASS Cross-floor warning drawn outer edge matches authoritative radius
+PASS Cross-floor warning both drawn side edges match authoritative half-angle
+PASS Lower-floor dodge droplets retain their surface-relative launch height
+PASS Lower-floor dodge actual water rings sit above their own surface
+PASS Supported lower-floor death dust stays relative to its surface, never clamped to zero
+PASS Supported lower-floor death actual water rings sit above their own surface
+PASS Missing-ground fixture has no legacy support collider
+PASS Missing-ground warning preserves supplied negative height has actual warning geometry at world Y=-5.372
+PASS Missing-ground steps and dodges emit no floating dust or water
+PASS Missing-ground death dust retains supplied negative height
+PASS Missing-ground death leaves retain supplied negative height
+PASS Missing-ground death creates no water ripple
+PASS Ambient leaves stay inside legacy BossBounds in world space (2 cm simulation tolerance)
+PASS Cross-scene regression uses an adapter in a different preview scene
+PASS Foreign adapter cannot override original court anti-burial projection has actual warning geometry at world Y=0.028
+PASS Foreign adapter cannot change original court shallow-water classification
+PASS Foreign-adapter original court actual water rings sit above their own surface
+PASS Foreign legacy dry-floor query cannot replace original court water with dust
+PASS Cross-scene checks do not replace the active legacy adapter
+PASS Legacy preview restores the previously active level adapter
 PASS Reset clears ActiveBladeWindowCount
 PASS Reset clears RibbonVertexCount
 PASS Reset clears ActiveParticleCount

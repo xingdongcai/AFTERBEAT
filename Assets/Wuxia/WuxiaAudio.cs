@@ -14,12 +14,20 @@ namespace MidnightMusicRoom
             public float endAt;
             public bool uiPool;
         }
+        sealed class AmbienceVoice
+        {
+            public AudioSource source;
+            public int layer;
+        }
         public WuxiaAudioProfile Profile { get; private set; }
         public bool Paused { get; private set; }
         public WuxiaMusicState MusicState { get; private set; }
+        public bool CombatActive { get; private set; }
+        public bool HasBattleMusic => Profile && Profile.battleMusic;
         public DuelCue LastCue { get; private set; }
         public int PlayedCount { get; private set; }
-        public int MusicSourceCount => music.Length;
+        public int MusicSourceCount => music.Length + alignedMusic.Length;
+        public bool AlignedMusicRunning => alignedPairRunning;
         public int ActiveVoices
         {
             get { int count = 0; foreach (var v in voices) if (v.source.isPlaying) count++; return count; }
@@ -28,10 +36,14 @@ namespace MidnightMusicRoom
         readonly Dictionary<DuelCue, int> lastVariant = new();
         readonly Dictionary<DuelCue, float> lastPlay = new();
         readonly List<Voice> voices = new();
-        readonly List<AudioSource> ambience = new();
+        readonly List<AmbienceVoice> ambience = new();
         readonly AudioSource[] music = new AudioSource[2];
         readonly float[] musicGain = new float[2];
+        readonly AudioSource[] alignedMusic = new AudioSource[2];
+        readonly float[] alignedGain = new float[2];
+        bool alignedMode, alignedPairRunning;
         int currentMusic;
+        float musicFadeSeconds = 1.2f, combatExitRemaining = -1;
         bool initialized, explicitPause, lowHealth;
         float nextHeartbeat, duckUntil, master = 1, effects = 1, score = 1, environment = 1, ui = 1;
 
@@ -49,9 +61,14 @@ namespace MidnightMusicRoom
                 music[i] = Source("Music " + i);
                 music[i].priority = 64;
             }
-            Loop("Water", Profile.waterLoop);
-            Loop("Wind", Profile.windLoop);
-            Loop("Leaves", Profile.leavesLoop);
+            for (int i = 0; i < alignedMusic.Length; i++)
+            {
+                alignedMusic[i] = Source(i == 0 ? "Music Aligned Calm" : "Music Aligned Battle");
+                alignedMusic[i].priority = 32;
+            }
+            Loop("Water", Profile.waterLoop, 0);
+            Loop("Wind", Profile.windLoop, 1);
+            Loop("Leaves", Profile.leavesLoop, 2);
         }
 
         AudioSource Source(string label)
@@ -66,12 +83,12 @@ namespace MidnightMusicRoom
             return source;
         }
 
-        void Loop(string label, AudioClip clip)
+        void Loop(string label, AudioClip clip, int layer)
         {
             if (!clip) return;
             var source = Source(label);
             source.clip = clip; source.loop = true; source.priority = 200;
-            source.Play(); ambience.Add(source);
+            source.Play(); ambience.Add(new AmbienceVoice { source = source, layer = layer });
         }
 
         public bool HasCue(DuelCue id) => bank.TryGetValue(id, out var cue) && cue.clips != null && cue.clips.Length > 0;
@@ -126,19 +143,71 @@ namespace MidnightMusicRoom
         {
             if (!initialized) return;
             MusicState = state;
+            CombatActive = state == WuxiaMusicState.Battle;
+            combatExitRemaining = -1;
+            musicFadeSeconds = Mathf.Max(.05f, state == WuxiaMusicState.Battle ? Profile.combatFadeInSeconds :
+                state == WuxiaMusicState.Exploration ? Profile.combatFadeOutSeconds : Profile.musicFadeSeconds);
             var clip = Profile.Music(state);
-            bool loop = state == WuxiaMusicState.Title || state == WuxiaMusicState.Battle;
-            if (music[currentMusic].clip == clip && (!clip || music[currentMusic].isPlaying))
+            bool loop = state == WuxiaMusicState.Title || state == WuxiaMusicState.Exploration || state == WuxiaMusicState.Battle;
+            alignedMode = (state == WuxiaMusicState.Exploration || state == WuxiaMusicState.Battle) && CanUseAlignedPair();
+            if (alignedMode)
             {
-                music[currentMusic].loop = loop;
+                StartAlignedPair();
+                currentMusic = -1; // Title/result sources fade out independently of the synchronized pair.
                 return;
             }
-            currentMusic = 1 - currentMusic;
+            // Reuse either playing track: reversing a crossfade must not restart or cut that music.
+            for (int i = 0; i < music.Length; i++)
+            {
+                if (music[i].clip != clip || (clip && !music[i].isPlaying)) continue;
+                currentMusic = i;
+                music[i].loop = loop;
+                return;
+            }
+            currentMusic = currentMusic < 0 ? 0 : 1 - currentMusic;
             var source = music[currentMusic];
             source.Stop(); source.clip = clip; source.volume = musicGain[currentMusic] = 0;
             source.loop = loop;
             if (clip) source.Play();
         }
+
+        bool CanUseAlignedPair() => Profile.synchronizeExplorationAndBattle && Profile.explorationMusic && Profile.battleMusic &&
+            Profile.explorationMusic.samples == Profile.battleMusic.samples &&
+            Profile.explorationMusic.frequency == Profile.battleMusic.frequency;
+
+        void StartAlignedPair()
+        {
+            if (alignedPairRunning && alignedMusic[0].clip == Profile.explorationMusic && alignedMusic[1].clip == Profile.battleMusic) return;
+            double start = AudioSettings.dspTime + .15;
+            for (int i = 0; i < alignedMusic.Length; i++)
+            {
+                var source = alignedMusic[i];
+                source.Stop(); source.clip = i == 0 ? Profile.explorationMusic : Profile.battleMusic;
+                source.loop = true; source.pitch = 1; source.timeSamples = 0;
+                source.volume = alignedGain[i] = 0;
+                source.PlayScheduled(start);
+            }
+            alignedPairRunning = true;
+        }
+
+        /// <summary>Call on encounter engagement/disengagement, not individual swings or movement inputs.</summary>
+        public void SetCombatEngaged(bool active)
+        {
+            if (!initialized || (MusicState != WuxiaMusicState.Exploration && MusicState != WuxiaMusicState.Battle)) return;
+            if (active)
+            {
+                combatExitRemaining = -1; CombatActive = true;
+                if (MusicState != WuxiaMusicState.Battle) SetMusic(WuxiaMusicState.Battle);
+            }
+            else if (CombatActive)
+            {
+                CombatActive = false;
+                combatExitRemaining = Mathf.Max(0, Profile.combatExitHoldSeconds);
+            }
+        }
+
+        // Compatibility with the first integration handoff; both entry points share one state machine.
+        public void SetCombatActive(bool active) => SetCombatEngaged(active);
 
         /// <summary>For the future title/pause UI. Sliders use 0..1, with independent buses.</summary>
         public void SetVolumes(float masterVolume, float effectsVolume, float musicVolume, float ambienceVolume, float uiVolume)
@@ -171,18 +240,25 @@ namespace MidnightMusicRoom
         {
             if (!initialized) return;
             ResetDuelEffects();
-            SetPaused(false); SetMusic(WuxiaMusicState.Battle);
+            SetPaused(false); SetMusic(WuxiaMusicState.Exploration);
             Play(restart ? DuelCue.Restart : DuelCue.DuelStart);
         }
 
-        /// <summary>Call before returning to the title. Stops combat tails and heartbeat, without a restart cue.</summary>
+        /// <summary>Stops combat tails and heartbeat while preserving the UI click that triggered the transition.</summary>
         public void ResetDuelEffects()
         {
             foreach (var voice in voices)
             {
+                if (voice.uiPool) continue;
                 voice.source.Stop(); voice.source.volume = 0; voice.cue = null; voice.endAt = 0;
             }
-            lastPlay.Clear(); lastVariant.Clear(); lowHealth = false; nextHeartbeat = 0; duckUntil = 0;
+            foreach (var entry in bank)
+            {
+                if (entry.Value.ui) continue;
+                lastPlay.Remove(entry.Key); lastVariant.Remove(entry.Key);
+            }
+            lowHealth = false; nextHeartbeat = 0; duckUntil = 0;
+            CombatActive = false; combatExitRemaining = -1;
             explicitPause = false; ApplyPause(false);
         }
 
@@ -203,27 +279,56 @@ namespace MidnightMusicRoom
             {
                 Play(DuelCue.LowHealth); nextHeartbeat = Time.unscaledTime + 1.35f;
             }
+            if (combatExitRemaining >= 0 && !Paused)
+            {
+                combatExitRemaining -= dt;
+                if (combatExitRemaining <= 0) SetMusic(WuxiaMusicState.Exploration);
+            }
             for (int i = 0; i < music.Length; i++)
             {
                 float target = i == currentMusic && music[i].clip ? 1 : 0;
-                musicGain[i] = Mathf.MoveTowards(musicGain[i], target, dt / Mathf.Max(.05f, Profile.musicFadeSeconds));
+                musicGain[i] = Mathf.MoveTowards(musicGain[i], target, dt / musicFadeSeconds);
                 if (target == 0 && musicGain[i] == 0) music[i].Stop();
+            }
+            if (alignedPairRunning)
+            {
+                for (int i = 0; i < alignedMusic.Length; i++)
+                {
+                    float target = alignedMode && (MusicState == WuxiaMusicState.Battle ? i == 1 : i == 0) ? 1 : 0;
+                    alignedGain[i] = Mathf.MoveTowards(alignedGain[i], target, dt / musicFadeSeconds);
+                }
+                // A muted partner keeps its playhead advancing. Stop both only after leaving this music family.
+                if (!alignedMode && alignedGain[0] == 0 && alignedGain[1] == 0)
+                {
+                    foreach (var source in alignedMusic) source.Stop();
+                    alignedPairRunning = false;
+                }
             }
             ApplyVolumes(dt);
         }
 
         void ApplyVolumes(float dt, bool immediate = false)
         {
-            float duck = Paused ? .25f : Time.unscaledTime < duckUntil ? .48f : 1;
+            float duck = Paused && MusicState == WuxiaMusicState.Battle ? .25f : Time.unscaledTime < duckUntil ? .48f : 1;
             for (int i = 0; i < music.Length; i++)
             {
                 float target = musicGain[i] * Profile.masterVolume * master * Profile.musicVolume * score * duck;
                 music[i].volume = immediate ? target : Mathf.MoveTowards(music[i].volume, target, dt * 2);
             }
-            foreach (var source in ambience)
+            for (int i = 0; i < alignedMusic.Length; i++)
             {
-                float target = Profile.masterVolume * master * Profile.ambienceVolume * environment * (Paused ? .3f : 1);
-                source.volume = immediate ? target : Mathf.MoveTowards(source.volume, target, dt);
+                float gain = Mathf.Sin(alignedGain[i] * Mathf.PI * .5f);
+                float target = gain * Profile.masterVolume * master * Profile.musicVolume * score * duck;
+                alignedMusic[i].volume = immediate ? target : Mathf.MoveTowards(alignedMusic[i].volume, target, dt * 2);
+            }
+            bool menu = MusicState == WuxiaMusicState.Title || MusicState == WuxiaMusicState.Victory || MusicState == WuxiaMusicState.Defeat;
+            float ambienceContext = menu ? Profile.menuAmbienceMultiplier : Paused ? .25f :
+                MusicState == WuxiaMusicState.Battle ? Profile.combatAmbienceMultiplier : 1;
+            foreach (var voice in ambience)
+            {
+                float layer = voice.layer == 0 ? Profile.waterVolume : voice.layer == 1 ? Profile.windVolume : Profile.leavesVolume;
+                float target = Profile.masterVolume * master * Profile.ambienceVolume * environment * layer * ambienceContext;
+                voice.source.volume = immediate ? target : Mathf.Lerp(voice.source.volume, target, 1 - Mathf.Exp(-dt * 6));
             }
             foreach (var voice in voices) voice.source.volume = voice.cue == null ? 0 : CueVolume(voice.cue);
         }
@@ -231,6 +336,7 @@ namespace MidnightMusicRoom
         void OnDisable()
         {
             foreach (var source in GetComponentsInChildren<AudioSource>()) source.Stop();
+            alignedMode = alignedPairRunning = false;
         }
     }
 }
