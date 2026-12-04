@@ -1,4 +1,4 @@
-PASS 93 checks
+PASS 102 checks
 actors and follow camera exist
 duel scene has independent combat rules and no legacy rhythm controller
 independent music slots and audio profile exist (empty music clips allowed)
@@ -82,14 +82,23 @@ R input preserves return-title confirmation opened from Victory
 R input restarts from Defeat
 R input preserves return-title confirmation opened from Defeat
 HUD binding hints include actual alternate controls
-original Rodin stop layer activates after releasing movement
-release movement remains within 30 centimetres
-movement settles within 0.31 seconds without continued drift
-light attack immediately overrides the stop layer
-heavy attack immediately overrides the stop layer
-dodge immediately overrides the stop layer
-guard immediately overrides the stop layer
-confirmed incoming hit clears the stop layer
-death pose overrides the stop layer
-restart clears the stop layer and restores health
+run hint resolves the actual Ctrl binding without replacing guard
+Hero loads its same-model Generic animation set including native walk and run
+Hero live renderer uses the original Generic rig instead of Humanoid locomotion
+Hero keeps Rodin in-place hip curves and uses controller displacement
+Hero keeps complete native clip duration human_000093
+Hero keeps complete native clip duration human_000089
+Hero keeps complete native clip duration human_000067
+Boss loads its same-model Generic animation set including native walk and run
+Boss live renderer uses the original Generic rig instead of Humanoid locomotion
+Boss keeps Rodin in-place hip curves and uses controller displacement
+Boss keeps complete native clip duration human_000093
+Boss keeps complete native clip duration human_000089
+Boss keeps complete native clip duration human_000067
+native walk advances the real controller in the requested direction
+released movement blends to native idle and stops without continued drift
+native running advances faster than walking through the real controller
+light attack interrupts native locomotion immediately
+dodge interrupts native locomotion immediately
+guard interrupts native locomotion immediately
 Combat was replayed through the normal substepped simulation at 30, 60 and 144 FPS.

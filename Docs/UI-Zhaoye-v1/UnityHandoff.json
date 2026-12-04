@@ -1,5 +1,5 @@
 {
-  "status": "V1.4 FINAL UI PASS:1600x900 and1920x929; source/resources frozen, host owns final commit",
+  "status": "V1.4 visual design preserved; Ctrl Run addendum FINAL PASS in latest1600x900 Controls/Exploration, source frozen for host commit",
   "owner": "设计游戏 UI 与世界观",
   "gameTitle": "照夜",
   "chapter": "序章 · 水庭问剑",
@@ -80,7 +80,8 @@
     "inputHintsV12": "Superseded visually by V1.3; keyboard behavior retained.",
     "inputHintsV13": "PASS: 11 preview screens + specification board, keyboard flows, all keycap typeface/height/bounds checks; isolated C# compile 0 errors/warnings. Awaiting V1.3 standalone captures.",
     "displayFont": "PASS: 270 Chinese UI glyphs covered; unsupported decorative symbols explicitly fall back to Noto Sans SC. Preview re-exported with new typeface, isolated C# compile PASS.",
-    "typographyV14": "PASS: dynamic ink lettering color agrees with paper wordmark at both resolutions; no clipped final glyphs, controls remain clear; current captures and hashes in source/standalone-ui-review.json"
+    "typographyV14": "PASS: dynamic ink lettering color agrees with paper wordmark at both resolutions; no clipped final glyphs, controls remain clear; current captures and hashes in source/standalone-ui-review.json",
+    "runBindingAddendum": "PASS current1600x900 Ctrl guide/HUD, no overlap/clipping, L/leftShift guard unchanged; reviewed only Controls/Exploration; no new non16:9 run-addendum validation claimed."
   },
   "volumes": {
     "type": "WuxiaUiVolumes",
@@ -95,6 +96,7 @@
   },
   "bindingActionIds": [
     "move",
+    "run",
     "light",
     "heavy",
     "guard",
@@ -202,5 +204,29 @@
       "source/standalone-color-check.json",
       "source/standalone-color-check-1920x929.json"
     ]
+  },
+  "runBindingAddendum": {
+    "actionId": "run",
+    "controllerAction": "WuxiaInput.Run",
+    "defaultInput": "<Keyboard>/leftCtrl",
+    "defaultHint": "Ctrl",
+    "semantics": "WASD walks; hold Ctrl while moving to run; L/leftShift still guard",
+    "coverage": [
+      "Controls first row",
+      "Playing lower-left HUD"
+    ],
+    "visualVersion": "1.4 unchanged fonts/colors/shaders/assets",
+    "sourceFrozen": true,
+    "runtimeFiles": [
+      "Assets/Wuxia/WuxiaGameUi.cs"
+    ],
+    "documents": [
+      "按键提示UI规范.md",
+      "字体与水墨Shader规范.md",
+      "README.md"
+    ],
+    "report": "source/run-binding-verification.json",
+    "hostAction": "UI addendum complete. Keep runtime/resources frozen; include updated verification and handoff in unified archive/commit.",
+    "runtimeValidation": "PASS latest standalone1600x900 Controls and Exploration; source/run-binding-verification.json records fresh screenshot hashes matching host SHA256.json"
   }
 }

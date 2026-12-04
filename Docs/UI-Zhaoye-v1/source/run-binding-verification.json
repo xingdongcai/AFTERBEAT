@@ -1,0 +1,95 @@
+{
+  "uiVisualVersion": "1.4",
+  "revision": "run-binding-addendum",
+  "checkedUtc": "2026-12-04T12:41:04.991736+00:00",
+  "sourceFrozen": true,
+  "runtimeSourceSha256": "43b0760299b9d1d0b27e91307161533a88273fdcd2a68732ddf84b6f75925dc5",
+  "inputSourceObserved": {
+    "path": "Assets/Wuxia/WuxiaInput.cs",
+    "controllerAction": "Run",
+    "pathBinding": "<Keyboard>/leftCtrl",
+    "hint": "Ctrl",
+    "lookup": "case-insensitive so readBinding(\"run\") matches Run"
+  },
+  "bindingBehavior": "WASD walks; hold Ctrl and move to run; L/leftShift remain guard",
+  "coverage": [
+    "Controls movement row uses canonical Key for Ctrl",
+    "Playing left-bottom uses canonical Key for Ctrl"
+  ],
+  "unchanged": [
+    "V1.4 fonts",
+    "colors",
+    "ink selection assets",
+    "image shader",
+    "ink text shader",
+    "four existing combat action bindings"
+  ],
+  "isolatedCSharpCompile": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "preview": {
+    "passed": true,
+    "report": "preview-verification.json",
+    "screens": 11,
+    "visuallyInspected": [
+      "Controls",
+      "Combat"
+    ],
+    "checks": "Navigation; all visible keycaps use NotoUI, allowed40/52height and fit screen bounds"
+  },
+  "runtimeValidation": "PASS: latest standalone1600x900 Controls and Exploration show canonical Ctrl keycaps and complete run labels without overlap or clipping; current source SHA matches frozen addendum.",
+  "levelCopy": "Current host build uses continuous flat CC0 painted soil. UI contains no bridge-gap or stair traversal instruction; route objective is host-provided. Original concept preview background is not runtime geometry.",
+  "standalone": {
+    "passed": true,
+    "captureRevision": "flat-soil-corrected-facing-rodin-native-inplace",
+    "hostHashManifest": "Docs/WuxiaBossDuel/ReleaseScreens/SHA256.json",
+    "hostHashManifestSha256": "51e78e9f97f11e323281e7ebe2a067705993a472ea143bd5cb4e392079f4df54",
+    "captures": {
+      "Controls": {
+        "path": "Docs/WuxiaBossDuel/ReleaseScreens/Controls.png",
+        "sha256": "712e91a9406463b9dd2cf81b0d88e17a4652f6059e2a756c63b8d21fb1e146f6",
+        "matchesHostHashManifest": true,
+        "resolution": [
+          1600,
+          900
+        ],
+        "modifiedUtc": "2026-12-04T12:38:55.214643+00:00"
+      },
+      "Exploration": {
+        "path": "Docs/WuxiaBossDuel/ReleaseScreens/Exploration.png",
+        "sha256": "e4a6dc0dc6fd8d8da4632c4bf3485abb336d2adc7a996ee5d54101318204d8e9",
+        "matchesHostHashManifest": true,
+        "resolution": [
+          1600,
+          900
+        ],
+        "modifiedUtc": "2026-12-04T12:38:50.657784+00:00"
+      }
+    },
+    "checks": {
+      "Controls": [
+        "行走 / 跑步 heading and 默认走路 description visible",
+        "Ctrl uses existing keycap; 按住并移动，即可跑步。 complete",
+        "Ctrl hint remains inside first row and above divider; no overlap",
+        "L / 左 Shift remains the guard binding"
+      ],
+      "Exploration": [
+        "Left-bottom Ctrl keycap and 按住并移动跑步 fully visible",
+        "Hint below current objective with clear gap and bottom margin",
+        "Run hint does not overlap four combat action prompts",
+        "Guard keycap still L / 左 Shift"
+      ]
+    },
+    "keycapDesignSize": [
+      84,
+      40
+    ],
+    "keycapScreenSize": [
+      70,
+      33.3333333333
+    ],
+    "scope": "UI display only at1600x900 on these two current screenshots. Actual run motion/input behavior is host-owned; no new run-addendum1920x929 capture claimed."
+  }
+}

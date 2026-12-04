@@ -1,0 +1,3 @@
+Flat outdoor adaptation: one continuous Y=0 stone-textured ground; original route XZ; sparse Rodin props; no raised terrain, steps, water, wall or ceiling.
+Renderers: 67
+Physical colliders: 1

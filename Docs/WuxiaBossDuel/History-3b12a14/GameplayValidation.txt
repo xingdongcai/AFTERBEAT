@@ -1,0 +1,95 @@
+PASS 93 checks
+actors and follow camera exist
+duel scene has independent combat rules and no legacy rhythm controller
+independent music slots and audio profile exist (empty music clips allowed)
+boss starts with 36 health
+independent Rodin prefab loads: Hero
+independent Rodin prefab loads: Boss
+independent Rodin prefab loads: Sword
+independent Rodin prefab loads: Maple
+independent Rodin prefab loads: Lantern
+independent Rodin prefab loads: Flag
+independent Rodin prefab loads: Rocks
+independent Rodin prefab loads: RocksWide
+independent Rodin prefab loads: RocksTall
+independent Rodin prefab loads: Steps
+all court and fighter materials use supported shaders
+six palace lanterns have actual point lights
+irregular shallow-water edge distinguishes dry slab from water
+title screen prevents combat advancement
+new duel remains in exploration with the distant boss waiting harmlessly
+walking into encounter range starts battle music and boss pursuit
+returning to distant spawn keeps the encounter and battle music locked
+restart clears the encounter lock and restores exploration
+light attack duration at 30 FPS
+one light contact at 30 FPS
+attack recovery cannot repeat damage at 30 FPS
+heavy attack duration at 30 FPS
+one heavy contact at 30 FPS
+light attack duration at 60 FPS
+one light contact at 60 FPS
+attack recovery cannot repeat damage at 60 FPS
+heavy attack duration at 60 FPS
+one heavy contact at 60 FPS
+light attack duration at 144 FPS
+one light contact at 144 FPS
+attack recovery cannot repeat damage at 144 FPS
+heavy attack duration at 144 FPS
+one heavy contact at 144 FPS
+three light attacks produce one stronger finisher
+idle gap resets light combo
+dodge 0.008s contact boundary at 30 FPS
+dodge 0.060s contact boundary at 30 FPS
+dodge 0.320s contact boundary at 30 FPS
+dodge 0.008s contact boundary at 60 FPS
+dodge 0.060s contact boundary at 60 FPS
+dodge 0.320s contact boundary at 60 FPS
+dodge 0.008s contact boundary at 144 FPS
+dodge 0.060s contact boundary at 144 FPS
+dodge 0.320s contact boundary at 144 FPS
+dodge moves the physical root
+dodge cannot repeat inside 0.65 second cooldown
+dodge becomes available after cooldown
+fresh guard parries and extends boss recovery
+held guard blocks ordinary slash
+guard cannot block a hit from behind
+charged heavy slash breaks guard for four damage
+boss begins move 1
+boss move 1 has a recovery window
+boss begins move 2
+boss move 2 has a recovery window
+boss begins move 3
+boss move 3 has a recovery window
+boss cycles all three moves
+damage, flinch, interruption and move timing are beat-independent at 60 BPM / phase 0.02
+damage, flinch, interruption and move timing are beat-independent at 60 BPM / phase 0.5
+damage, flinch, interruption and move timing are beat-independent at 137 BPM / phase 0.3
+damage, flinch, interruption and move timing are beat-independent at 240 BPM / phase 0.75
+pause freezes actors and combat timers
+resume transition frame rejects gameplay input
+resume continues the existing action
+twelve heavy hits can win the duel
+victory stops further combat damage
+five normal boss contacts defeat the player
+dead player cannot attack
+restart restores health, timers, and combo
+return to title clears active combat and blocks input
+title Start callback begins a fresh full-health duel
+R input restarts during active gameplay
+R input cannot bypass the resume transition frame
+R input restarts from Victory
+R input preserves return-title confirmation opened from Victory
+R input restarts from Defeat
+R input preserves return-title confirmation opened from Defeat
+HUD binding hints include actual alternate controls
+original Rodin stop layer activates after releasing movement
+release movement remains within 30 centimetres
+movement settles within 0.31 seconds without continued drift
+light attack immediately overrides the stop layer
+heavy attack immediately overrides the stop layer
+dodge immediately overrides the stop layer
+guard immediately overrides the stop layer
+confirmed incoming hit clears the stop layer
+death pose overrides the stop layer
+restart clears the stop layer and restores health
+Combat was replayed through the normal substepped simulation at 30, 60 and 144 FPS.

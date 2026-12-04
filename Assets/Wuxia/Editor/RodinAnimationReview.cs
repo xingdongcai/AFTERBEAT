@@ -44,8 +44,9 @@ namespace MidnightMusicRoom.EditorTools
                 skin.forceMatrixRecalculationPerRender = true;
             var grip = (Transform)type.GetProperty("SwordGrip", Internal).GetValue(visual);
             var animator = actor.GetComponentInChildren<Animator>();
-            var hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
-            var elbow = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
+            Transform Bone(HumanBodyBones bone) => (Transform)type.GetMethod("Bone", Internal).Invoke(visual,new object[]{bone});
+            var hand = Bone(HumanBodyBones.RightHand);
+            var elbow = Bone(HumanBodyBones.RightLowerArm);
             var cameraObject = new GameObject("Candidate camera");
             SceneManager.MoveGameObjectToScene(cameraObject, scene);
             var camera = cameraObject.AddComponent<Camera>();
@@ -69,17 +70,14 @@ namespace MidnightMusicRoom.EditorTools
             var csv = new StringBuilder("clip,phase,tip_x,tip_y,tip_z,sole_y,hand_x,hand_y,hand_z,elbow_x,elbow_y,elbow_z\n");
             try
             {
-                var candidates = bossSlam ? new[] { (Advanced, "Armature|Sword_Regular_C") } : new[] {
-                    (Standard, "Armature|Idle_Loop"), (Standard, "Armature|Sword_Idle"),
-                    (Combat, "Melee_2H_Idle"), (Combat, "Melee_Unarmed_Idle"),
-                    (Combat, "Melee_1H_Attack_Chop"), (Combat, "Melee_1H_Attack_Slice_Diagonal"),
-                    (Combat, "Melee_1H_Attack_Slice_Horizontal"), (Combat, "Melee_1H_Attack_Stab"),
-                    (Advanced, "Armature|Sword_Regular_A"), (Advanced, "Armature|Sword_Block") };
+                string nativeFolder="Assets/Wuxia/Resources/Wuxia/Rodin/"+role+"/NativeAnimations/";
+                var candidates=(bossSlam?new[]{"BossSlam"}:new[]{"Idle","Walk","Run","Light","Heavy","Thrust","Guard","Parry","Dodge","Hurt","Death"})
+                    .Select(name=>(nativeFolder+name+".anim",name)).ToArray();
                 foreach (var candidate in candidates)
                 {
-                    var source = AssetDatabase.LoadAllAssetsAtPath(candidate.Item1).OfType<AnimationClip>().First(c => c.name == candidate.Item2);
+                    var source = AssetDatabase.LoadAssetAtPath<AnimationClip>(candidate.Item1);
+                    if(!source || source.isHumanMotion) throw new InvalidOperationException("Missing native Generic review source "+candidate.Item1);
                     var copy = Object.Instantiate(source);
-                    if (candidate.Item1 != Combat) RodinAnimationSetup.RotateRootForward(copy);
                     type.GetMethod("SetReviewClip", Internal).Invoke(visual, new[] { action, copy });
                     string name = candidate.Item2.Replace("Armature|", "");
                     var skins = actor.GetComponentsInChildren<SkinnedMeshRenderer>();

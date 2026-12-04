@@ -16,7 +16,7 @@ namespace MidnightMusicRoom.EditorTools
     public static class RodinWalkReview
     {
         const BindingFlags Internal = BindingFlags.Instance | BindingFlags.NonPublic;
-        [MenuItem("AFTERBEAT/Inspect Rodin Stop Alignment")]
+        // Historical rejected Humanoid/Stop experiment; no public menu.
         public static void InspectStopAlignment()
         {
             string folder = Path.GetFullPath("Docs/WuxiaBossDuel/WalkingReview");
@@ -67,7 +67,7 @@ namespace MidnightMusicRoom.EditorTools
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        [MenuItem("AFTERBEAT/Inspect Rodin Walking Stride")]
+        // Historical rejected Humanoid/Stop experiment; no public menu.
         public static void Inspect()
         {
             string folder = Path.GetFullPath("Docs/WuxiaBossDuel/WalkingReview");

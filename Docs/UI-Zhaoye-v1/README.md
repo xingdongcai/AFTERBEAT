@@ -27,7 +27,7 @@
 
 标题还提供江湖旧事与退出游戏。退出有确认；Editor 中停止 Play，独立构建调用 Application.Quit。结果页提供重新挑战和返回标题。音量页立即更新总音量、音乐、战斗、环境与界面音量。
 
-所有 Unity 按键提示通过主控制器 readBinding 回调获取。默认映射由主对话维护：WASD 移动、J/左键轻斩、K/右键重斩、L/左 Shift 格挡、Space 闪避、Esc 暂停、R 再战。平面稿反映这组默认绑定。手柄接入后，显示回调提供的相应文字。
+所有 Unity 按键提示通过主控制器 readBinding 回调获取。默认映射由主对话维护：WASD 默认行走、按住 Ctrl＋WASD 跑步、J/左键轻斩、K/右键重斩、L/左 Shift 格挡、Space 闪避、Esc 暂停、R 再战。平面稿反映这组默认绑定。手柄接入后，显示回调提供的相应文字。
 
 ## Unity 文件
 
@@ -70,3 +70,7 @@ Linear 项目中，图片仅在 Repaint 事件通过 Graphics.DrawTexture 与 Zh
 ## 最终 UI 验收
 
 V1.4 已通过1600×900和1920×929实机检查：动态书法字的纸白、缩放与末字正确，统一键帽和全屏遮罩完整。最新截图哈希、颜色结果和范围说明见 `source/standalone-ui-review.json` 与 `source/standalone-non16x9-review.json`。源码/资源冻结，由主对话统一提交。
+
+## 连续平地关卡与跑步提示增补
+
+当前玩法为连续普通石地平面，保留原路线、四次遭遇和两处歇脚检查点；操作文案不再要求跨桥缝或上下台阶。WASD 默认走路，按住 Ctrl 并移动跑步；Ctrl 通过 `readBinding("run")` 获取。L / 左 Shift 仍然是格挡。指南与战斗 HUD 使用已有统一键帽显示跑步，V1.4 字号、颜色、水墨选中和 Shader 不变。

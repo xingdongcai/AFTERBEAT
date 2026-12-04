@@ -146,7 +146,7 @@ namespace MidnightMusicRoom.EditorTools
                     result = error == null ? "PASS" : "FAIL", utc = DateTime.UtcNow.ToString("O"), error = error,
                     note = fullCombat
                         ? "Four real encounters and the complete original route use only StartNewLevel once and legal movement/light/heavy/guard/dodge inputs through AdvanceCombat at 120 Hz. This run never calls a defeat handler, writes health/progress, teleports waypoints, or retries after defeat. Checkpoint healing is the normal game's own behavior. Combat event records show observed damage and defenses."
-                        : "Enemy defeats are explicit progression fixtures, not proof of winning combat. The recorded spawn-to-exit route uses the formal player's AdvanceCombat and CharacterController at 120 Hz, including actual dodge input. No route waypoint teleport is used. Door collision probes and checkpoint fixtures are separate tests.",
+                        : "Enemy defeats are explicit progression fixtures, not proof of winning combat. The recorded spawn-to-exit route uses the formal player's AdvanceCombat and CharacterController at 120 Hz, with continuous walking across the former bridge and stair locations. No route waypoint teleport is used. Door collision probes and checkpoint fixtures are separate tests.",
                     passed = passed.ToArray(), realSimulationSteps = routeSteps, simulatedSeconds = simulated,
                     route = route.ToArray(), bridgeCrossings = crossings.ToArray(), battles = battles.ToArray(), checkpointVisits = checkpointVisits.ToArray(),
                     remainingPlayerHealth = game ? game.PlayerHealth : 0, finalPlayerPosition = hero ? hero.transform.position : Vector3.zero
@@ -184,15 +184,15 @@ namespace MidnightMusicRoom.EditorTools
             Require(!behaviours.Where(b => b).SelectMany(b => b.GetType().GetFields(Instance))
                 .Any(f => f.FieldType.Name == "BeatClock"), "live MonoBehaviours own no BeatClock field");
             Require(level.sourceLayoutGuid == "f3e23c38aec7642f9ba912dcc241c26b", "baked source is the scene's actual BC1RearLevel asset");
-            Require(level.transform.Find("LegacyPhysics") && level.groundColliders.Length > 10 && level.groundColliders.All(c => c && c.enabled && !c.isTrigger),
-                "baked support surfaces are enabled physical colliders");
+            Require(level.transform.Find("LegacyPhysics") && level.flatOutdoor && level.groundColliders.Length == 1 && level.groundColliders.All(c => c && c.enabled && !c.isTrigger),
+                "one continuous flat ground collider is enabled");
             Require(level.gates.Length == 3 && level.gates.All(g => g.root && g.blockers.Length > 0 && g.blockers.All(c => c && !c.isTrigger)),
                 "three separately controlled gates retain real blockers");
             Require(Vector3.Distance(level.Spawn, P(0, 0, -10.6f)) < .001f &&
-                Vector3.Distance(level.FirstCheckpoint, P(0, .36f, 14.6f)) < .001f &&
-                Vector3.Distance(level.UpperCheckpoint, P(35.7f, .36f, 53.4f)) < .001f &&
-                Vector3.Distance(level.BossSpawn, P(55.2f, -3.24f, 53.4f)) < .001f &&
-                Vector3.Distance(level.Exit, P(58.8f, -3.24f, 63.376f)) < .001f, "spawn, two checkpoints, boss and exit retain their original world coordinates");
+                Vector3.Distance(level.FirstCheckpoint, P(0, 0, 14.6f)) < .001f &&
+                Vector3.Distance(level.UpperCheckpoint, P(35.7f, 0, 53.4f)) < .001f &&
+                Vector3.Distance(level.BossSpawn, P(55.2f, 0, 53.4f)) < .001f &&
+                Vector3.Distance(level.Exit, P(58.8f, 0, 63.376f)) < .001f, "spawn, two checkpoints, boss and exit retain original XZ on Y=0");
         }
 
         static void Ground(float x, float y, float z, string label)
@@ -203,35 +203,36 @@ namespace MidnightMusicRoom.EditorTools
         }
         static void InspectGeometry()
         {
-            Ground(0, 0, -10.6f, "original entrance courtyard");
+            Ground(0, 0, -10.6f, "entrance courtyard");
             Ground(-7.9f, 0, -17.4f, "courtyard south-west extent");
             Ground(7.9f, 0, 10.5f, "courtyard north-east extent");
-            Ground(0, .36f, 14.6f, "first checkpoint landing");
-            Ground(0, .36f, 30, "expanded north corridor");
-            Ground(0, .36f, 47.4f, "D north turn around opaque partition");
+            Ground(0, 0, 14.6f, "first checkpoint");
+            Ground(0, 0, 30, "north path");
+            Ground(0, 0, 47.4f, "north path turn");
             float[] x = { 8.4f, 10.8f, 13.2f, 15.6f, 18, 20.4f, 22.8f, 25.2f, 27.6f };
-            float[] y = { .36f, .36f, .51f, .66f, .66f, .66f, .51f, .36f, .36f };
-            Require(level.bridgeSupports.Length == 9, "all nine bridge and arena support markers were baked");
+            Require(level.bridgeSupports.Length == 9, "nine original route markers remain on flat ground");
             for (int i = 0; i < x.Length; i++)
             {
-                Require(Vector3.Distance(level.bridgeSupports[i], new Vector3(x[i], y[i], 47.4f)) < .005f, "bridge support " + i + " preserves the original static coordinates");
-                Ground(x[i], y[i], 47.4f, "bridge support " + i);
+                Require(Vector3.Distance(level.bridgeSupports[i], new Vector3(x[i], 0, 47.4f)) < .005f,
+                    "route marker " + i + " retains XZ with zero elevation");
+                Ground(x[i], 0, 47.4f, "former platform " + i);
             }
             foreach (float gapX in new[] { 9.45f, 12, 14.4f, 16.65f, 19.35f, 21.6f, 24, 26.25f })
-                Require(!level.TryGroundHeight(P(gapX, .66f, 47.4f), out _), "physical bridge gap is unfilled at x=" + gapX.ToString("F2"));
-            Ground(35.3f, .36f, 54.6f, "9.6 metre arena far corner");
-            Ground(36.3f, .36f, 53.4f, "R2 neck connecting arena and stairs");
+                Ground(gapX, 0, 47.4f, "filled former gap");
             for (int step = 0; step < 32; step++)
-            {
-                var p = P(36.75f + .3f * step, .36f - .1125f * (step + 1), 53.4f);
-                if (!level.TryGroundHeight(p, out float actual) || Mathf.Abs(actual - p.y) > .015f)
-                    throw new InvalidOperationException("Original stair tread " + (step + 1) + " missing/wrong height at " + p);
-            }
-            Require(true, "all 32 actual stair treads preserve 0.30m depth and 0.1125m descending rise");
-            Ground(47.2f, -3.24f, 53.4f, "lower stair landing");
-            Ground(49.2f, -3.24f, 44.1f, "expanded lower hall south-west extent");
-            Ground(75.8f, -3.24f, 62.5f, "expanded lower hall north-east extent");
-            Ground(58.8f, -3.24f, 63.7f, "original exit landing beyond the final gate");
+                Ground(36.75f + .3f * step, 0, 53.4f, "flattened former stair " + step);
+            Ground(47.2f, 0, 53.4f, "final courtyard approach");
+            Ground(49.2f, 0, 44.1f, "final courtyard south-west extent");
+            Ground(75.8f, 0, 62.5f, "final courtyard north-east extent");
+            Ground(58.8f, 0, 63.7f, "exit beyond final gate");
+            Require(level.terrainMeshes.Length == 1 && level.terrainMeshes.All(t => t.mesh &&
+                t.mesh.vertices.All(v => Mathf.Abs(t.root.TransformPoint(v).y - level.transform.position.y) < .001f)),
+                "all rendered ground vertices share one plane; no platform sides or vertical risers remain");
+            Require(!level.IsWaterAt(level.Spawn) && !level.IsWaterAt(level.BossSpawn) &&
+                !level.GetComponentsInChildren<ReflectionProbe>(true).Any(),
+                "flat outdoor map is dry ground without water reflection probes");
+            Require(level.terrainMeshes[0].root.GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap"),
+                "continuous ground uses the existing CC0 handpainted soil texture");
         }
 
         static void Gates(bool first, bool second, bool third, string label)
@@ -272,7 +273,7 @@ namespace MidnightMusicRoom.EditorTools
                 "R1 retry heals the player, preserves first defeat and resumes the guard encounter at R1");
             DefeatFixture();
             Require(game.LevelProgress == 2 && game.BossMaximumHealth == 18, "first guard defeat selects the 18 HP second guard");
-            Gates(true, false, false, "one surviving guard keeps the lower-hall gate closed");
+            Gates(true, false, false, "one surviving guard keeps the final courtyard gate closed");
             DefeatFixture();
             Require(game.LevelProgress == 3 && game.BossMaximumHealth == 36, "both guards defeated selects the 36 HP boss");
             Gates(true, true, false, "both guards defeated opens gate two while the exit stays closed"); ProbeGate(1, true); ProbeGate(2, false);
@@ -288,7 +289,7 @@ namespace MidnightMusicRoom.EditorTools
             var body = node.AddComponent<CharacterController>();
             body.height = hero.height; body.radius = hero.radius; body.center = hero.center;
             body.skinWidth = hero.skinWidth; body.stepOffset = hero.stepOffset; body.slopeLimit = hero.slopeLimit; body.minMoveDistance = 0;
-            Vector3 start = index == 0 ? P(0, 0, 11.15f) : index == 1 ? P(47.4f, -3.24f, 53.4f) : P(58.8f, -3.24f, 62.3f);
+            Vector3 start = index == 0 ? P(0, 0, 11.15f) : index == 1 ? P(47.4f, 0, 53.4f) : P(58.8f, 0, 62.3f);
             Vector3 direction = index == 1 ? level.transform.right : level.transform.forward;
             float plane = index == 0 ? 12.15f : index == 1 ? 48.6f : 63.256f;
             body.enabled = false; node.transform.position = start; body.enabled = true; Physics.SyncTransforms();
@@ -374,28 +375,17 @@ namespace MidnightMusicRoom.EditorTools
             throw new InvalidOperationException(label + " unreachable by real movement; current=" + Local(hero.transform.position) + ", target=" + Local(target));
         }
 
-        static void DodgeAcross(int destination, float sourceRight, float sourceHeight, float gap, float targetMin, float targetMax, float targetHeight)
+        static void WalkFormerBridge()
         {
-            WalkTo(P(sourceRight - .33f, sourceHeight, 47.4f), "bridge launch " + destination);
-            while ((float)Field("dodgeCooldown") > 0) Step(Vector3.zero);
-            var crossing = new Crossing { destination = destination, gapMetres = gap, from = hero.transform.position,
-                minimumFeetY = hero.transform.position.y, maximumFeetY = hero.transform.position.y };
-            Step(level.transform.right, true);
-            Require((float)Field("dodgeTime") > 0, "bridge crossing " + destination + " uses the actual dodge input/state");
-            for (int frame = 0; frame < 120; frame++)
+            foreach (float x in new[] { 9.45f, 12, 14.4f, 16.65f, 19.35f, 21.6f, 24, 26.25f })
             {
-                if (!hero.isGrounded) crossing.airborneFrames++;
-                crossing.minimumFeetY = Mathf.Min(crossing.minimumFeetY, hero.transform.position.y);
-                crossing.maximumFeetY = Mathf.Max(crossing.maximumFeetY, hero.transform.position.y);
-                if ((float)Field("dodgeTime") <= 0 && hero.isGrounded) break;
-                Step(Vector3.zero);
+                Vector3 from = hero.transform.position;
+                WalkTo(P(x, 0, 47.4f), "continuous earth path x=" + x);
+                Require(Mathf.Abs(Local(hero.transform.position).y) < .08f && (float)Field("dodgeTime") <= 0,
+                    "former bridge gap crosses on Y=0 without dodging or jumping at x=" + x);
+                crossings.Add(new Crossing { destination = crossings.Count + 1, from = from, to = hero.transform.position,
+                    gapMetres = 0, minimumFeetY = hero.transform.position.y, maximumFeetY = hero.transform.position.y });
             }
-            crossing.to = hero.transform.position; crossings.Add(crossing); Record("bridge landing " + destination);
-            Vector3 p = Local(hero.transform.position);
-            Require(p.x > targetMin + .1f && p.x < targetMax && Mathf.Abs(p.y - targetHeight) < .16f && hero.isGrounded,
-                "bridge crossing " + destination + " lands on the actual next collider across " + gap.ToString("F1") + "m gap");
-            if (destination == 1) Require(crossing.airborneFrames > 0 && crossing.minimumFeetY < crossing.from.y - .001f,
-                "first 0.9m gap has a real unsupported gravity phase before landing");
         }
 
         static void TraverseWholeLevel()
@@ -407,31 +397,24 @@ namespace MidnightMusicRoom.EditorTools
                 "traversal fixture opens the route without moving the player away from original spawn");
             simulated = nextSample = 0; routeSteps = 0; route.Clear(); crossings.Clear(); Record("original spawn");
             WalkTo(P(0, 0, 10.5f), "original courtyard north approach");
-            WalkTo(level.FirstCheckpoint, "gate one and original entrance ramp to R1");
+            WalkTo(level.FirstCheckpoint, "gate one and flat path to R1");
             Require(game.LevelCheckpoint == 1, "continuous traversal activates R1");
-            WalkTo(P(0, .36f, 40), "expanded north cloister");
-            WalkTo(P(0, .36f, 47.4f), "D turn north of original reveal partition");
-            DodgeAcross(1, 9, .36f, .9f, 9.9f, 11.7f, .36f);
-            DodgeAcross(2, 11.7f, .36f, .6f, 12.3f, 14.1f, .51f);
-            DodgeAcross(3, 14.1f, .51f, .6f, 14.7f, 16.5f, .66f);
-            DodgeAcross(4, 16.5f, .66f, .3f, 16.8f, 19.2f, .66f);
-            DodgeAcross(5, 19.2f, .66f, .3f, 19.5f, 21.3f, .66f);
-            DodgeAcross(6, 21.3f, .66f, .6f, 21.9f, 23.7f, .51f);
-            DodgeAcross(7, 23.7f, .51f, .6f, 24.3f, 26.1f, .36f);
-            DodgeAcross(8, 26.1f, .36f, .3f, 26.4f, 36, .36f);
-            WalkTo(P(31.2f, .36f, 50.4f), "complete E square arena");
-            WalkTo(level.UpperCheckpoint, "R2 before descending stairs");
+            WalkTo(P(0, 0, 40), "north outdoor path");
+            WalkTo(P(0, 0, 47.4f), "original route turn");
+            WalkFormerBridge();
+            WalkTo(P(31.2f, 0, 50.4f), "complete E square arena");
+            WalkTo(level.UpperCheckpoint, "R2 on flat earth path");
             Require(game.LevelCheckpoint == 2, "continuous traversal activates R2 after the two guards are cleared");
-            WalkTo(P(46.8f, -3.24f, 53.4f), "all 32 original descending stair treads");
-            WalkTo(P(50, -3.24f, 53.4f), "gate two into the lower hall");
-            WalkTo(P(58.8f, -3.24f, 53.4f), "original lower boss hall centre");
-            WalkTo(P(58.8f, -3.24f, 62.45f), "inside of gate three before crossing");
+            WalkTo(P(46.8f, 0, 53.4f), "flat path across all former stair positions");
+            WalkTo(P(50, 0, 53.4f), "gate two into final courtyard");
+            WalkTo(P(58.8f, 0, 53.4f), "final courtyard centre");
+            WalkTo(P(58.8f, 0, 62.45f), "inside of gate three before crossing");
             Require(!game.Won, "standing inside the open final gate is not yet victory");
             WalkTo(level.Exit, "physical exit beyond gate three", true);
             if (!game.Won) Step(Vector3.zero);
             Require(game.Won && !game.Dead && Local(hero.transform.position).z >= 63.316f - .02f,
                 "victory occurs only after actual spawn-to-exit traversal crosses the final threshold");
-            Require(crossings.Count == 8 && routeSteps > 1000, "record contains eight real dodge crossings and continuous full-route simulation");
+            Require(crossings.Count == 8 && routeSteps > 1000, "record contains eight former gap crossings without jumping and continuous full-route simulation");
         }
 
         static Transform CurrentEnemyRoot()
@@ -535,31 +518,24 @@ namespace MidnightMusicRoom.EditorTools
             WalkTo(level.FirstCheckpoint, "actual R1 visit after first fight");
             Require(game.LevelCheckpoint == 1 && game.PlayerHealth == ((WuxiaCombatRules)Field("rules")).MaxHealth,
                 "R1 restores health through the game's normal checkpoint behavior");
-            WalkTo(P(0, .36f, 40), "actual north cloister traversal");
-            WalkTo(P(0, .36f, 47.4f), "actual D corner traversal");
-            DodgeAcross(1, 9, .36f, .9f, 9.9f, 11.7f, .36f);
-            DodgeAcross(2, 11.7f, .36f, .6f, 12.3f, 14.1f, .51f);
-            DodgeAcross(3, 14.1f, .51f, .6f, 14.7f, 16.5f, .66f);
-            DodgeAcross(4, 16.5f, .66f, .3f, 16.8f, 19.2f, .66f);
-            DodgeAcross(5, 19.2f, .66f, .3f, 19.5f, 21.3f, .66f);
-            DodgeAcross(6, 21.3f, .66f, .6f, 21.9f, 23.7f, .51f);
-            DodgeAcross(7, 23.7f, .51f, .6f, 24.3f, 26.1f, .36f);
-            DodgeAcross(8, 26.1f, .36f, .3f, 26.4f, 36, .36f);
+            WalkTo(P(0, 0, 40), "actual north cloister traversal");
+            WalkTo(P(0, 0, 47.4f), "actual D corner traversal");
+            WalkFormerBridge();
             FightWithLegalInputs(1);
             Gates(true, false, false, "actual first guard victory does not skip the second guard");
             FightWithLegalInputs(2);
-            Gates(true, true, false, "actual second guard victory opens the lower-hall gate");
-            WalkTo(P(31.2f, .36f, 50.4f), "cross cleared E square after two real guard fights");
+            Gates(true, true, false, "actual second guard victory opens the final courtyard gate");
+            WalkTo(P(31.2f, 0, 50.4f), "cross cleared E square after two real guard fights");
             WalkTo(level.UpperCheckpoint, "actual R2 visit after guard fights");
             Require(game.LevelCheckpoint == 2 && game.PlayerHealth == ((WuxiaCombatRules)Field("rules")).MaxHealth,
                 "R2 restores health through normal checkpoint behavior");
-            WalkTo(P(46.8f, -3.24f, 53.4f), "actual descending stairs after guard fights");
-            WalkTo(P(50, -3.24f, 53.4f), "actual lower-hall entrance");
+            WalkTo(P(46.8f, 0, 53.4f), "actual flat path after guard fights");
+            WalkTo(P(50, 0, 53.4f), "actual final courtyard entrance");
             FightWithLegalInputs(3);
             Gates(true, true, true, "actual boss defeat opens the final gate");
             Require(!game.Won, "actual boss death still requires walking to the exit");
-            WalkTo(P(58.8f, -3.24f, 53.4f), "lower hall after actual boss defeat");
-            WalkTo(P(58.8f, -3.24f, 62.45f), "final gate inside after actual boss defeat");
+            WalkTo(P(58.8f, 0, 53.4f), "final courtyard after actual boss defeat");
+            WalkTo(P(58.8f, 0, 62.45f), "final gate inside after actual boss defeat");
             Require(!game.Won, "four-fight run is not won from inside the final door");
             WalkTo(level.Exit, "actual full-level exit after four real fights", true);
             if (!game.Won) Step(Vector3.zero);
@@ -567,7 +543,7 @@ namespace MidnightMusicRoom.EditorTools
                 "four-fight run wins only by physically reaching the final exit");
             Require(battles.Count == 4 && battles.Sum(b => b.damageDealt) == 75 && crossings.Count == 8 &&
                 checkpointVisits.Any(v => v.index == 1) && checkpointVisits.Any(v => v.index == 2),
-                "full run records 75 actual enemy HP removed, eight bridge dodges and both normal checkpoints");
+                "full run records 75 actual enemy HP removed, eight continuous flat path crossings and both normal checkpoints");
         }
 
         static void CheckUpperRetryAndNewGame()
@@ -587,7 +563,7 @@ namespace MidnightMusicRoom.EditorTools
             Call("Restart");
             Require(game.LevelCheckpoint == 2 && game.LevelProgress == 3 && game.BossMaximumHealth == 36 && !game.Won &&
                 game.PlayerHealth == ((WuxiaCombatRules)Field("rules")).MaxHealth && HorizontalDistance(hero.transform.position, level.UpperCheckpoint) < .05f,
-                "R2 retry restores upper landing, keeps both guards cleared and rearms only the boss");
+                "R2 retry restores flat checkpoint, keeps both guards cleared and rearms only the boss");
             Gates(true, true, false, "R2 retry keeps first two gates open and closes the final exit");
             game.StartNewLevel();
             Require(game.LevelCheckpoint == 0 && game.LevelProgress == 0 && !game.Won && !game.LevelExitOpen &&

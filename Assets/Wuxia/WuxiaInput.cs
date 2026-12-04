@@ -9,6 +9,7 @@ namespace MidnightMusicRoom
     {
         readonly InputActionMap map = new("Wuxia Duel");
         internal InputAction Move { get; }
+        internal InputAction Run { get; }
         internal InputAction Light { get; }
         internal InputAction Heavy { get; }
         internal InputAction Guard { get; }
@@ -24,6 +25,7 @@ namespace MidnightMusicRoom
                 .With("Down", "<Keyboard>/s")
                 .With("Left", "<Keyboard>/a")
                 .With("Right", "<Keyboard>/d");
+            Run = map.AddAction("Run", InputActionType.Button, "<Keyboard>/leftCtrl");
             Light = map.AddAction("Light", InputActionType.Button, "<Keyboard>/j");
             Light.AddBinding("<Mouse>/leftButton");
             Heavy = map.AddAction("Heavy", InputActionType.Button, "<Keyboard>/k");
@@ -63,6 +65,7 @@ namespace MidnightMusicRoom
                     "space" => "空格",
                     "escape" => "Esc",
                     "leftShift" => "左 Shift",
+                    "leftCtrl" => "Ctrl",
                     _ => InputControlPath.ToHumanReadableString(path,
                         InputControlPath.HumanReadableStringOptions.OmitDevice)
                 };

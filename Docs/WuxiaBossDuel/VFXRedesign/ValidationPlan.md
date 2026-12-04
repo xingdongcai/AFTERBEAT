@@ -1,6 +1,6 @@
 # 水庭动作特效独立验收
 
-状态：主集成已执行完整关卡地表适配版本，通过208项断言；实际结果见 `Validation/Validation.txt`。此前原庭144项报告归档为 `Validation/OriginalCourt-144-Validation.txt`。独立图与原庭1600×900实机复核范围见 `VisualReview.md`，完整旧关卡实机仍由主集成继续。
+状态：当前连续平面Y=0、CC0手绘土地、无水版本已重新Bake并实际运行，UTC `2026-12-04T12:33:05.0478560Z` 新报告208项通过。历史多层208项报告归档为 `Validation/MultiLevel-208-Validation.txt`，原庭144项报告归档为 `Validation/OriginalCourt-144-Validation.txt`；与当前结果分开。具体契约见 `FlatStoneAdaptation.md`。
 
 入口为 Unity 菜单 `AFTERBEAT → Validate Wuxia VFX (Isolated Preview)`，或编辑器桥调用 `MidnightMusicRoom.EditorTools.WuxiaVfxValidation.Run`。须先退出 Play，等待脚本编译完成；此脚本本身不进入 Play、不构建、不保存或替换场景。由主集成对话独占 Unity 桥执行。
 
@@ -17,7 +17,7 @@
 7. **重开清理**：在粒子、两把刀轨、预警同时活跃时 Reset；检查粒子实际数量、实际刀轨顶点和各通道活动数归零，保留两角色绑定。
 8. **水陆区分与暂停**：脚步在 `(0,0,4)` 的干燥庭院只产生尘土、不产生水纹或水滴；在 `(0,0,-3)` 的浅水区产生水滴与水纹、不产生干尘。刀轨、预警和水纹同时活跃时连续输入零步长，检查实际刀轨顶点、活动状态、变换和材质颜色不推进。
 9. **实机预警回归**：输入原点Y=-0.04时，保留原始诊断原点、半径和半角，实际网格顶点仍高于0.0279米；预警透明队列高于水面3000。视觉时钟超过duration仍保持预警及有效网格，只有显式Clear才移除，避免与截断步长的战斗时钟不同步。
-10. **完整旧关卡地表**：实例化真实烘焙碰撞prefab，不调用Dress。通过 `EditorActivateForValidation()` 临时激活并在结束时恢复原引用。检查入口0、守卫0.36、下层-3.24和浅水-3.237的实际预警网格、粒子发射位置、水纹位置；跨层更新、下层闪避和死亡、缺面回退及BossBounds落叶；第二PreviewScene验证foreign Active不影响原庭水域和防埋规则。
+10. **完整平面关卡地表**：实例化标记 `flatOutdoor` 的真实烘焙碰撞prefab，不调用Dress。通过 `EditorActivateForValidation()` 临时激活并在结束时恢复原引用。入口、守卫区、终庭西侧和终庭中心均须真实地表Y=0、干地；检查预警世界Y=0.028及跨区域跟随、脚步／闪避／死亡只用干地反馈且无水滴水纹、缺面回退和BossBounds落叶。第二PreviewScene继续验证foreign Active不污染原单庭水域与防埋规则。
 
 ## 产物与人工复核
 

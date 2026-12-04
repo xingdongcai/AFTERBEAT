@@ -84,7 +84,7 @@ namespace MidnightMusicRoom
         }
         internal void Move(Vector3 delta)
         {
-            rodin.CancelStop();
+            rodin.InvalidateLocomotion();
             MoveBody(delta);
         }
         internal void MoveLocomotion(Vector3 delta,bool wantsMovement,float dt)

@@ -1,0 +1,8 @@
+fileFormatVersion: 2
+guid: 7804b5cd74fbd453bb4c032a982b1f54
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: "{\n    \"method\": \"Mechanical Humanoid-to-same-source Generic transform sampling; no authored motion curves.\",\n    \"sourcePath\": \"Assets/Wuxia/Resources/Wuxia/Rodin/Animations/BossSlam.anim\",\n    \"sourceGuid\": \"e4e22a26a0f2e462b9f8b20a9e72f17c\",\n    \"sourceName\": \"BossSlam\",\n    \"donorPath\": \"Assets/Wuxia/Editor/AnimationSources/Native/HeroNativeCombatDonor.fbx\",\n    \"nativePath\": \"Assets/Wuxia/Editor/AnimationSources/Native/HeroNative.fbx\",\n    \"sourceLocalId\": 7400000,\n    \"duration\": 2.0,\n    \"sourceFrameRate\": 30.0,\n    \"minimumSampleRate\": 60.0,\n    \"sampleCount\": 121,\n    \"transformCount\": 55,\n    \"humanoidFootIK\": true,\n    \"applyRootMotion\": false,\n    \"maximumBindPoseError\": 0.0000030244700610637665,\n    \"coordinates\": \"Same mesh bindposes/bone paths verified after the recorded rigid donor Y-origin conversion; copy sampled donor bone-local P/Q/S directly. Only known Armature/Mesh_0 fixed scene-root origin translation is removed. Imported default take poses are not bind rests and are never added to the action.\",\n    \"timing\": \"Forward original source time; union of original frame times and 60Hz, including exact end; no retiming, reversal or pose correction.\",\n    \"sourceProvenance\": \"Docs/WuxiaBossDuel/AssetProvenance.md (original CC0 source licensing remains authoritative).\"\n}"
+  assetBundleName: 
+  assetBundleVariant: 

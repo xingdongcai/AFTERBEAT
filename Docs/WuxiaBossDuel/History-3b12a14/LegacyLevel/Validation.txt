@@ -1,0 +1,118 @@
+PASS 116 checks
+formal duel scene loads the complete legacy level
+actual player CharacterController and AdvanceCombat entry exist
+scene contains no legacy rhythm controller, platform driver, music clock rig, or beat presentation
+live MonoBehaviours own no BeatClock field
+baked source is the scene's actual BC1RearLevel asset
+baked support surfaces are enabled physical colliders
+three separately controlled gates retain real blockers
+spawn, two checkpoints, boss and exit retain their original world coordinates
+original entrance courtyard: actual collider top matches (0.000, 0.000, -10.600)
+courtyard south-west extent: actual collider top matches (-7.900, 0.000, -17.400)
+courtyard north-east extent: actual collider top matches (7.900, 0.000, 10.500)
+first checkpoint landing: actual collider top matches (0.000, 0.360, 14.600)
+expanded north corridor: actual collider top matches (0.000, 0.360, 30.000)
+D north turn around opaque partition: actual collider top matches (0.000, 0.360, 47.400)
+all nine bridge and arena support markers were baked
+bridge support 0 preserves the original static coordinates
+bridge support 0: actual collider top matches (8.400, 0.360, 47.400)
+bridge support 1 preserves the original static coordinates
+bridge support 1: actual collider top matches (10.800, 0.360, 47.400)
+bridge support 2 preserves the original static coordinates
+bridge support 2: actual collider top matches (13.200, 0.510, 47.400)
+bridge support 3 preserves the original static coordinates
+bridge support 3: actual collider top matches (15.600, 0.660, 47.400)
+bridge support 4 preserves the original static coordinates
+bridge support 4: actual collider top matches (18.000, 0.660, 47.400)
+bridge support 5 preserves the original static coordinates
+bridge support 5: actual collider top matches (20.400, 0.660, 47.400)
+bridge support 6 preserves the original static coordinates
+bridge support 6: actual collider top matches (22.800, 0.510, 47.400)
+bridge support 7 preserves the original static coordinates
+bridge support 7: actual collider top matches (25.200, 0.360, 47.400)
+bridge support 8 preserves the original static coordinates
+bridge support 8: actual collider top matches (27.600, 0.360, 47.400)
+physical bridge gap is unfilled at x=9.45
+physical bridge gap is unfilled at x=12.00
+physical bridge gap is unfilled at x=14.40
+physical bridge gap is unfilled at x=16.65
+physical bridge gap is unfilled at x=19.35
+physical bridge gap is unfilled at x=21.60
+physical bridge gap is unfilled at x=24.00
+physical bridge gap is unfilled at x=26.25
+9.6 metre arena far corner: actual collider top matches (35.300, 0.360, 54.600)
+R2 neck connecting arena and stairs: actual collider top matches (36.300, 0.360, 53.400)
+all 32 actual stair treads preserve 0.30m depth and 0.1125m descending rise
+lower stair landing: actual collider top matches (47.200, -3.240, 53.400)
+expanded lower hall south-west extent: actual collider top matches (49.200, -3.240, 44.100)
+expanded lower hall north-east extent: actual collider top matches (75.800, -3.240, 62.500)
+original exit landing beyond the final gate: actual collider top matches (58.800, -3.240, 63.700)
+new level starts at the 9 HP entrance enemy with no checkpoint
+all three gates start closed
+gate 1 physically stops a walking CharacterController when closed
+first defeat selects the 12 HP guard without ending the level
+first defeat opens only gate one
+gate 1 permits actual CharacterController passage when open
+gate 2 physically stops a walking CharacterController when closed
+physically entering R1 after the first defeat activates checkpoint one
+R1 retry heals the player, preserves first defeat and resumes the guard encounter at R1
+first guard defeat selects the 18 HP second guard
+one surviving guard keeps the lower-hall gate closed
+both guards defeated selects the 36 HP boss
+both guards defeated opens gate two while the exit stays closed
+gate 2 permits actual CharacterController passage when open
+gate 3 physically stops a walking CharacterController when closed
+boss defeat opens the exit but does not award victory at a distance
+fourth defeat opens the final gate
+gate 3 permits actual CharacterController passage when open
+traversal fixture opens the route without moving the player away from original spawn
+original courtyard north approach reached by continuous input
+gate one and original entrance ramp to R1 reached by continuous input
+continuous traversal activates R1
+expanded north cloister reached by continuous input
+D turn north of original reveal partition reached by continuous input
+bridge launch 1 reached by continuous input
+bridge crossing 1 uses the actual dodge input/state
+bridge crossing 1 lands on the actual next collider across 0.9m gap
+first 0.9m gap has a real unsupported gravity phase before landing
+bridge launch 2 reached by continuous input
+bridge crossing 2 uses the actual dodge input/state
+bridge crossing 2 lands on the actual next collider across 0.6m gap
+bridge launch 3 reached by continuous input
+bridge crossing 3 uses the actual dodge input/state
+bridge crossing 3 lands on the actual next collider across 0.6m gap
+bridge launch 4 reached by continuous input
+bridge crossing 4 uses the actual dodge input/state
+bridge crossing 4 lands on the actual next collider across 0.3m gap
+bridge launch 5 reached by continuous input
+bridge crossing 5 uses the actual dodge input/state
+bridge crossing 5 lands on the actual next collider across 0.3m gap
+bridge launch 6 reached by continuous input
+bridge crossing 6 uses the actual dodge input/state
+bridge crossing 6 lands on the actual next collider across 0.6m gap
+bridge launch 7 reached by continuous input
+bridge crossing 7 uses the actual dodge input/state
+bridge crossing 7 lands on the actual next collider across 0.6m gap
+bridge launch 8 reached by continuous input
+bridge crossing 8 uses the actual dodge input/state
+bridge crossing 8 lands on the actual next collider across 0.3m gap
+complete E square arena reached by continuous input
+R2 before descending stairs reached by continuous input
+continuous traversal activates R2 after the two guards are cleared
+all 32 original descending stair treads reached by continuous input
+gate two into the lower hall reached by continuous input
+original lower boss hall centre reached by continuous input
+inside of gate three before crossing reached by continuous input
+standing inside the open final gate is not yet victory
+physical exit beyond gate three reached by continuous input
+victory occurs only after actual spawn-to-exit traversal crosses the final threshold
+record contains eight real dodge crossings and continuous full-route simulation
+replay after a complete victory starts a fresh run at the original entrance
+victory replay closes all three gates
+separate defeat fixture activates R2 after the guard encounters
+separate R2 retry fixture enters the real defeat result flow
+R2 retry restores upper landing, keeps both guards cleared and rearms only the boss
+R2 retry keeps first two gates open and closes the final exit
+new game clears progress and checkpoints and returns to the original entrance
+new game closes all three physical gates again
+Complete actual input route reached the exit.

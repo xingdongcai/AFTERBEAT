@@ -11,6 +11,7 @@ namespace MidnightMusicRoom
         const float DodgeDuration = .37f;
         const float EncounterDistance = 4.8f;
         const float WalkSpeed = 1.8f;
+        const float RunSpeed = 3.6f;
         readonly WuxiaCombatRules rules = new();
         static readonly string[] Names = { "横斩", "突进斩", "下劈砸地" };
         static readonly float[] Windups = { .65f, .82f, 1.16f };
@@ -35,7 +36,7 @@ namespace MidnightMusicRoom
         float heroFootDistance, bossFootDistance, cameraYaw, cameraYawVelocity;
         float bufferedAttackTime, comboGrace;
         int moveIndex, bossHP, comboStep;
-        bool heavy, contact, guard, bufferedHeavy, audioStarted, combatEngaged;
+        bool heavy, contact, guard, bufferedHeavy, audioStarted, combatEngaged, runRequested;
         Vector3 dodgeDirection, walkVelocity;
         string feedback;
 
@@ -85,6 +86,7 @@ namespace MidnightMusicRoom
             bufferedAttackTime = comboGrace = guardAge = 0;
             guard = contact = false;
             walkVelocity = Vector3.zero;
+            runRequested = false;
             combatEngaged = false;
             feedback = string.Empty;
             cameraYaw = legacyLevel ? CheckpointYaw : -10;
@@ -148,6 +150,7 @@ namespace MidnightMusicRoom
             cameraRig.SetOrbitAngles(cameraYaw, 13);
             Vector2 move = input.Move.ReadValue<Vector2>();
             Vector3 movement = Quaternion.Euler(0, cameraYaw, 0) * new Vector3(move.x, 0, move.y);
+            runRequested = input.Run.IsPressed();
             AdvanceCombat(dt, movement, input.Dodge.WasPressedThisFrame(),
                 input.Light.WasPressedThisFrame(), input.Heavy.WasPressedThisFrame(), input.Guard.IsPressed());
         }
@@ -259,8 +262,8 @@ namespace MidnightMusicRoom
             else if (staggerTime <= 0)
             {
                 Vector3 before = hero.Root.position;
-                Vector3 wantedVelocity = Vector3.ClampMagnitude(movement, 1) * (guard ? 1.1f : WalkSpeed);
-                float acceleration = WalkSpeed / (wantedVelocity.sqrMagnitude > .001f ? .12f : .10f);
+                Vector3 wantedVelocity = Vector3.ClampMagnitude(movement, 1) * (guard ? 1.1f : runRequested ? RunSpeed : WalkSpeed);
+                float acceleration = (runRequested ? RunSpeed : WalkSpeed) / (wantedVelocity.sqrMagnitude > .001f ? .12f : .10f);
                 walkVelocity = Vector3.MoveTowards(walkVelocity, wantedVelocity, acceleration * dt);
                 if (guard) hero.Move(walkVelocity * dt);
                 else hero.MoveLocomotion(walkVelocity * dt, movement.sqrMagnitude > .01f, dt);

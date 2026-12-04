@@ -1,5 +1,11 @@
 AFTERBEAT water integration
 
+CURRENT STATUS: retained historical integration, disabled in the final FlatOutdoor
+level at the user's request. WuxiaLegacyLevel now uses continuous StonePainted
+ground at Y=0, IsWaterAt=false, and creates no water renderer or reflection probe.
+The capture procedure and validation below describe the preceding water version;
+they are not active features of the current flat-ground mode.
+
 Source: MatrixRex/Uber-Stylized-Water v1.1.5, commit
 1fdd16c6312611fef7fb248dee86cdd3fd456a1e.
 The generated Shader/UberStylizedWater.shader, original normal textures and Clear

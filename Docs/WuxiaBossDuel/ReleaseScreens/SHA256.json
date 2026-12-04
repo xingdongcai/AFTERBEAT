@@ -1,17 +1,21 @@
 {
-  "CaptureReport.json": "ce15016b43bada88dc484b3e565515c416d719f294845246c6c08bd0a6a9a5d6",
-  "CompleteUiFlow.txt": "939edae4f19e4065b876893b948fe96bfdf728d67dd958d10c52e0a050e19923",
-  "ConfirmQuit.png": "2f46359d258d94f5b2fd8cad897efc35b0e0596bd123a9b7c5c71f5e647de35e",
-  "ConfirmTitle.png": "103a3208a09a40bc62021539388258b7b65bdd09f137849982f5765072884e9e",
-  "Controls.png": "dc1dcee3d9b85f7e38cee4d012f812b762cbb47b1637f900c8336c96ebcd3921",
-  "Defeat.png": "c0a0ec3ca5deacdede3634e03c5c16dcc43ec0f25ebb60bf2b00bc21af286a92",
-  "DefeatConfirmTitle.png": "b2fe6499dff698420df68784e6eb9d51b4c39d05656fe28189957237c1c8acb8",
-  "Exploration.png": "df5f03b956206860e34ca2c399d39dc1c576623d2047442773fd825d5e3d0b5f",
-  "Gameplay.png": "41994894b8686826aa0d942245cc59898d4746928509015b5f7a70318756f05b",
-  "Pause.png": "e250789a049ec590bbfba5b46c0e25602093630285c648616408a32c0dd58839",
-  "Player.log": "522d73ac522387ad948db13f994755231bef898f767679322ffe64c8ad8acc1d",
-  "Settings.png": "c32dc1456bc3b7da537f15e38b88a8c3dec0ded62bf233de2884ab3b9c75890b",
-  "Story.png": "70cf9d4768dc9555a8fa82dc17b89ff97d6f437c6512a4e28b14ff0544c5711e",
-  "Title.png": "05676af735a4196a49b9537da0d8fcc50ce6626bec883f0df8a7f0ff6905431b",
-  "Victory.png": "7aea9308642f8cc136193d88214dc80f5c62674837feeaf3d28f1c2ab4d9f6f7"
+  "utc": "2026-12-04T12:39:48.034347+00:00",
+  "revision": "flat-soil-corrected-facing-rodin-native-inplace",
+  "files": {
+    "ConfirmQuit.png": "19a0d6a229cb4528c031fc5e4952f517e979db0da3d43f97bf92f4a69b0367f7",
+    "Title.png": "05676af735a4196a49b9537da0d8fcc50ce6626bec883f0df8a7f0ff6905431b",
+    "Settings.png": "644e668d990326e50108d3d1ba8f8d549cadfc9e1835ad31687702984fa01a29",
+    "Player.log": "569e1955c7fda0291ad7bfe4836d4ba0a138d3083b37b5c1b56cfee90b9f7f01",
+    "Victory.png": "27c5d28bc98344862623c21e3e7180c0853dc86f79dcaf69bfeaf7db34aca301",
+    "Exploration.png": "e4a6dc0dc6fd8d8da4632c4bf3485abb336d2adc7a996ee5d54101318204d8e9",
+    "CompleteUiFlow.txt": "939edae4f19e4065b876893b948fe96bfdf728d67dd958d10c52e0a050e19923",
+    "Gameplay.png": "2a17108bf8ce3724e3136006180943fd4f788cc11f101ce649004ec45d27d0de",
+    "ConfirmTitle.png": "ca06e374d666302ffb47a508e7b5f2fc249973920e888c4b5ae3b301014f4ae8",
+    "Pause.png": "7a0c404a0dd602ac90d202a2bf6e18cd18974bc88b4c6a6cbe273d25c3268752",
+    "CaptureReport.json": "52eb512b7c965e66e53cb1ce84101af35da1935cf6ed21e4b53fd2a506b9ff1a",
+    "Controls.png": "712e91a9406463b9dd2cf81b0d88e17a4652f6059e2a756c63b8d21fb1e146f6",
+    "Defeat.png": "551ec1ffbce699e594530aa1ce5ce64cd978d4ce5d6c11ad01b72f74f1cb162c",
+    "Story.png": "9636a813bf090e8a16719f6867f7259fb83f2cadc9847c2ce872946ef3d4ad79",
+    "DefeatConfirmTitle.png": "7f63e744c16dbd11d98f00957a6c766e90df1d109d7f022352057ffa5f478d14"
+  }
 }

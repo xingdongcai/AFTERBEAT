@@ -1,0 +1,12 @@
+{
+  "title": "Handpainted textures dirt rock",
+  "author": "knik1985",
+  "source": "https://opengameart.org/content/handpainted-textures-dirt-rock",
+  "download": "https://opengameart.org/sites/default/files/Text2.png",
+  "license": "CC0 1.0 Universal",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalFile": "Text2.png",
+  "runtimeFile": "Soil.png",
+  "modifications": "None. Original PNG bytes copied directly; ordinary Unity URP Lit material, no displacement.",
+  "sha256": "37749ae808214167039c42529166ff8febc57eb9dfbfb0fcac19ca27dd45a46c"
+}

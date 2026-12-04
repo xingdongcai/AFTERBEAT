@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94189c1430934f7381f7253665c46be6, type: 3}
+  m_Name: NativeSet
+  m_EditorClassIdentifier: Assembly-CSharp::MidnightMusicRoom.RodinNativeAnimationSet
+  model: {fileID: 8853108884344487041, guid: 150f84069377a4f3faf5a5c4a946e060, type: 3}
+  clips:
+  - {fileID: 7400000, guid: f988f2feb6c7b42a8bb269ec9d8637de, type: 2}
+  - {fileID: 7400000, guid: 95d1b1fb41e2f4170b02dade33279f38, type: 2}
+  - {fileID: 7400000, guid: db5e317d666d640d7b2ac09ff0b6c710, type: 2}
+  - {fileID: 7400000, guid: 9687533529c2c411bbae9cbc3bbdd6c4, type: 2}
+  - {fileID: 7400000, guid: d0d6126f8a8fe4a73a63370fae0f7b46, type: 2}
+  - {fileID: 7400000, guid: d4f7ead780a6c454ba8e10c106d473b2, type: 2}
+  - {fileID: 7400000, guid: e416b7535cc5e42929ccf9d5e98a11e6, type: 2}
+  - {fileID: 7400000, guid: 46e87d7872f4d4ef8a1eb5482073a7a6, type: 2}
+  - {fileID: 7400000, guid: beef983f285bc4b258ead012e2c545ec, type: 2}
+  - {fileID: 7400000, guid: e35cac1dda1f046d6ad6b73944414c25, type: 2}
+  - {fileID: 7400000, guid: 6e2d16396fd3d4229a043f5e4e7636a7, type: 2}
+  - {fileID: 7400000, guid: 04a8bf39765f246b6b9599c5f745a30d, type: 2}
+  sourceMotionBone: Hips
+  sourceIdleFloor: -0.9495064
+  naturalWalkSpeed: 1.9068072
+  naturalRunSpeed: 6.790515
+  nativeInPlace: 1
+  runPreset: human_000067

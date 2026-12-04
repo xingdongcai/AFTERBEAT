@@ -157,7 +157,7 @@ namespace MidnightMusicRoom.EditorTools
             f.bossRoot = Read<Transform>(f.boss, "Root");
             f.heroVisual = Read<Component>(f.hero, "rodin");
             f.bossVisual = Read<Component>(f.boss, "rodin");
-            Require(f.heroVisual && f.bossVisual, "Both actual Rodin Humanoid character visuals are present");
+            Require(f.heroVisual && f.bossVisual, "Both actual Rodin character visuals are present");
             // Multiple manual pose samples can render in one editor update. Refresh the
             // skinning matrices per render so bodies and hand-attached swords agree.
             foreach (var skin in f.root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
@@ -461,65 +461,63 @@ namespace MidnightMusicRoom.EditorTools
                 var level = levelRoot.GetComponent(levelType);
                 Require(level && level.gameObject.scene == f.fx.gameObject.scene,
                     "Real legacy collision adapter belongs to the isolated VFX scene");
+                Require(Read<bool>(level, "flatOutdoor"), "Legacy collision prefab was baked for the current FlatOutdoor route");
                 activeScope = Call(level, "EditorActivateForValidation") as IDisposable;
                 Require(activeScope != null && activeProperty.GetValue(null) as Component == level,
                     "Scoped editor activation selects the isolated legacy adapter");
                 Physics.SyncTransforms();
                 var cases = new[]
                 {
-                    (name: "Entrance", point: new Vector3(0, 0, -10.6f), height: 0f, water: false),
-                    (name: "Upper guard court", point: new Vector3(30.6f, .36f, 51.6f), height: .36f, water: false),
-                    (name: "Lower dry floor", point: new Vector3(50.2f, -3.24f, 44.5f), height: -3.24f, water: false),
-                    (name: "Lower shallow water", point: new Vector3(60.6f, -3.24f, 53.4f), height: -3.24f, water: true)
+                    (name: "Entrance", point: new Vector3(0, 0, -10.6f)),
+                    (name: "Guard court", point: new Vector3(30.6f, 0, 51.6f)),
+                    (name: "Final court west", point: new Vector3(50.2f, 0, 44.5f)),
+                    (name: "Final court center", point: new Vector3(60.6f, 0, 53.4f))
                 };
                 foreach (var sample in cases)
                 {
                     Reset(f);
-                    Require(GroundHeight(level, sample.point, out float ground) && Mathf.Abs(ground - sample.height) < .015f,
-                        sample.name + " queries the actual baked ground height");
-                    bool water = (bool)Call(level, "IsWaterAt", sample.point);
-                    Require(water == sample.water, sample.name + " uses the legacy map's water classification");
-                    float surface = water ? Mathf.Max(ground, (float)Call(level, "WaterSurfaceHeightAt", sample.point)) : ground;
-                    if (water) Require(Mathf.Abs(surface - (-3.237f)) < .001f,
-                        "Legacy shallow water retains its authored world surface at -3.237 m");
+                    Require(GroundHeight(level, sample.point, out float ground) && Mathf.Abs(ground) < .015f,
+                        sample.name + " queries actual baked continuous ground at world Y=0");
+                    Require(!(bool)Call(level, "IsWaterAt", sample.point),
+                        sample.name + " is ordinary dry stone without water");
                     Vector3 origin = sample.point - Vector3.up * .04f;
                     Call(f.fx, "BeginTelegraph", origin, Vector3.forward, 2.1f, 76f, .65f, false);
-                    RequireTelegraphHeight(f, surface + .028f, sample.name);
+                    RequireTelegraphHeight(f, .028f, sample.name);
                     Require(Vector3.Distance(Read<Vector3>(f.fx, "TelegraphOrigin"), origin) < .0001f,
                         sample.name + " surface projection does not modify authoritative attack origin");
                     Call(f.fx, "ClearTelegraph");
                     Call(f.fx, "PlayStep", origin, false);
                     Require(Read<int>(f.fx, "ActiveParticleCount") > 0,
                         sample.name + " emits outside the original small court bounds");
-                    RequireParticleHeight(f, water ? "WaterDroplets" : "StoneDust", surface + .035f, water ? .037f : .082f,
-                        sample.name + " step particles use actual surface height");
-                    Require(Particles(f, water ? "StoneDust" : "WaterDroplets").Length == 0,
-                        sample.name + " does not emit the opposite surface material");
-                    if (water) RequireRippleHeight(f, surface, sample.name);
-                    else Require(Read<int>(f.fx, "ActiveRippleCount") == 0, sample.name + " has no water ripple");
+                    RequireParticleHeight(f, "StoneDust", ground + .035f, .082f,
+                        sample.name + " step dust uses actual flat surface height");
+                    Require(Particles(f, "WaterDroplets").Length == 0, sample.name + " emits no water droplets");
+                    Require(Read<int>(f.fx, "ActiveRippleCount") == 0, sample.name + " has no water ripple");
                 }
 
-                // Updating the existing warning must move its actual mesh between floors.
+                // The original route XZ changes, but every region now shares one ground plane.
                 Reset(f);
-                var upper = cases[1].point; var lower = cases[2].point;
-                Call(f.fx, "BeginTelegraph", upper, Vector3.forward, 2f, 32f, .82f, false);
-                RequireTelegraphHeight(f, .36f + .028f, "Cross-floor warning at upper floor");
-                Call(f.fx, "UpdateTelegraph", lower, Vector3.right);
-                RequireTelegraphHeight(f, -3.24f + .028f, "Cross-floor warning at lower floor");
-                ValidateSectorMesh(f, lower, Vector3.right, 2f, 32f, "Cross-floor warning");
+                var guardCourt = cases[1].point; var finalCourt = cases[2].point;
+                Call(f.fx, "BeginTelegraph", guardCourt, Vector3.forward, 2f, 32f, .82f, false);
+                RequireTelegraphHeight(f, .028f, "Cross-region warning at guard court");
+                Call(f.fx, "UpdateTelegraph", finalCourt, Vector3.right);
+                RequireTelegraphHeight(f, .028f, "Cross-region warning at final court");
+                ValidateSectorMesh(f, finalCourt, Vector3.right, 2f, 32f, "Cross-region warning");
 
-                // Dodge shares the same ground query and must keep both secondary rings low.
+                // All grounded movement and death feedback must retain the dry-stone treatment.
                 Reset(f);
                 Call(f.fx, "PlayDodge", cases[3].point, Vector3.right);
-                RequireParticleHeight(f, "WaterDroplets", -3.237f + .04f, .001f,
-                    "Lower-floor dodge droplets retain their surface-relative launch height");
-                RequireRippleHeight(f, -3.237f, "Lower-floor dodge");
+                RequireParticleHeight(f, "StoneDust", .04f, .082f,
+                    "Final-court dodge emits actual dust above the flat stone surface");
+                Require(Particles(f, "WaterDroplets").Length == 0 && Read<int>(f.fx, "ActiveRippleCount") == 0,
+                    "Final-court dodge emits no water droplets or ripples");
 
                 Reset(f);
                 Call(f.fx, "PlayDeath", cases[3].point);
-                RequireParticleHeight(f, "StoneDust", -3.237f + .12f, .082f,
-                    "Supported lower-floor death dust stays relative to its surface, never clamped to zero");
-                RequireRippleHeight(f, -3.237f, "Supported lower-floor death");
+                RequireParticleHeight(f, "StoneDust", .12f, .082f,
+                    "Final-court death emits actual dust above the flat stone surface");
+                Require(Particles(f, "WaterDroplets").Length == 0 && Read<int>(f.fx, "ActiveRippleCount") == 0,
+                    "Final-court death emits no water droplets or ripples");
 
                 var absent = new Vector3(999, -5.4f, 999);
                 Require(!GroundHeight(level, absent, out _), "Missing-ground fixture has no legacy support collider");

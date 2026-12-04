@@ -20,8 +20,9 @@ namespace MidnightMusicRoom
             public double realtime;
             public float renderDelta, simulatedDelta, simulationTime, phase, walkWeight, cycleDistance;
             public float actualSpeed, facingError;
-            public float stopPhase, stopWeight, stopLandingPhase, stopLandingWeight;
-            public bool stopping, stopMirrored;
+            public string action;
+            public float sourcePhase, runWeight;
+            public bool running;
             public Vector3 input, root, hips, leftFoot, rightFoot, leftToe, rightToe;
         }
 
@@ -79,7 +80,7 @@ namespace MidnightMusicRoom
             cameraRig.SetOrbitAngles(-35, 15);
             var visual = hero.visual.GetComponent<RodinFighterVisual>();
             var animator = hero.visual.GetComponentInChildren<Animator>();
-            Vector3 Bone(HumanBodyBones kind) => animator.GetBoneTransform(kind) ? animator.GetBoneTransform(kind).position : Vector3.zero;
+            Vector3 Bone(HumanBodyBones kind) => visual.Bone(kind) ? visual.Bone(kind).position : Vector3.zero;
             var frames = new List<WalkingFrame>();
             float simulation = 0, distance = 0, maxDelta = 0;
             var segments = new[]
@@ -95,13 +96,16 @@ namespace MidnightMusicRoom
                 ("前向输入 / 反转", 1.1f, Vector3.forward),
                 ("短起停 A", .32f, Vector3.zero),
                 ("短起停 B", .45f, Vector3.left),
-                ("最终停步", 1.2f, Vector3.zero)
+                ("最终停步", 1.2f, Vector3.zero),
+                ("Rodin 原生跑步 / LeftCtrl", 2.2f, Vector3.forward),
+                ("跑步松键 / 原生 Idle", 1.0f, Vector3.zero)
             };
             try
             {
                 yield return null;
                 foreach (var segment in segments)
                 {
+                    runRequested = segment.Item1.Contains("跑步");
                     float elapsed = 0;
                     while (elapsed < segment.Item2)
                     {
@@ -112,9 +116,9 @@ namespace MidnightMusicRoom
                         simulation += dt; elapsed += dt;
                         float moved = Vector3.Distance(before, hero.Root.position);
                         distance += moved; maxDelta = Mathf.Max(maxDelta, renderDelta);
-                        overlay.title = "Rodin 原始 Walking / " + segment.Item1;
-                        overlay.detail = $"位移速度 {moved / Mathf.Max(dt, .0001f):F2} m/s   步相 {visual.WalkingPhase:F3}   收步 {visual.StopPhase:F3} / {visual.StopWeight:F2}";
-                        overlay.footer = $"原 Walking 连续收步 ≤0.30秒/0.27米；必要时原片接地姿态融合 / {renderDelta * 1000:F1}ms";
+                        overlay.title = "Rodin 原模型 / 原骨架 / " + segment.Item1;
+                        overlay.detail = $"位移速度 {moved / Mathf.Max(dt, .0001f):F2} m/s   原动作 {visual.CurrentAction}   正向相位 {visual.SourcePhase:F3}";
+                        overlay.footer = $"同源 Generic：093 Idle / 089 Walking / 067 Running；完整正向播放 / {renderDelta * 1000:F1}ms";
                         yield return new WaitForEndOfFrame();
                         var frame = new WalkingFrame
                         {
@@ -123,9 +127,7 @@ namespace MidnightMusicRoom
                             renderDelta = renderDelta, simulatedDelta = dt, simulationTime = simulation,
                             phase = visual.WalkingPhase, walkWeight = visual.WalkingWeight,
                             cycleDistance = visual.WalkingCycleDistance, actualSpeed = moved / Mathf.Max(dt, .0001f),
-                            stopping = visual.Stopping, stopPhase = visual.StopPhase, stopWeight = visual.StopWeight,
-                            stopLandingPhase = visual.StopLandingPhase, stopLandingWeight = visual.StopLandingWeight,
-                            stopMirrored = visual.StopMirrored,
+                            action=visual.CurrentAction.ToString(), sourcePhase=visual.SourcePhase, runWeight=visual.RunWeight, running=runRequested,
                             facingError = segment.Item3.sqrMagnitude > .01f ? Vector3.Angle(hero.Root.forward, segment.Item3) : 0,
                             input = segment.Item3, root = hero.Root.position, hips = Bone(HumanBodyBones.Hips),
                             leftFoot = Bone(HumanBodyBones.LeftFoot), rightFoot = Bone(HumanBodyBones.RightFoot),
@@ -138,14 +140,10 @@ namespace MidnightMusicRoom
                 }
                 var report = new WalkingReport
                 {
-                    source = "Rodin human_000089 Walking（固定反向采样 + 根位移提取；连续原片有界收步，必要时标准镜像原片接地帧融合）/ human_000093 Standing idle（原向上身）",
-                    note = "Actual AdvanceCombat and manual input vectors; 120 Hz simulation subdivision. Original source curves unchanged; fixed reverse source-time sampling calibrated from these target rigs' planted-shoe trajectory. " +
-                        "Back input turns the fighter to walk in that direction; no fabricated backpedal clip. Foot positions are world-space landmarks, not assumed contact locks. " +
-                        "Stopping continues original Walking with monotonic deceleration, capped at .30 seconds and .27 metres through CharacterController. " +
-                        "Measured shoe minima select a reachable original landing frame; otherwise the nearest low-shoe original/mirrored Walk pose is blended within that same budget. " +
-                        "The original 093 upper body continues. Resume matches the visible original walking pose; combat interrupts the stop layer. " +
-                        "All release-to-rest foot displacement must be reviewed; the bounded fallback can retain retargeting foot slide and is not a zero-slip claim. " +
-                        "PNG capture cost is included in subsequent real frame deltas. No synthetic audio track is created.",
+                    source = "Each character's own Rodin model and original Generic skeleton: human_000093 Idle / human_000089 Walking / human_000067 Running, complete forward clips.",
+                    note = "Actual AdvanceCombat and manual input vectors; 120 Hz subdivision. Rodin in-place export retains all native hip curves; controller displacement goes through CharacterController. " +
+                        "No Humanoid locomotion retarget, reverse playback, held lower body, mirrored landing, selected stop frames or synthesized Stop action. " +
+                        "Only ordinary full-body clip blending and speed matching are used. PNG capture cost is included in real frame deltas.",
                     targetFps = targetFps, distance = distance, maxFrameDelta = maxDelta,
                     cycleDistance = visual.WalkingCycleDistance, frames = frames.ToArray()
                 };
@@ -161,7 +159,7 @@ namespace MidnightMusicRoom
                 Audio.SetVolumes(volumes.master, volumes.effects, volumes.music, volumes.ambience, volumes.ui);
                 if (ui) { ui.enabled = true; ui.ShowPause(); }
                 SetPaused(true);
-                reviewOwnsInput = walkingReviewActive = false;
+                reviewOwnsInput = walkingReviewActive = false; runRequested=false;
             }
             Debug.Log("WUXIA_WALK_REVIEW_COMPLETE " + folder + " frames=" + frames.Count);
             if (Array.IndexOf(args, "-wuxiaWalkReviewExit") >= 0) Application.Quit();
@@ -185,7 +183,7 @@ namespace MidnightMusicRoom
 
         static void WriteWalkingTrace(string folder, List<WalkingFrame> frames, bool capture)
         {
-            var csv = new StringBuilder("render_frame,segment,realtime,render_dt,simulation_dt,simulation_time,speed,phase,walk_weight,cycle_distance,facing_error,root_x,root_z,hips_x,hips_z,left_x,left_y,left_z,right_x,right_y,right_z,left_toe_x,left_toe_y,left_toe_z,right_toe_x,right_toe_y,right_toe_z,stopping,stop_phase,stop_weight,stop_landing_phase,stop_landing_weight,stop_mirrored\n");
+            var csv = new StringBuilder("render_frame,segment,realtime,render_dt,simulation_dt,simulation_time,speed,phase,walk_weight,cycle_distance,facing_error,root_x,root_z,hips_x,hips_z,left_x,left_y,left_z,right_x,right_y,right_z,left_toe_x,left_toe_y,left_toe_z,right_toe_x,right_toe_y,right_toe_z,source_phase,run_weight,running,action\n");
             var concat = new StringBuilder("ffconcat version 1.0\n");
             for (int i = 0; i < frames.Count; i++)
             {
@@ -195,9 +193,9 @@ namespace MidnightMusicRoom
                     f.phase, f.walkWeight, f.cycleDistance, f.facingError, f.root.x, f.root.z, f.hips.x, f.hips.z,
                     f.leftFoot.x, f.leftFoot.y, f.leftFoot.z, f.rightFoot.x, f.rightFoot.y, f.rightFoot.z,
                     f.leftToe.x, f.leftToe.y, f.leftToe.z, f.rightToe.x, f.rightToe.y, f.rightToe.z,
-                    f.stopping ? 1 : 0, f.stopPhase, f.stopWeight, f.stopLandingPhase, f.stopLandingWeight, f.stopMirrored ? 1 : 0 })
+                    f.sourcePhase, f.runWeight, f.running ? 1 : 0 })
                     csv.Append(',').Append(value.ToString("F6", CultureInfo.InvariantCulture));
-                csv.Append('\n');
+                csv.Append(',').Append(f.action).Append('\n');
                 double duration = i + 1 < frames.Count ? frames[i + 1].realtime - f.realtime : f.renderDelta;
                 if (capture) concat.Append("file '").Append(f.file).Append("'\nduration ")
                     .Append(duration.ToString("F9", CultureInfo.InvariantCulture)).Append('\n');

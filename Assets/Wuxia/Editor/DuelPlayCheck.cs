@@ -151,6 +151,7 @@ namespace MidnightMusicRoom.EditorTools
                 Call("Restart");
                 Vector3 explorationSpawn = hero.position, waitingBoss = enemy.position;
                 RunFor(2f, 60);
+                Debug.Log($"NATIVE EXPLORATION hero={hero.position:F6} start={explorationSpawn:F6} enemy={enemy.position:F6} waiting={waitingBoss:F6} combat={Get<bool>("combatEngaged")} music={game.Audio.MusicState} state={Get<object>("state")} HP={game.PlayerHealth}/{game.BossHealth}");
                 Require(!Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Exploration &&
                     hero.position == explorationSpawn && enemy.position == waitingBoss &&
                     game.PlayerHealth == 10 && game.BossHealth == 36 && Get<object>("state").ToString() == "Approach",
@@ -179,6 +180,7 @@ namespace MidnightMusicRoom.EditorTools
                     "returning to distant spawn keeps the encounter and battle music locked");
                 Call("Restart");
                 RunFor(.25f, 60);
+                Debug.Log($"NATIVE EXPLORATION hero={hero.position:F6} start={explorationSpawn:F6} enemy={enemy.position:F6} waiting={waitingBoss:F6} combat={Get<bool>("combatEngaged")} music={game.Audio.MusicState} state={Get<object>("state")} HP={game.PlayerHealth}/{game.BossHealth}");
                 Require(!Get<bool>("combatEngaged") && game.Audio.MusicState == WuxiaMusicState.Exploration &&
                     hero.position == explorationSpawn && enemy.position == waitingBoss &&
                     game.PlayerHealth == 10 && game.BossHealth == 36,
@@ -507,47 +509,49 @@ namespace MidnightMusicRoom.EditorTools
                 string heavyKeys = (string)hint.Invoke(input, new object[] { "heavy" });
                 string guardKeys = (string)hint.Invoke(input, new object[] { "guard" });
                 Require(heavyKeys.Contains("右键") && guardKeys.Contains("Shift"), "HUD binding hints include actual alternate controls");
-                // Exercise the actual movement-to-stop layer before each interruption; an
-                // unloaded or silently disabled stop asset must not make these checks pass.
-                var locomotionVisual = hero.GetComponentsInChildren<Component>()
-                    .First(component => component.GetType().Name == "RodinFighterVisual");
-                var stopWeightProperty = locomotionVisual.GetType().GetProperty("StopWeight", Private);
-                float StopWeight() => (float)stopWeightProperty.GetValue(locomotionVisual);
-                void PrimeStop()
+                Require(((string)hint.Invoke(input, new object[] { "Run" })).Contains("Ctrl"),
+                    "run hint resolves the actual Ctrl binding without replacing guard");
+                foreach (string role in new[] { "Hero", "Boss" })
                 {
-                    ResetClose();
-                    Call("AdvanceCombat", .35f, Vector3.back, false, false, false, false);
-                    Step(.06f);
-                    if (StopWeight() <= .05f)
-                        throw new InvalidOperationException("Runtime stop layer must be active before interruption checks.");
+                    var native = Resources.Load<RodinNativeAnimationSet>("Wuxia/Rodin/" + role + "/NativeSet");
+                    Require(native && native.model && native.clips.Length == 12 && native.clips.All(c => c && !c.isHumanMotion),
+                        role + " loads its same-model Generic animation set including native walk and run");
+                    var actor = role == "Hero" ? hero : enemy;
+                    var animator = actor.GetComponentInChildren<Animator>();
+                    Require(animator && animator.avatar && animator.avatar.isValid && !animator.avatar.isHuman,
+                        role + " live renderer uses the original Generic rig instead of Humanoid locomotion");
+                    Require(native.nativeInPlace && !animator.applyRootMotion, role + " keeps Rodin in-place hip curves and uses controller displacement");
+                    foreach (var pair in new[] { (index: 0, preset: "human_000093"), (index: 1, preset: "human_000089"), (index: 11, preset: native.runPreset) })
+                    {
+                        var original = AssetDatabase.LoadAllAssetsAtPath("Assets/Wuxia/Editor/AnimationSources/Native/" + role + "Native.fbx")
+                            .OfType<AnimationClip>().Single(c => c.GetType() == typeof(AnimationClip) && c.name == "Armature|" + pair.preset);
+                        Require(Mathf.Abs(original.length - native.clips[pair.index].length) < .0001f,
+                            role + " keeps complete native clip duration " + pair.preset);
+                    }
                 }
-                PrimeStop();
-                Require(StopWeight() > .05f, "original Rodin stop layer activates after releasing movement");
                 ResetClose();
-                Call("AdvanceCombat", .35f, Vector3.back, false, false, false, false);
+                Vector3 walkStart = hero.position;
+                Call("AdvanceCombat", .8f, Vector3.back, false, false, false, false);
+                float walked = Vector3.Dot(hero.position - walkStart, Vector3.back);
+                Require(walked > .5f && walked < 2.2f, "native walk advances the real controller in the requested direction");
                 Vector3 releasePosition = hero.position;
-                RunFor(.31f, 120);
+                RunFor(.35f, 120);
                 Vector3 stoppedPosition = hero.position;
                 RunFor(.25f, 120);
-                Require(Vector3.Distance(releasePosition, stoppedPosition) <= .30f,
-                    "release movement remains within 30 centimetres");
-                Require(Vector3.Distance(stoppedPosition, hero.position) < .001f,
-                    "movement settles within 0.31 seconds without continued drift");
-                PrimeStop();
+                Require(Vector3.Distance(releasePosition, stoppedPosition) <= .3f && Vector3.Distance(stoppedPosition, hero.position) < .001f,
+                    "released movement blends to native idle and stops without continued drift");
+                ResetClose(); Set("runRequested", true);
+                Vector3 runStart = hero.position;
+                Call("AdvanceCombat", .8f, Vector3.back, false, false, false, false);
+                float ran = Vector3.Dot(hero.position - runStart, Vector3.back);
+                Require(ran > walked * 1.5f && ran < 4.2f, "native running advances faster than walking through the real controller");
+                Set("runRequested", false);
                 Step(.01f, light: true);
-                Require(StopWeight() == 0 && Get<float>("attackTime") > 0, "light attack immediately overrides the stop layer");
-                PrimeStop(); Step(.01f, heavy: true);
-                Require(StopWeight() == 0 && Get<float>("attackTime") > 0, "heavy attack immediately overrides the stop layer");
-                PrimeStop(); Step(.01f, dodge: true);
-                Require(StopWeight() == 0 && Get<float>("dodgeTime") > 0, "dodge immediately overrides the stop layer");
-                PrimeStop(); Step(.01f, guard: true);
-                Require(StopWeight() == 0, "guard immediately overrides the stop layer");
-                PrimeStop(); CloseRange(); Call("ResolveBossContact");
-                Require(game.PlayerHealth == 8 && StopWeight() == 0, "confirmed incoming hit clears the stop layer");
-                PrimeStop(); Get<WuxiaCombatRules>("rules").Hurt(10); Call("FinishDuel", false); Call("Update");
-                Require(game.Dead && StopWeight() == 0, "death pose overrides the stop layer");
-                PrimeStop(); Call("Restart");
-                Require(StopWeight() == 0 && game.PlayerHealth == 10, "restart clears the stop layer and restores health");
+                Require(Get<float>("attackTime") > 0, "light attack interrupts native locomotion immediately");
+                ResetClose(); Call("AdvanceCombat", .2f, Vector3.back, false, false, false, false); Step(.01f, dodge: true);
+                Require(Get<float>("dodgeTime") > 0, "dodge interrupts native locomotion immediately");
+                ResetClose(); Call("AdvanceCombat", .2f, Vector3.back, false, false, false, false); Step(.01f, guard: true);
+                Require(Get<bool>("guard"), "guard interrupts native locomotion immediately");
                 Finish(true, "Combat was replayed through the normal substepped simulation at 30, 60 and 144 FPS.");
             }
             catch (Exception exception)

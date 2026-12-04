@@ -20,33 +20,29 @@ Has Float MSAA: 1
 Has Float Filtering: 1
 ReadWrite Texture Tier: 2
 Begin MonoManager ReloadAssembly
-- Finished resetting the current domain, in  0.003 seconds
+- Finished resetting the current domain, in  0.004 seconds
 [Physics::Module] Selected backend (deferred post-plugins).
 [Physics::Module] Name: PhysX
 [Physics::Module] Id: 0xf2b8ea05
 [Physics::Module] SDK Version: 4.1.2
 [Physics::Module] Integration Version: 1.0.0
 [Physics::Module] Threading Mode: Multi-Threaded
-Metal RecreateSurface[0xa70e709c0]: surface size 1600x900
-UnloadTime: 0.600166 ms
-[Wuxia Water] Reflection capture started: id=3, previousRealtime=False, temporaryRealtime=True
-[Wuxia Water] Reflection capture complete: texture=128px, mode=Custom, textureRetained=True, realtimeRestored=False, bounds=Center: (31.00, -1.70, 23.00), Extents: (120.00, 16.00, 120.00), boxProjection=False
-[Wuxia Water] MIT_终庭浅水: shader=UberStylizedWater, supported=True, queue=3000, probes=1, normal=True, refraction=True, shoreFade=1, fresnel=2.1
-[Wuxia Water] MIT_远处水面_不可行走: shader=UberStylizedWater, supported=True, queue=3000, probes=1, normal=True, refraction=True, shoreFade=1, fresnel=3
+Metal RecreateSurface[0xb18d6d800]: surface size 1600x900
+UnloadTime: 0.712750 ms
 WUXIA_CAPTURE_COMPLETE /Users/nova/Library/Application Support/com.Unity-Technologies.com.unity.template.urp-blank/ReleaseScreens
-Thread 0x16f4c7000 may have been prematurely finalized
+Thread 0x16d95f000 may have been prematurely finalized
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
 Input Polling Thread exited.
 Input System module state changed to: Shutdown.
-Thread 0x16e157000 may have been prematurely finalized
-Thread 0x16e26f000 may have been prematurely finalized
-Thread 0x16e1e3000 may have been prematurely finalized
-Thread 0x16e2fb000 may have been prematurely finalized
-Thread 0x16e387000 may have been prematurely finalized
-Thread 0x16e413000 may have been prematurely finalized
-Thread 0x16e49f000 may have been prematurely finalized
-Thread 0x16e52b000 may have been prematurely finalized
-Thread 0x16e5b7000 may have been prematurely finalized
+Thread 0x16c81f000 may have been prematurely finalized
+Thread 0x16c5ef000 may have been prematurely finalized
+Thread 0x16c937000 may have been prematurely finalized
+Thread 0x16c707000 may have been prematurely finalized
+Thread 0x16ca4f000 may have been prematurely finalized
+Thread 0x16c8ab000 may have been prematurely finalized
+Thread 0x16c9c3000 may have been prematurely finalized
+Thread 0x16c793000 may have been prematurely finalized
+Thread 0x16c67b000 may have been prematurely finalized
 CodeReloadManager destroyed

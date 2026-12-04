@@ -2,54 +2,57 @@
     "sourceScene": "Assets/Scenes/FreeCombatPrototype.unity",
     "layout": "Assets/MidnightMusicRoom/Config/BC1RearLevel.asset",
     "layoutGuid": "f3e23c38aec7642f9ba912dcc241c26b",
-    "notes": "OUTDOOR: only the 49 original walkable ground colliders plus 3 gate blockers. All old walls, roofs, ceilings, indoor columns and furniture colliders excluded. Original BuildFree + BuildLevel(connected=true), original BuildApproachRamp and DoorStop. E uses original private Slab constructors with original X/H arrays at static Upper+H. All platform gaps remain physical.",
-    "physicsColliders": 53,
-    "groundColliders": 49,
-    "artSurfaces": 250,
+    "notes": "FLAT OUTDOOR: original BuildFree/BuildLevel route, doorway XZ and encounter markers retained; all gameplay ground and markers are Y=0. One continuous 480m soil-textured plane fills all former bridge gaps and replaces stairs/platforms. Three gate groups retain four blocker colliders shifted to ground. No old walls, roofs, vertical skirts, water or reflection capture. artSurfaces is source-route metadata only, not rendered Rodin placements.",
+    "buildMode": "FlatOutdoor",
+    "physicsColliders": 5,
+    "groundColliders": 1,
+    "artSurfaces": 227,
+    "originalGroundReferences": 49,
+    "terrainMeshes": 1,
     "bridgeSupports": [
         {
             "x": 8.399999618530273,
-            "y": 0.36000001430511475,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 10.800000190734863,
-            "y": 0.36000001430511475,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 13.199999809265137,
-            "y": 0.5099999904632568,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 15.600000381469727,
-            "y": 0.6600000262260437,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 18.0,
-            "y": 0.6600000262260437,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 20.399999618530273,
-            "y": 0.6600000262260437,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 22.799999237060547,
-            "y": 0.5099999904632568,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 25.200000762939453,
-            "y": 0.36000001430511475,
+            "y": 0.0,
             "z": 47.400001525878906
         },
         {
             "x": 27.600000381469727,
-            "y": 0.36000001430511475,
+            "y": 0.0,
             "z": 47.400001525878906
         }
     ],

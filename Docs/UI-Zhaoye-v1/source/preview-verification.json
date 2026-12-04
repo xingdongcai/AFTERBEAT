@@ -92,6 +92,12 @@
           "font": "NotoUI, sans-serif",
           "height": 40,
           "inBounds": true
+        },
+        {
+          "text": "Ctrl",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
+          "inBounds": true
         }
       ]
     },
@@ -131,6 +137,12 @@
           "text": "W / A / S / D",
           "font": "NotoUI, sans-serif",
           "height": 52,
+          "inBounds": true
+        },
+        {
+          "text": "Ctrl",
+          "font": "NotoUI, sans-serif",
+          "height": 40,
           "inBounds": true
         },
         {

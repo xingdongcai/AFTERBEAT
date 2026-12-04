@@ -152,7 +152,7 @@ namespace MidnightMusicRoom
                 telegraphRenderQueue = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").GetComponent<Renderer>().sharedMaterial.renderQueue : -1,
                 telegraphPlaneY = transform.Find("AttackTelegraph") ? transform.Find("AttackTelegraph").position.y : -999,
                 unity = Application.unityVersion,
-                note = "Short standalone visual fixture, not a full-route playthrough or sustained combat benchmark. After the entrance exploration image, this capture selects the final encounter for water/UI inspection; route progression is verified separately."
+                note = "Short standalone visual fixture, not a full-route playthrough or sustained combat benchmark. After the entrance exploration image, this capture selects the final encounter for flat-ground/UI inspection; route progression is verified separately."
             };
             File.WriteAllText(Path.Combine(folder, "CaptureReport.json"), JsonUtility.ToJson(report, true));
             ScreenCapture.CaptureScreenshot(Path.Combine(folder, "Gameplay.png"));

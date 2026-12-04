@@ -1,6 +1,6 @@
 PASS — 208 assertions
-UTC: 2026-12-04T06:50:53.5277740Z
-PASS Both actual Rodin Humanoid character visuals are present
+UTC: 2026-12-04T12:33:05.0478560Z
+PASS Both actual Rodin character visuals are present
 PASS Both actual sword anchors bind to initialized effects
 PASS Hero blade endpoints belong to actual fighter hierarchy
 PASS Hero actual blade length is plausible: 0.780 m
@@ -132,50 +132,50 @@ PASS Particle system obeys local budget: MapleLeaves
 PASS Particle system obeys local budget: InkFragments
 PASS Baked original Clockyard collision prefab is available for surface regression
 PASS Real legacy collision adapter belongs to the isolated VFX scene
+PASS Legacy collision prefab was baked for the current FlatOutdoor route
 PASS Scoped editor activation selects the isolated legacy adapter
-PASS Entrance queries the actual baked ground height
-PASS Entrance uses the legacy map's water classification
+PASS Entrance queries actual baked continuous ground at world Y=0
+PASS Entrance is ordinary dry stone without water
 PASS Entrance has actual warning geometry at world Y=0.028
 PASS Entrance surface projection does not modify authoritative attack origin
 PASS Entrance emits outside the original small court bounds
-PASS Entrance step particles use actual surface height
-PASS Entrance does not emit the opposite surface material
+PASS Entrance step dust uses actual flat surface height
+PASS Entrance emits no water droplets
 PASS Entrance has no water ripple
-PASS Upper guard court queries the actual baked ground height
-PASS Upper guard court uses the legacy map's water classification
-PASS Upper guard court has actual warning geometry at world Y=0.388
-PASS Upper guard court surface projection does not modify authoritative attack origin
-PASS Upper guard court emits outside the original small court bounds
-PASS Upper guard court step particles use actual surface height
-PASS Upper guard court does not emit the opposite surface material
-PASS Upper guard court has no water ripple
-PASS Lower dry floor queries the actual baked ground height
-PASS Lower dry floor uses the legacy map's water classification
-PASS Lower dry floor has actual warning geometry at world Y=-3.212
-PASS Lower dry floor surface projection does not modify authoritative attack origin
-PASS Lower dry floor emits outside the original small court bounds
-PASS Lower dry floor step particles use actual surface height
-PASS Lower dry floor does not emit the opposite surface material
-PASS Lower dry floor has no water ripple
-PASS Lower shallow water queries the actual baked ground height
-PASS Lower shallow water uses the legacy map's water classification
-PASS Legacy shallow water retains its authored world surface at -3.237 m
-PASS Lower shallow water has actual warning geometry at world Y=-3.209
-PASS Lower shallow water surface projection does not modify authoritative attack origin
-PASS Lower shallow water emits outside the original small court bounds
-PASS Lower shallow water step particles use actual surface height
-PASS Lower shallow water does not emit the opposite surface material
-PASS Lower shallow water actual water rings sit above their own surface
-PASS Cross-floor warning at upper floor has actual warning geometry at world Y=0.388
-PASS Cross-floor warning at lower floor has actual warning geometry at world Y=-3.212
-PASS Cross-floor warning has nonempty sector geometry
-PASS Cross-floor warning sector geometry is finite
-PASS Cross-floor warning drawn outer edge matches authoritative radius
-PASS Cross-floor warning both drawn side edges match authoritative half-angle
-PASS Lower-floor dodge droplets retain their surface-relative launch height
-PASS Lower-floor dodge actual water rings sit above their own surface
-PASS Supported lower-floor death dust stays relative to its surface, never clamped to zero
-PASS Supported lower-floor death actual water rings sit above their own surface
+PASS Guard court queries actual baked continuous ground at world Y=0
+PASS Guard court is ordinary dry stone without water
+PASS Guard court has actual warning geometry at world Y=0.028
+PASS Guard court surface projection does not modify authoritative attack origin
+PASS Guard court emits outside the original small court bounds
+PASS Guard court step dust uses actual flat surface height
+PASS Guard court emits no water droplets
+PASS Guard court has no water ripple
+PASS Final court west queries actual baked continuous ground at world Y=0
+PASS Final court west is ordinary dry stone without water
+PASS Final court west has actual warning geometry at world Y=0.028
+PASS Final court west surface projection does not modify authoritative attack origin
+PASS Final court west emits outside the original small court bounds
+PASS Final court west step dust uses actual flat surface height
+PASS Final court west emits no water droplets
+PASS Final court west has no water ripple
+PASS Final court center queries actual baked continuous ground at world Y=0
+PASS Final court center is ordinary dry stone without water
+PASS Final court center has actual warning geometry at world Y=0.028
+PASS Final court center surface projection does not modify authoritative attack origin
+PASS Final court center emits outside the original small court bounds
+PASS Final court center step dust uses actual flat surface height
+PASS Final court center emits no water droplets
+PASS Final court center has no water ripple
+PASS Cross-region warning at guard court has actual warning geometry at world Y=0.028
+PASS Cross-region warning at final court has actual warning geometry at world Y=0.028
+PASS Cross-region warning has nonempty sector geometry
+PASS Cross-region warning sector geometry is finite
+PASS Cross-region warning drawn outer edge matches authoritative radius
+PASS Cross-region warning both drawn side edges match authoritative half-angle
+PASS Final-court dodge emits actual dust above the flat stone surface
+PASS Final-court dodge emits no water droplets or ripples
+PASS Final-court death emits actual dust above the flat stone surface
+PASS Final-court death emits no water droplets or ripples
 PASS Missing-ground fixture has no legacy support collider
 PASS Missing-ground warning preserves supplied negative height has actual warning geometry at world Y=-5.372
 PASS Missing-ground steps and dodges emit no floating dust or water

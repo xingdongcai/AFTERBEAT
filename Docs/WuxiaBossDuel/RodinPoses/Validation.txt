@@ -1,1 +1,1 @@
-PASS Hero and Boss Humanoid avatars, mapped arms and legs, eleven retargeted animations including original Quaternius Sword_Regular_C BossSlam, hand-attached independent sword. Pose PNG files rendered from Unity.
+PASS Hero and Boss same-model Generic rigs, original native forward Idle/Walk/Run and mechanically bound CC0 combat, hand-attached independent sword. Pose PNGs require visual inspection.

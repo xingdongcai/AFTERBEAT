@@ -1,0 +1,167 @@
+{
+  "checkedAtUtc": "2026-12-04T10:23:56.075006+00:00",
+  "purpose": "Current Hero and Boss each receive their own model, skeleton and complete forward native Idle, Walking, Jogging and optional Sprint. No cross-character locomotion retargeting.",
+  "presetLabels": {
+    "human_000093": "Standing idle",
+    "human_000089": "Walking",
+    "human_000029": "Jogging",
+    "human_000067": "Two-cycle sprint"
+  },
+  "selectedRun": "human_000029",
+  "boneTemplate": "human",
+  "exportFormat": "fbx",
+  "exportSkeleton": "rodin (default)",
+  "inPlace": false,
+  "submissionCount": 2,
+  "costCreditsPerSubmissionAccordingToOfficialPricing": 0.5,
+  "pricingSource": "https://docs.hyper3d.ai/en/api-specification/rigging#pricing",
+  "status": "downloaded; Unity import and visual validation pending",
+  "assets": {
+    "Hero": {
+      "taskId": "afa79de5-7d80-4f50-8740-c06bc17cdc1e",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBody.glb",
+      "sourceSha256": "17da5d75998cee3e1f981af561bae5249b66399ac9b7e089d110c2efac71557b",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/HeroNative.fbx",
+      "outputSha256": "a811bc3a9fe4ed40547833f5d6dee4eb7b181e06673120acfe9df1f6e6908819",
+      "outputBytes": 6966764,
+      "nativeTakes": [
+        "Armature|human_000029",
+        "Armature|human_000067",
+        "Armature|human_000089",
+        "Armature|human_000093"
+      ],
+      "vertices": 25735,
+      "polygons": 36022,
+      "limbBones": 52,
+      "materials": [
+        {
+          "embeddedTextureBytes": 2870033,
+          "embeddedTextureSha256": "86c80c3d5d78619ed7e73c48404133465fd986398ebe6e892e911e48219a22a8"
+        }
+      ],
+      "materialCompatibility": {
+        "checkedAtUtc": "2026-12-04T10:26:00.650115+00:00",
+        "material": "Assets/Wuxia/Resources/Wuxia/Rodin/Hero/Materials/Material_0.mat",
+        "baseMapGuid": "4fcc046cd84a74395970d7bf6f742e6c",
+        "baseMapFile": "Assets/Wuxia/Resources/Wuxia/Rodin/Hero/texture_diffuse.png",
+        "baseMapSha256": "86c80c3d5d78619ed7e73c48404133465fd986398ebe6e892e911e48219a22a8",
+        "embeddedBaseMapBytesIdentical": true,
+        "comparisonRig": "Assets/Wuxia/Resources/Wuxia/Rodin/Hero/HeroRig.fbx",
+        "geometryArraysExactlyEqual": {
+          "Vertices": true,
+          "PolygonVertexIndex": true,
+          "Edges": true,
+          "LayerElementUV.UV": true,
+          "LayerElementUV.UVIndex": true
+        }
+      },
+      "takeTiming": [
+        {
+          "take": "Armature|human_000029",
+          "startFbxTicks": 0,
+          "endFbxTicks": 118544472200,
+          "durationSeconds": 2.566666666666667,
+          "sourceFramesAt30Fps": 78,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000067",
+          "startFbxTicks": 0,
+          "endFbxTicks": 49265235200,
+          "durationSeconds": 1.0666666666666667,
+          "sourceFramesAt30Fps": 33,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000089",
+          "startFbxTicks": 0,
+          "endFbxTicks": 47725696600,
+          "durationSeconds": 1.0333333333333334,
+          "sourceFramesAt30Fps": 32,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000093",
+          "startFbxTicks": 0,
+          "endFbxTicks": 384884650000,
+          "durationSeconds": 8.333333333333334,
+          "sourceFramesAt30Fps": 251,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        }
+      ]
+    },
+    "Boss": {
+      "taskId": "ffc357ff-336b-4ad2-a4bf-5a939a81e1de",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Boss/BossBody.glb",
+      "sourceSha256": "bd7fc9d1bad5269a36c5a4beb0b4fbc388ec1c78c9a34a16fac4d08ce188ea45",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/BossNative.fbx",
+      "outputSha256": "d3a60d4003827847c926fa9e26a37a03918b4507b08fb4c088766fe319b9b952",
+      "outputBytes": 7286076,
+      "nativeTakes": [
+        "Armature|human_000029",
+        "Armature|human_000067",
+        "Armature|human_000089",
+        "Armature|human_000093"
+      ],
+      "vertices": 20517,
+      "polygons": 34950,
+      "limbBones": 52,
+      "materials": [
+        {
+          "embeddedTextureBytes": 3359110,
+          "embeddedTextureSha256": "8a9eefbf166b70076488f9114d07afdee84c642b470bdc108ec36f1cc519e21f"
+        }
+      ],
+      "materialCompatibility": {
+        "checkedAtUtc": "2026-12-04T10:26:00.723619+00:00",
+        "material": "Assets/Wuxia/Resources/Wuxia/Rodin/Boss/Materials/Material_0.mat",
+        "baseMapGuid": "5cfd9899b031743bea0fee3dbff9a74a",
+        "baseMapFile": "Assets/Wuxia/Resources/Wuxia/Rodin/Boss/texture_diffuse.png",
+        "baseMapSha256": "8a9eefbf166b70076488f9114d07afdee84c642b470bdc108ec36f1cc519e21f",
+        "embeddedBaseMapBytesIdentical": true,
+        "comparisonRig": "Assets/Wuxia/Resources/Wuxia/Rodin/Boss/BossRig.fbx",
+        "geometryArraysExactlyEqual": {
+          "Vertices": true,
+          "PolygonVertexIndex": true,
+          "Edges": true,
+          "LayerElementUV.UV": true,
+          "LayerElementUV.UVIndex": true
+        }
+      },
+      "takeTiming": [
+        {
+          "take": "Armature|human_000029",
+          "startFbxTicks": 0,
+          "endFbxTicks": 118544472200,
+          "durationSeconds": 2.566666666666667,
+          "sourceFramesAt30Fps": 78,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000067",
+          "startFbxTicks": 0,
+          "endFbxTicks": 49265235200,
+          "durationSeconds": 1.0666666666666667,
+          "sourceFramesAt30Fps": 33,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000089",
+          "startFbxTicks": 0,
+          "endFbxTicks": 47725696600,
+          "durationSeconds": 1.0333333333333334,
+          "sourceFramesAt30Fps": 32,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        },
+        {
+          "take": "Armature|human_000093",
+          "startFbxTicks": 0,
+          "endFbxTicks": 384884650000,
+          "durationSeconds": 8.333333333333334,
+          "sourceFramesAt30Fps": 251,
+          "playbackPolicy": "Complete original take, forward, no mirrored/reversed/cropped/held lower-body pose"
+        }
+      ]
+    }
+  }
+}

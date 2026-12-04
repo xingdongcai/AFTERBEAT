@@ -1,0 +1,1 @@
+Historical source experiments and wrong-facing rig audits. Superseded by current OriginalHero/OriginalBoss, GroundDiagnostic.txt and SOURCE.json. Not current visual acceptance.

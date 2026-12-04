@@ -1,171 +1,103 @@
 {
   "title": "照夜 · 序章「水庭问剑」",
   "date": "2026-12-04",
-  "timezone": "Asia/Hong_Kong",
-  "scope": "Complete reused outdoor level: four encounters, original bridge and stairs, two checkpoints, final exit",
   "branch": "wuxia-competition",
+  "scope": "Complete reused outdoor route, flat handpainted soil, four encounters, two checkpoints and final exit. Corrected-facing same-character Rodin native skeleton and in-place animation.",
   "unity": "6000.6.12f1",
-  "renderer": "URP / Metal / macOS",
   "build": "Builds/WuxiaBossDuel.app",
-  "status": "full_outdoor_level_built_and_validated_with_documented_gait_limits",
-  "assets": {
-    "independentRodinPrefabTypes": 12,
-    "humanoidCharacters": 2,
-    "retargetedAnimationTypes": 11,
-    "sfxCueTypes": 30,
-    "sfxVariants": 70,
-    "environmentLoops": 3,
-    "uiTextures": 21,
-    "chineseFonts": 2,
-    "rodinTypesInstantiatedInFullLevel": [
-      "Hero",
-      "Boss",
-      "Sword",
-      "GateFrame",
-      "DoorLeaf",
-      "Maple",
-      "MapleCanopy",
-      "Lantern",
-      "Flag",
-      "Rocks",
-      "RocksWide",
-      "RocksTall"
-    ],
-    "characterInstancesInFullLevel": 5,
-    "animationCountScope": "11 primary original-source actions plus one standard Walking mirror variant; rejected 106 Stop resources are inactive historical candidates",
-    "terrainMeshesReused": 49,
-    "terrainColliders": 49,
-    "gateBlockers": 4,
-    "activeMirrorVariants": 1
-  },
-  "verification": {
-    "core": {
+  "status": "built_and_validated_flat_native_revision",
+  "buildIdentity": "BuildIdentity.json",
+  "validation": {
+    "nativeBoneEquality": {
       "passed": true,
-      "assertions": 2568,
-      "report": "CoreValidation.txt",
-      "note": "Historical original-core baseline, not freshly rerun for this art and locomotion revision."
+      "samplesPerCharacter": 810,
+      "maxRotationErrorDegrees": 0,
+      "maxScaleError": 0,
+      "maxLocalTranslationError": 2.28114572e-09,
+      "report": "NativeLocomotion/GroundDiagnostic.txt"
+    },
+    "nativePoses": {
+      "passed": true,
+      "report": "RodinPoses/Validation.txt",
+      "visualInspection": "Current front/side Hero/Boss idle, walking and running; no wrong-facing anatomy or buried idle soles."
     },
     "gameplay": {
       "passed": true,
-      "checks": 93,
+      "checks": 102,
       "report": "GameplayValidation.txt",
-      "simulatedFrameRates": [
-        30,
-        60,
-        144
-      ],
-      "includes": "beat independence, encounter lock, combat/UI gates, bounded stop and eight action/reset interruptions"
+      "includes": "Beat-independent damage, flinch, interruption; 30/60/144 FPS; controller walk/run/stop and combat interrupts."
+    },
+    "flatGeometry": {
+      "passed": true,
+      "checks": 139,
+      "report": "LegacyLevel/Validation.json"
+    },
+    "fullRoute": {
+      "passed": true,
+      "checks": 58,
+      "report": "LegacyLevel/FullRunValidation.json",
+      "scope": "Actual normal controller inputs, all four fights and two checkpoints to exit."
     },
     "vfx": {
       "passed": true,
-      "assertions": 208,
+      "checks": 208,
       "report": "VFXRedesign/Validation/Validation.txt",
-      "kind": "isolated actual Unity renders and fixed-pool/geometry checks"
+      "scope": "Fresh flat dry-ground assertions, not prior multilevel 208."
+    },
+    "ui": {
+      "passed": true,
+      "resources": 25,
+      "resourceReport": "../UI-Zhaoye-v1/source/unity-resource-validation.json",
+      "runHintReport": "../UI-Zhaoye-v1/source/run-binding-verification.json",
+      "currentScreens": "ReleaseScreens/",
+      "scope": "Current 1600x900 Ctrl Controls/Exploration independently reviewed; prior full typography validation retained for unchanged UI rendering."
     },
     "audio": {
       "passed": true,
       "checks": 94,
-      "report": "../WuxiaAudio/UnityValidation.txt"
+      "report": "../WuxiaAudio/UnityValidation.txt",
+      "scope": "Prior unchanged audio module validation; current final build uses same module/profile/music and recorded actual combat SFX."
     },
-    "poses": {
+    "nativeWalking": {
       "passed": true,
-      "report": "RodinPoses/Validation.txt",
-      "skinBinding": "RodinPoses/SkinBinding.txt"
-    },
-    "uiResources": {
-      "passed": true,
-      "report": "../UI-Zhaoye-v1/source/unity-resource-validation.json",
-      "resourceCount": 25
-    },
-    "standalone": {
-      "passed": true,
-      "resolution": [
-        1600,
-        900
-      ],
-      "captureReport": "FinalScreens/CaptureReport.json",
-      "screens": [
-        "FinalScreens/Title.png",
-        "FinalScreens/Exploration.png",
-        "FinalScreens/Gameplay.png",
-        "FinalScreens/Pause.png",
-        "FinalScreens/Controls.png",
-        "FinalScreens/Victory.png",
-        "FinalScreens/Defeat.png"
-      ],
-      "playerLog": "FinalScreens/Player.log",
-      "exceptionsOrShaderErrors": false,
-      "telegraphVisibleInActualWaterCourt": true,
-      "titleAndHudColorsPassed": true,
-      "colorReport": "../UI-Zhaoye-v1/source/standalone-color-check.json",
-      "observedDevice": "Apple M4",
-      "uiReview": "../UI-Zhaoye-v1/source/standalone-ui-review.json",
-      "shutdownNotes": "Unity Mono printed thread-finalization notices during clean automatic exit; no gameplay exception or shader compile error was logged.",
-      "note": "Final current-runtime macOS build: 12 UI screens and final encounter visual fixture pass. Whole-route actual-input gameplay is covered separately by FullRunValidation. Earlier two-aspect UI color evidence is preserved unchanged.",
-      "uiFlow": "FinalScreens/CompleteUiFlow.txt",
-      "hashes": "FinalScreens/SHA256.json"
-    },
-    "build": {
-      "passed": true,
-      "platform": "macOS",
-      "unityBridgeResult": "success:true, action:build, message:Completed",
-      "executable": "Builds/WuxiaBossDuel.app/Contents/MacOS/Zhaoye - Water Court",
-      "identity": "BuildIdentity.json"
-    },
-    "legacyFullRun": {
-      "passed": true,
-      "checks": 67,
-      "report": "LegacyLevel/FullRunValidation.json",
-      "utc": "2026-12-04T09:00:01.2851920Z",
-      "type": "actual normal inputs, four encounters, entire route; no damage writes or path teleports"
-    },
-    "legacyGeometry": {
-      "passed": true,
-      "checks": 116,
-      "report": "LegacyLevel/Validation.json"
-    },
-    "water": {
-      "passed": true,
-      "report": "OutdoorArtDirection/WaterReflectionReview/Review.json"
-    },
-    "walking": {
-      "passed": true,
-      "scope": "bounded control response and no observed stride reversal, large jump, raised-foot freeze or uncontrolled continuation in the recorded scenarios",
+      "frames": 992,
       "report": "WalkingReview/RuntimeReview.json",
-      "independentReview": "WalkingReview/IndependentReview.md",
-      "video": "WalkingReview/Wuxia-Walking-Review.mp4",
-      "frameCount": 834,
-      "naturalGaitUnqualifiedPass": false,
-      "limits": "Original broad stance; centimetre-scale retargeting error, including about 9 cm maximum low-toe deviation during the first restart blend."
+      "video": "NativeLocomotion/Runtime/Native-Walk-Run.mp4",
+      "scope": "Scripted real-controller input, not manual playthrough. Character and binding code identical to final build; final ground-only tessellation occurred after this clip."
     },
-    "combatRecording": {
+    "combatVideo": {
       "passed": true,
       "samples": 11,
-      "bgmVolume": 0,
-      "effectsVolume": 1,
       "report": "CombatReview/CombatReview.json",
       "video": "CombatReview/Wuxia-Beat-Independent-Review.mp4",
-      "note": "Fixed comparisons and actual reachable counters after guard/rush/slam; segment-start placement is an explicit fixture."
+      "bgm": 0,
+      "sfx": 1,
+      "scope": "Final build. Equal strike outcomes across phases, reachable counters after guard/thrust/slam. Segment-start placements are fixtures."
     }
   },
+  "terrain": {
+    "flat": true,
+    "groundY": 0,
+    "water": false,
+    "source": "https://opengameart.org/content/handpainted-textures-dirt-rock",
+    "author": "knik1985",
+    "file": "Text2.png",
+    "license": "CC0 1.0",
+    "originalBytesUnchanged": true
+  },
   "music": {
-    "loadedMusicTracks": 3,
     "title": "MistCourtyard_Title_Exploration",
     "exploration": "WaterCourt_Aligned_FadeIn",
     "battle": "WaterCourt_Aligned_Battle",
-    "paired": true,
+    "pairedSources": true,
     "musicSources": 4,
-    "fadeSeconds": 4,
-    "disengageHoldSeconds": 4,
-    "victoryAndDefeat": "short result cues; no separate long tracks"
+    "fadeSeconds": 4
   },
-  "knownLimitations": [
-    "Single complete outdoor level, not a multi-map campaign.",
-    "Cubemap reflection uses a retained 128px capture; no per-frame planar mirror.",
-    "Retargeted fingers do not fully wrap the hilt in close inspection.",
-    "Validated on macOS / Apple M4; other platforms not built.",
-    "Retargeted gait retains a broad held walking stance and visible centimetre-scale foot error during some start blends; not a zero-slip or polished mocap claim."
+  "limitations": [
+    "Single outdoor level, not a multi-map campaign.",
+    "Validated on macOS Apple M4; other platforms were not built.",
+    "Original Rodin motion includes its own arm swing and clothing deformation; no bespoke sword-carry or foot-plant animation was authored.",
+    "Automated route tests, source pose comparisons and recorded scenarios do not establish all hardware performance or AAA art quality."
   ],
-  "provenance": "AssetProvenance.md",
-  "supersededNote": "Original-court baseline and rejected stop experiments remain explicitly archived. Current full-level, audio/UI/water, bounded gait and beat-independent combat evidence is separate."
+  "supersedes": "3b12a14 raised terrain and rejected reverse/held-leg binding. Historical files are explicitly archived."
 }

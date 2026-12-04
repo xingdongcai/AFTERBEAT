@@ -1,0 +1,6 @@
+Direct original model and native bones from RodinStopCandidates.fbx (HeroBody job). Byte-identical Raw copy imported Generic/NoAvatar. Complete clips sampled monotonically 0..1; no Humanoid retargeting, reverse, cropping, mirroring, masks, foot placement, or held lower body.
+093 = Standing idle; 089 = Walking; 088 = Elegant walk (NOT Running). Running must be a separately verified original catalog clip.
+Only the camera follows the mesh; floor stays at the original idle mesh minimum. Model/bones are never corrected after SampleAnimation. Grey material is for shape inspection.
+Armature|human_000088 duration=1.36666679
+Armature|human_000089 duration=1.03333342
+Armature|human_000093 duration=8.333334

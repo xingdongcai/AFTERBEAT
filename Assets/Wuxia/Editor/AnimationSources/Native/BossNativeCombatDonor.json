@@ -1,0 +1,17 @@
+{
+  "sourceSha256": "07a94ca996c5c20af55e54d954d3e26fb7db055d287774d76fff5592f7fe5ec7",
+  "derivedSha256": "05f832337242c3b271f36676e01c46569a18b2defceef5cb7f629fc9ee863a2d",
+  "offsetMeters": [
+    0,
+    0.9495064,
+    0
+  ],
+  "offsetFbxUnits": 94.95063999999999,
+  "translatedSceneRoots": [
+    "Armature",
+    "Mesh_0"
+  ],
+  "translatedRootYCurves": 4,
+  "translatedGlobalBindMatrices": 210,
+  "note": "Only one rigid world-origin translation. Original file preserved; bone-local curves, geometry, weights and tangents unchanged."
+}

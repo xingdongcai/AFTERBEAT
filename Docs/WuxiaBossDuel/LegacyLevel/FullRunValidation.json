@@ -1,6 +1,6 @@
 {
     "result": "PASS",
-    "utc": "2026-12-04T09:00:01.2851920Z",
+    "utc": "2026-12-04T12:37:35.9332220Z",
     "note": "Four real encounters and the complete original route use only StartNewLevel once and legal movement/light/heavy/guard/dodge inputs through AdvanceCombat at 120 Hz. This run never calls a defeat handler, writes health/progress, teleports waypoints, or retries after defeat. Checkpoint healing is the normal game's own behavior. Combat event records show observed damage and defenses.",
     "error": "",
     "passed": [
@@ -9,9 +9,9 @@
         "scene contains no legacy rhythm controller, platform driver, music clock rig, or beat presentation",
         "live MonoBehaviours own no BeatClock field",
         "baked source is the scene's actual BC1RearLevel asset",
-        "baked support surfaces are enabled physical colliders",
+        "one continuous flat ground collider is enabled",
         "three separately controlled gates retain real blockers",
-        "spawn, two checkpoints, boss and exit retain their original world coordinates",
+        "spawn, two checkpoints, boss and exit retain original XZ on Y=0",
         "real run begins with all three gates closed",
         "actual encounter 1 is selected in original route order",
         "enemy 1 defeated only by observed real attack contacts, damage=9",
@@ -22,31 +22,22 @@
         "R1 restores health through the game's normal checkpoint behavior",
         "actual north cloister traversal reached by continuous input",
         "actual D corner traversal reached by continuous input",
-        "bridge launch 1 reached by continuous input",
-        "bridge crossing 1 uses the actual dodge input/state",
-        "bridge crossing 1 lands on the actual next collider across 0.9m gap",
-        "first 0.9m gap has a real unsupported gravity phase before landing",
-        "bridge launch 2 reached by continuous input",
-        "bridge crossing 2 uses the actual dodge input/state",
-        "bridge crossing 2 lands on the actual next collider across 0.6m gap",
-        "bridge launch 3 reached by continuous input",
-        "bridge crossing 3 uses the actual dodge input/state",
-        "bridge crossing 3 lands on the actual next collider across 0.6m gap",
-        "bridge launch 4 reached by continuous input",
-        "bridge crossing 4 uses the actual dodge input/state",
-        "bridge crossing 4 lands on the actual next collider across 0.3m gap",
-        "bridge launch 5 reached by continuous input",
-        "bridge crossing 5 uses the actual dodge input/state",
-        "bridge crossing 5 lands on the actual next collider across 0.3m gap",
-        "bridge launch 6 reached by continuous input",
-        "bridge crossing 6 uses the actual dodge input/state",
-        "bridge crossing 6 lands on the actual next collider across 0.6m gap",
-        "bridge launch 7 reached by continuous input",
-        "bridge crossing 7 uses the actual dodge input/state",
-        "bridge crossing 7 lands on the actual next collider across 0.6m gap",
-        "bridge launch 8 reached by continuous input",
-        "bridge crossing 8 uses the actual dodge input/state",
-        "bridge crossing 8 lands on the actual next collider across 0.3m gap",
+        "continuous earth path x=9.45 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=9.45",
+        "continuous earth path x=12 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=12",
+        "continuous earth path x=14.4 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=14.4",
+        "continuous earth path x=16.65 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=16.65",
+        "continuous earth path x=19.35 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=19.35",
+        "continuous earth path x=21.6 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=21.6",
+        "continuous earth path x=24 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=24",
+        "continuous earth path x=26.25 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=26.25",
         "actual encounter 2 is selected in original route order",
         "enemy 2 defeated only by observed real attack contacts, damage=12",
         "enemy 2 includes a successful actual defense",
@@ -54,26 +45,26 @@
         "actual encounter 3 is selected in original route order",
         "enemy 3 defeated only by observed real attack contacts, damage=18",
         "enemy 3 includes a successful actual defense",
-        "actual second guard victory opens the lower-hall gate",
+        "actual second guard victory opens the final courtyard gate",
         "cross cleared E square after two real guard fights reached by continuous input",
         "actual R2 visit after guard fights reached by continuous input",
         "R2 restores health through normal checkpoint behavior",
-        "actual descending stairs after guard fights reached by continuous input",
-        "actual lower-hall entrance reached by continuous input",
+        "actual flat path after guard fights reached by continuous input",
+        "actual final courtyard entrance reached by continuous input",
         "actual encounter 4 is selected in original route order",
         "enemy 4 defeated only by observed real attack contacts, damage=36",
         "enemy 4 includes a successful actual defense",
         "actual boss defeat opens the final gate",
         "actual boss death still requires walking to the exit",
-        "lower hall after actual boss defeat reached by continuous input",
+        "final courtyard after actual boss defeat reached by continuous input",
         "final gate inside after actual boss defeat reached by continuous input",
         "four-fight run is not won from inside the final door",
         "actual full-level exit after four real fights reached by continuous input",
         "four-fight run wins only by physically reaching the final exit",
-        "full run records 75 actual enemy HP removed, eight bridge dodges and both normal checkpoints"
+        "full run records 75 actual enemy HP removed, eight continuous flat path crossings and both normal checkpoints"
     ],
-    "realSimulationSteps": 16501,
-    "simulatedSeconds": 137.496826171875,
+    "realSimulationSteps": 17189,
+    "simulatedSeconds": 143.228759765625,
     "route": [
         {
             "name": "original spawn, actual four-fight run",
@@ -234,7 +225,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -243,7 +234,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -252,7 +243,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -261,7 +252,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -270,7 +261,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -279,7 +270,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -288,7 +279,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -297,7 +288,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -306,7 +297,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -315,7 +306,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -324,7 +315,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -333,7 +324,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -342,7 +333,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -351,7 +342,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -360,7 +351,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -369,7 +360,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.654417037963867
+                "z": 3.556917428970337
             }
         },
         {
@@ -378,7 +369,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 3.943793296813965
+                "z": 3.8462936878204346
             }
         },
         {
@@ -387,7 +378,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 4.858786106109619
+                "z": 4.761288166046143
             }
         },
         {
@@ -396,7 +387,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 5.773777961730957
+                "z": 5.6762800216674805
             }
         },
         {
@@ -405,7 +396,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 6.688769817352295
+                "z": 6.591271877288818
             }
         },
         {
@@ -414,7 +405,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 7.603761672973633
+                "z": 7.506263732910156
             }
         },
         {
@@ -423,7 +414,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 8.518770217895508
+                "z": 8.421269416809082
             }
         },
         {
@@ -432,7 +423,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 9.433791160583496
+                "z": 9.33629035949707
             }
         },
         {
@@ -441,16 +432,16 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 10.348812103271484
+                "z": 10.251311302185059
             }
         },
         {
             "name": "courtyard north after real entrance fight",
-            "seconds": 19.349790573120117,
+            "seconds": 19.399789810180664,
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 10.453814506530762
+                "z": 10.44631576538086
             }
         },
         {
@@ -459,7 +450,7 @@
             "position": {
                 "x": 0.0,
                 "y": 0.02499997615814209,
-                "z": 11.263833045959473
+                "z": 11.166332244873047
             }
         },
         {
@@ -467,8 +458,8 @@
             "seconds": 20.308109283447266,
             "position": {
                 "x": 0.0,
-                "y": 0.10975062847137451,
-                "z": 12.178853988647461
+                "y": 0.02499997615814209,
+                "z": 12.081353187561035
             }
         },
         {
@@ -476,8 +467,8 @@
             "seconds": 20.816434860229492,
             "position": {
                 "x": 0.0,
-                "y": 0.3632686138153076,
-                "z": 13.09387493133545
+                "y": 0.02499997615814209,
+                "z": 12.996374130249023
             }
         },
         {
@@ -485,17 +476,17 @@
             "seconds": 21.32476043701172,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 14.008895874023438
+                "y": 0.02499997615814209,
+                "z": 13.911395072937012
             }
         },
         {
             "name": "actual R1 visit after first fight",
-            "seconds": 21.624755859375,
+            "seconds": 21.683088302612305,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 14.548908233642578
+                "y": 0.02499997615814209,
+                "z": 14.55640983581543
             }
         },
         {
@@ -503,8 +494,8 @@
             "seconds": 21.833086013793945,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 14.923916816711426
+                "y": 0.02499997615814209,
+                "z": 14.826416015625
             }
         },
         {
@@ -512,8 +503,8 @@
             "seconds": 22.341411590576172,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 15.838937759399414
+                "y": 0.02499997615814209,
+                "z": 15.741436958312988
             }
         },
         {
@@ -521,8 +512,8 @@
             "seconds": 22.8497371673584,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 16.753910064697266
+                "y": 0.02499997615814209,
+                "z": 16.656415939331055
             }
         },
         {
@@ -530,8 +521,8 @@
             "seconds": 23.358062744140625,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 17.668872833251953
+                "y": 0.02499997615814209,
+                "z": 17.571378707885742
             }
         },
         {
@@ -539,8 +530,8 @@
             "seconds": 23.86638832092285,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 18.58383560180664
+                "y": 0.02499997615814209,
+                "z": 18.48634147644043
             }
         },
         {
@@ -548,8 +539,8 @@
             "seconds": 24.374713897705078,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 19.498798370361328
+                "y": 0.02499997615814209,
+                "z": 19.401304244995117
             }
         },
         {
@@ -557,8 +548,8 @@
             "seconds": 24.883039474487305,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 20.413761138916016
+                "y": 0.02499997615814209,
+                "z": 20.316267013549805
             }
         },
         {
@@ -566,8 +557,8 @@
             "seconds": 25.39136505126953,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 21.328723907470703
+                "y": 0.02499997615814209,
+                "z": 21.231229782104492
             }
         },
         {
@@ -575,8 +566,8 @@
             "seconds": 25.899690628051758,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 22.24368667602539
+                "y": 0.02499997615814209,
+                "z": 22.14619255065918
             }
         },
         {
@@ -584,8 +575,8 @@
             "seconds": 26.408016204833984,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 23.158649444580078
+                "y": 0.02499997615814209,
+                "z": 23.061155319213867
             }
         },
         {
@@ -593,8 +584,8 @@
             "seconds": 26.91634178161621,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 24.073612213134766
+                "y": 0.02499997615814209,
+                "z": 23.976118087768555
             }
         },
         {
@@ -602,8 +593,8 @@
             "seconds": 27.424667358398438,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 24.988574981689453
+                "y": 0.02499997615814209,
+                "z": 24.891080856323242
             }
         },
         {
@@ -611,8 +602,8 @@
             "seconds": 27.932992935180664,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 25.90353775024414
+                "y": 0.02499997615814209,
+                "z": 25.80604362487793
             }
         },
         {
@@ -620,8 +611,8 @@
             "seconds": 28.44131851196289,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 26.818500518798828
+                "y": 0.02499997615814209,
+                "z": 26.721006393432617
             }
         },
         {
@@ -629,8 +620,8 @@
             "seconds": 28.949644088745117,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 27.733463287353516
+                "y": 0.02499997615814209,
+                "z": 27.635969161987305
             }
         },
         {
@@ -638,8 +629,8 @@
             "seconds": 29.457969665527344,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 28.648426055908203
+                "y": 0.02499997615814209,
+                "z": 28.550931930541992
             }
         },
         {
@@ -647,8 +638,8 @@
             "seconds": 29.96629524230957,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 29.56338882446289
+                "y": 0.02499997615814209,
+                "z": 29.46589469909668
             }
         },
         {
@@ -656,8 +647,8 @@
             "seconds": 30.474620819091797,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 30.478351593017578
+                "y": 0.02499997615814209,
+                "z": 30.380857467651367
             }
         },
         {
@@ -665,8 +656,8 @@
             "seconds": 30.982946395874023,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 31.393314361572266
+                "y": 0.02499997615814209,
+                "z": 31.295820236206055
             }
         },
         {
@@ -674,8 +665,8 @@
             "seconds": 31.49127197265625,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 32.30827713012695
+                "y": 0.02499997615814209,
+                "z": 32.210784912109375
             }
         },
         {
@@ -683,8 +674,8 @@
             "seconds": 31.999597549438477,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 33.22323989868164
+                "y": 0.02499997615814209,
+                "z": 33.12574768066406
             }
         },
         {
@@ -692,8 +683,8 @@
             "seconds": 32.49970245361328,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 34.12320327758789
+                "y": 0.02499997615814209,
+                "z": 34.02571105957031
             }
         },
         {
@@ -701,8 +692,8 @@
             "seconds": 32.99980926513672,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 35.02316665649414
+                "y": 0.02499997615814209,
+                "z": 34.92567443847656
             }
         },
         {
@@ -710,8 +701,8 @@
             "seconds": 33.499916076660156,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 35.92313003540039
+                "y": 0.02499997615814209,
+                "z": 35.82563781738281
             }
         },
         {
@@ -719,8 +710,8 @@
             "seconds": 34.000022888183594,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 36.82309341430664
+                "y": 0.02499997615814209,
+                "z": 36.72560119628906
             }
         },
         {
@@ -728,8 +719,8 @@
             "seconds": 34.50012969970703,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 37.72305679321289
+                "y": 0.02499997615814209,
+                "z": 37.62556457519531
             }
         },
         {
@@ -737,8 +728,8 @@
             "seconds": 35.00023651123047,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 38.62302017211914
+                "y": 0.02499997615814209,
+                "z": 38.52552795410156
             }
         },
         {
@@ -746,17 +737,17 @@
             "seconds": 35.500343322753906,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 39.52298355102539
+                "y": 0.02499997615814209,
+                "z": 39.42549133300781
             }
         },
         {
             "name": "actual north cloister traversal",
-            "seconds": 35.742061614990234,
+            "seconds": 35.79207229614258,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 39.95796585083008
+                "y": 0.02499997615814209,
+                "z": 39.950469970703125
             }
         },
         {
@@ -764,8 +755,8 @@
             "seconds": 36.000450134277344,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 40.42294692993164
+                "y": 0.02499997615814209,
+                "z": 40.32545471191406
             }
         },
         {
@@ -773,8 +764,8 @@
             "seconds": 36.50055694580078,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 41.32291030883789
+                "y": 0.02499997615814209,
+                "z": 41.22541809082031
             }
         },
         {
@@ -782,8 +773,8 @@
             "seconds": 37.00066375732422,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 42.22287368774414
+                "y": 0.02499997615814209,
+                "z": 42.12538146972656
             }
         },
         {
@@ -791,8 +782,8 @@
             "seconds": 37.500770568847656,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 43.12283706665039
+                "y": 0.02499997615814209,
+                "z": 43.02534484863281
             }
         },
         {
@@ -800,8 +791,8 @@
             "seconds": 38.000877380371094,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 44.02280044555664
+                "y": 0.02499997615814209,
+                "z": 43.92530822753906
             }
         },
         {
@@ -809,8 +800,8 @@
             "seconds": 38.50098419189453,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 44.92276382446289
+                "y": 0.02499997615814209,
+                "z": 44.82527160644531
             }
         },
         {
@@ -818,8 +809,8 @@
             "seconds": 39.00109100341797,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 45.82272720336914
+                "y": 0.02499997615814209,
+                "z": 45.72523498535156
             }
         },
         {
@@ -827,259 +818,187 @@
             "seconds": 39.501197814941406,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 46.72269058227539
+                "y": 0.02499997615814209,
+                "z": 46.62519836425781
             }
         },
         {
             "name": "actual D corner traversal",
-            "seconds": 39.85127258300781,
+            "seconds": 39.901283264160156,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
-                "z": 47.352664947509766
+                "y": 0.02499997615814209,
+                "z": 47.34516906738281
             }
         },
         {
             "name": "sample",
             "seconds": 40.001304626464844,
             "position": {
-                "x": 0.12567764520645142,
-                "y": 0.38499999046325684,
-                "z": 47.49644088745117
+                "x": 0.05745164677500725,
+                "y": 0.02499997615814209,
+                "z": 47.46772003173828
             }
         },
         {
             "name": "sample",
             "seconds": 40.50141143798828,
             "position": {
-                "x": 1.0241942405700684,
-                "y": 0.38499999046325684,
-                "z": 47.487606048583984
+                "x": 0.934310793876648,
+                "y": 0.02499997615814209,
+                "z": 47.48262405395508
             }
         },
         {
             "name": "sample",
             "seconds": 41.00151824951172,
             "position": {
-                "x": 1.9241361618041992,
-                "y": 0.38499999046325684,
-                "z": 47.4773063659668
+                "x": 1.834267020225525,
+                "y": 0.02499997615814209,
+                "z": 47.47392654418945
             }
         },
         {
             "name": "sample",
             "seconds": 41.501625061035156,
             "position": {
-                "x": 2.8240716457366943,
-                "y": 0.38499999046325684,
-                "z": 47.46700668334961
+                "x": 2.73422908782959,
+                "y": 0.02499997615814209,
+                "z": 47.46522903442383
             }
         },
         {
             "name": "sample",
             "seconds": 42.001731872558594,
             "position": {
-                "x": 3.724006414413452,
-                "y": 0.38499999046325684,
-                "z": 47.45670700073242
+                "x": 3.63419246673584,
+                "y": 0.02499997615814209,
+                "z": 47.4565315246582
             }
         },
         {
             "name": "sample",
             "seconds": 42.50183868408203,
             "position": {
-                "x": 4.623941421508789,
-                "y": 0.38499999046325684,
-                "z": 47.446407318115234
+                "x": 4.53415584564209,
+                "y": 0.02499997615814209,
+                "z": 47.44783401489258
             }
         },
         {
             "name": "sample",
             "seconds": 43.00194549560547,
             "position": {
-                "x": 5.523876190185547,
-                "y": 0.38499999046325684,
-                "z": 47.43610763549805
+                "x": 5.43411922454834,
+                "y": 0.02499997615814209,
+                "z": 47.43913650512695
             }
         },
         {
             "name": "sample",
             "seconds": 43.502052307128906,
             "position": {
-                "x": 6.423810958862305,
-                "y": 0.38499999046325684,
-                "z": 47.42580795288086
+                "x": 6.33408260345459,
+                "y": 0.02499997615814209,
+                "z": 47.43043899536133
             }
         },
         {
             "name": "sample",
             "seconds": 44.002159118652344,
             "position": {
-                "x": 7.3237457275390625,
-                "y": 0.38499999046325684,
-                "z": 47.41550827026367
+                "x": 7.23404598236084,
+                "y": 0.02499997615814209,
+                "z": 47.42169952392578
             }
         },
         {
             "name": "sample",
             "seconds": 44.50226593017578,
             "position": {
-                "x": 8.223687171936035,
-                "y": 0.38499999046325684,
-                "z": 47.40516662597656
-            }
-        },
-        {
-            "name": "bridge launch 1",
-            "seconds": 44.72731399536133,
-            "position": {
-                "x": 8.628670692443848,
-                "y": 0.3849998712539673,
-                "z": 47.40047836303711
+                "x": 8.13400936126709,
+                "y": 0.02499997615814209,
+                "z": 47.41288757324219
             }
         },
         {
             "name": "sample",
             "seconds": 45.00237274169922,
             "position": {
-                "x": 10.361163139343262,
-                "y": 0.38499999046325684,
-                "z": 47.40047836303711
+                "x": 9.03397274017334,
+                "y": 0.02499997615814209,
+                "z": 47.404075622558594
             }
         },
         {
-            "name": "bridge landing 1",
-            "seconds": 45.102394104003906,
+            "name": "continuous earth path x=9.45",
+            "seconds": 45.210750579833984,
             "position": {
-                "x": 10.959660530090332,
-                "y": 0.38499999046325684,
-                "z": 47.40047836303711
-            }
-        },
-        {
-            "name": "bridge launch 2",
-            "seconds": 45.360782623291016,
-            "position": {
-                "x": 11.324041366577148,
-                "y": 0.38499999046325684,
-                "z": 47.400054931640625
+                "x": 9.408957481384277,
+                "y": 0.02499997615814209,
+                "z": 47.4004020690918
             }
         },
         {
             "name": "sample",
             "seconds": 45.502479553222656,
             "position": {
-                "x": 12.061538696289063,
-                "y": 0.391635537147522,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge landing 2",
-            "seconds": 45.769203186035156,
-            "position": {
-                "x": 13.710031509399414,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge launch 3",
-            "seconds": 45.79420852661133,
-            "position": {
-                "x": 13.71628189086914,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 9.933969497680664,
+                "y": 0.02499997615814209,
+                "z": 47.4002685546875
             }
         },
         {
             "name": "sample",
             "seconds": 46.002586364746094,
             "position": {
-                "x": 13.75378131866455,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge landing 3",
-            "seconds": 46.436012268066406,
-            "position": {
-                "x": 16.08477210998535,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 10.833990097045898,
+                "y": 0.02499997615814209,
+                "z": 47.400150299072266
             }
         },
         {
             "name": "sample",
             "seconds": 46.50269317626953,
             "position": {
-                "x": 16.122272491455078,
-                "y": 0.6850000619888306,
-                "z": 47.399993896484375
+                "x": 11.734010696411133,
+                "y": 0.02499997615814209,
+                "z": 47.4000358581543
             }
         },
         {
-            "name": "bridge launch 4",
-            "seconds": 46.50269317626953,
+            "name": "continuous earth path x=12",
+            "seconds": 46.62771987915039,
             "position": {
-                "x": 16.122272491455078,
-                "y": 0.6850000619888306,
-                "z": 47.399993896484375
+                "x": 11.959015846252441,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 47.00279998779297,
             "position": {
-                "x": 17.95476531982422,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge landing 4",
-            "seconds": 47.102821350097656,
-            "position": {
-                "x": 18.55326271057129,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge launch 5",
-            "seconds": 47.31119918823242,
-            "position": {
-                "x": 18.8276309967041,
-                "y": 0.684999942779541,
-                "z": 47.39999771118164
+                "x": 12.634031295776367,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 47.502906799316406,
             "position": {
-                "x": 19.638626098632813,
-                "y": 0.684999942779541,
+                "x": 13.534051895141602,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
         {
-            "name": "bridge landing 5",
-            "seconds": 47.769630432128906,
+            "name": "continuous earth path x=14.4",
+            "seconds": 47.96133804321289,
             "position": {
-                "x": 21.287118911743164,
-                "y": 0.684999942779541,
-                "z": 47.40000534057617
-            }
-        },
-        {
-            "name": "bridge launch 6",
-            "seconds": 47.97800827026367,
-            "position": {
-                "x": 21.01275062561035,
-                "y": 0.684999942779541,
+                "x": 14.359070777893066,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
@@ -1087,17 +1006,8 @@
             "name": "sample",
             "seconds": 48.003013610839844,
             "position": {
-                "x": 20.970563888549805,
-                "y": 0.684999942779541,
-                "z": 47.40000534057617
-            }
-        },
-        {
-            "name": "bridge landing 6",
-            "seconds": 48.436439514160156,
-            "position": {
-                "x": 23.224992752075195,
-                "y": 0.5349999666213989,
+                "x": 14.434072494506836,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
@@ -1105,17 +1015,8 @@
             "name": "sample",
             "seconds": 48.50312042236328,
             "position": {
-                "x": 23.262493133544922,
-                "y": 0.5349999666213989,
-                "z": 47.40000534057617
-            }
-        },
-        {
-            "name": "bridge launch 7",
-            "seconds": 48.544795989990234,
-            "position": {
-                "x": 23.31978416442871,
-                "y": 0.5349999666213989,
+                "x": 15.33409309387207,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
@@ -1123,26 +1024,17 @@
             "name": "sample",
             "seconds": 49.00322723388672,
             "position": {
-                "x": 25.213647842407227,
-                "y": 0.38499999046325684,
+                "x": 16.234098434448242,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
         {
-            "name": "bridge landing 7",
-            "seconds": 49.103248596191406,
+            "name": "continuous earth path x=16.65",
+            "seconds": 49.211605072021484,
             "position": {
-                "x": 25.812145233154297,
-                "y": 0.38499999046325684,
-                "z": 47.40000534057617
-            }
-        },
-        {
-            "name": "bridge launch 8",
-            "seconds": 49.103248596191406,
-            "position": {
-                "x": 25.812145233154297,
-                "y": 0.38499999046325684,
+                "x": 16.60908317565918,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
@@ -1150,17 +1042,8 @@
             "name": "sample",
             "seconds": 49.503334045410156,
             "position": {
-                "x": 26.49464225769043,
-                "y": 0.38499999046325684,
-                "z": 47.40000534057617
-            }
-        },
-        {
-            "name": "bridge landing 8",
-            "seconds": 49.770057678222656,
-            "position": {
-                "x": 28.14313507080078,
-                "y": 0.38499999046325684,
+                "x": 17.134061813354492,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
@@ -1168,881 +1051,908 @@
             "name": "sample",
             "seconds": 50.003440856933594,
             "position": {
-                "x": 28.304401397705078,
-                "y": 0.38499999046325684,
-                "z": 47.67567443847656
+                "x": 18.034025192260742,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 50.50354766845703,
             "position": {
-                "x": 28.758846282958984,
-                "y": 0.38499999046325684,
-                "z": 48.45249938964844
+                "x": 18.933988571166992,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=19.35",
+            "seconds": 50.7119255065918,
+            "position": {
+                "x": 19.30897331237793,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 51.00365447998047,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 19.833951950073242,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 51.503761291503906,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 20.733915328979492,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=21.6",
+            "seconds": 51.96219253540039,
+            "position": {
+                "x": 21.558881759643555,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 52.003868103027344,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 21.633878707885742,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 52.50397491455078,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 22.533842086791992,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 53.00408172607422,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 23.433805465698242,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=24",
+            "seconds": 53.29581069946289,
+            "position": {
+                "x": 23.958784103393555,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 53.504188537597656,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 24.333768844604492,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 54.004295349121094,
             "position": {
-                "x": 29.114816665649414,
-                "y": 0.38499999046325684,
-                "z": 49.0610237121582
+                "x": 25.233732223510742,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 54.50440216064453,
             "position": {
-                "x": 31.121366500854492,
-                "y": 0.38499999046325684,
-                "z": 47.88717269897461
+                "x": 26.133695602416992,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=26.25",
+            "seconds": 54.546077728271484,
+            "position": {
+                "x": 26.20869255065918,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 55.00450897216797,
             "position": {
-                "x": 30.395883560180664,
-                "y": 0.38499999046325684,
-                "z": 48.275333404541016
+                "x": 26.821048736572266,
+                "y": 0.02499997615814209,
+                "z": 47.92380905151367
             }
         },
         {
             "name": "sample",
             "seconds": 55.504615783691406,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 27.46615219116211,
+                "y": 0.02499997615814209,
+                "z": 48.5514030456543
             }
         },
         {
             "name": "sample",
             "seconds": 56.004722595214844,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.111255645751953,
+                "y": 0.02499997615814209,
+                "z": 49.17899703979492
             }
         },
         {
             "name": "sample",
             "seconds": 56.50482940673828,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 57.00493621826172,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 57.505043029785156,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 58.005149841308594,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 58.50525665283203,
             "position": {
-                "x": 30.316253662109375,
-                "y": 0.38499999046325684,
-                "z": 48.31793975830078
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 59.00536346435547,
             "position": {
-                "x": 31.411251068115234,
-                "y": 0.38499999046325684,
-                "z": 50.363914489746094
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 59.505470275878906,
             "position": {
-                "x": 31.044754028320313,
-                "y": 0.38499999046325684,
-                "z": 49.6129150390625
+                "x": 28.41768455505371,
+                "y": 0.02499997615814209,
+                "z": 49.47709274291992
             }
         },
         {
             "name": "sample",
             "seconds": 60.005577087402344,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.96721076965332,
+                "y": 0.02499997615814209,
+                "z": 47.885108947753906
             }
         },
         {
             "name": "sample",
             "seconds": 60.50568389892578,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 61.00579071044922,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 61.505897521972656,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
-            }
-        },
-        {
-            "name": "real defeat 2",
-            "seconds": 61.72261047363281,
-            "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 62.006004333496094,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 62.50611114501953,
             "position": {
-                "x": 30.973112106323242,
-                "y": 0.38499999046325684,
-                "z": 49.46613311767578
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 63.00621795654297,
             "position": {
-                "x": 31.016216278076172,
-                "y": 0.38499999046325684,
-                "z": 49.44771194458008
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 63.506324768066406,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 64.00643157958984,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 29.473623275756836,
+                "y": 0.02499997615814209,
+                "z": 48.39897537231445
             }
         },
         {
             "name": "sample",
             "seconds": 64.51464080810547,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 31.053682327270508,
+                "y": 0.02499997615814209,
+                "z": 49.91777801513672
             }
         },
         {
             "name": "sample",
             "seconds": 65.0228500366211,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 65.53105926513672,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 66.03926849365234,
             "position": {
-                "x": 31.432323455810547,
-                "y": 0.38499999046325684,
-                "z": 49.2699089050293
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 66.54747772216797,
             "position": {
-                "x": 31.597362518310547,
-                "y": 0.38499999046325684,
-                "z": 49.65613555908203
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 67.0556869506836,
             "position": {
-                "x": 32.23821258544922,
-                "y": 0.38499999046325684,
-                "z": 51.1786003112793
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
+            }
+        },
+        {
+            "name": "real defeat 2",
+            "seconds": 67.13066864013672,
+            "position": {
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 67.56389617919922,
             "position": {
-                "x": 31.958105087280273,
-                "y": 0.38499999046325684,
-                "z": 50.58091735839844
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 68.07210540771484,
             "position": {
-                "x": 31.958105087280273,
-                "y": 0.38499999046325684,
-                "z": 50.58091735839844
+                "x": 30.559703826904297,
+                "y": 0.02499997615814209,
+                "z": 49.44688034057617
             }
         },
         {
             "name": "sample",
             "seconds": 68.58031463623047,
             "position": {
-                "x": 31.958105087280273,
-                "y": 0.38499999046325684,
-                "z": 50.58091735839844
+                "x": 30.875608444213867,
+                "y": 0.02499997615814209,
+                "z": 49.33726119995117
             }
         },
         {
             "name": "sample",
             "seconds": 69.0885238647461,
             "position": {
-                "x": 29.916336059570313,
-                "y": 0.38499999046325684,
-                "z": 51.46653747558594
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 69.59673309326172,
             "position": {
-                "x": 30.199081420898438,
-                "y": 0.38499999046325684,
-                "z": 51.042030334472656
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 70.10494232177734,
             "position": {
-                "x": 30.199081420898438,
-                "y": 0.38499999046325684,
-                "z": 51.042030334472656
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 70.61315155029297,
             "position": {
-                "x": 30.494653701782227,
-                "y": 0.38499999046325684,
-                "z": 50.59831237792969
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 71.1213607788086,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 71.62957000732422,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.123605728149414,
+                "y": 0.02499997615814209,
+                "z": 49.25120544433594
             }
         },
         {
             "name": "sample",
             "seconds": 72.13777923583984,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.416240692138672,
+                "y": 0.02499997615814209,
+                "z": 50.094383239746094
             }
         },
         {
             "name": "sample",
             "seconds": 72.64598846435547,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.759572982788086,
+                "y": 0.02499997615814209,
+                "z": 51.08049011230469
             }
         },
         {
             "name": "sample",
             "seconds": 73.1541976928711,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.62047004699707,
+                "y": 0.02499997615814209,
+                "z": 50.67626953125
             }
         },
         {
             "name": "sample",
             "seconds": 73.66240692138672,
             "position": {
-                "x": 30.500892639160156,
-                "y": 0.38499999046325684,
-                "z": 50.58894729614258
+                "x": 31.62047004699707,
+                "y": 0.02499997615814209,
+                "z": 50.67626953125
             }
         },
         {
             "name": "sample",
             "seconds": 74.17061614990234,
             "position": {
-                "x": 32.4382209777832,
-                "y": 0.38499999046325684,
-                "z": 51.8796272277832
+                "x": 31.223329544067383,
+                "y": 0.02499997615814209,
+                "z": 50.81292724609375
             }
         },
         {
             "name": "sample",
             "seconds": 74.67882537841797,
             "position": {
-                "x": 31.734094619750977,
-                "y": 0.38499999046325684,
-                "z": 51.44798278808594
+                "x": 29.576358795166016,
+                "y": 0.02499997615814209,
+                "z": 51.23057174682617
             }
         },
         {
             "name": "sample",
             "seconds": 75.1870346069336,
             "position": {
-                "x": 31.657094955444336,
-                "y": 0.38499999046325684,
-                "z": 51.40078353881836
+                "x": 29.83548355102539,
+                "y": 0.02499997615814209,
+                "z": 50.89999008178711
             }
         },
         {
             "name": "sample",
             "seconds": 75.69524383544922,
             "position": {
-                "x": 31.657094955444336,
-                "y": 0.38499999046325684,
-                "z": 51.40078353881836
+                "x": 29.83548355102539,
+                "y": 0.02499997615814209,
+                "z": 50.89999008178711
             }
         },
         {
             "name": "sample",
             "seconds": 76.20345306396484,
             "position": {
-                "x": 32.69966125488281,
-                "y": 0.38499999046325684,
-                "z": 49.6998405456543
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 76.71166229248047,
             "position": {
-                "x": 32.31139373779297,
-                "y": 0.38499999046325684,
-                "z": 49.70392990112305
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 77.2198715209961,
             "position": {
-                "x": 32.31139373779297,
-                "y": 0.38499999046325684,
-                "z": 49.70392990112305
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 77.72808074951172,
             "position": {
-                "x": 32.04085159301758,
-                "y": 0.38499999046325684,
-                "z": 49.843345642089844
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 78.23628997802734,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 78.74449920654297,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 79.2527084350586,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
-            }
-        },
-        {
-            "name": "real defeat 3",
-            "seconds": 79.71092987060547,
-            "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 30.1019229888916,
+                "y": 0.02499997615814209,
+                "z": 50.56007385253906
             }
         },
         {
             "name": "sample",
             "seconds": 79.76091766357422,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 31.891626358032227,
+                "y": 0.02499997615814209,
+                "z": 51.96240234375
             }
         },
         {
             "name": "sample",
             "seconds": 80.26912689208984,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 31.293033599853516,
+                "y": 0.02499997615814209,
+                "z": 51.486778259277344
             }
         },
         {
             "name": "sample",
             "seconds": 80.77733612060547,
             "position": {
-                "x": 31.827518463134766,
-                "y": 0.38499999046325684,
-                "z": 49.95329666137695
+                "x": 31.293033599853516,
+                "y": 0.02499997615814209,
+                "z": 51.486778259277344
             }
         },
         {
             "name": "sample",
             "seconds": 81.2855453491211,
             "position": {
-                "x": 31.371803283691406,
-                "y": 0.38499999046325684,
-                "z": 50.27769088745117
-            }
-        },
-        {
-            "name": "cross cleared E square after two real guard fights",
-            "seconds": 81.37718963623047,
-            "position": {
-                "x": 31.237380981445313,
-                "y": 0.38499999046325684,
-                "z": 50.373390197753906
+                "x": 31.293033599853516,
+                "y": 0.02499997615814209,
+                "z": 51.486778259277344
             }
         },
         {
             "name": "sample",
             "seconds": 81.79375457763672,
             "position": {
-                "x": 31.58556365966797,
-                "y": 0.38499999046325684,
-                "z": 50.784698486328125
+                "x": 32.74225616455078,
+                "y": 0.02499997615814209,
+                "z": 49.6621208190918
             }
         },
         {
             "name": "sample",
             "seconds": 82.30196380615234,
             "position": {
-                "x": 32.35771179199219,
-                "y": 0.38499999046325684,
-                "z": 51.275455474853516
+                "x": 32.09932327270508,
+                "y": 0.02499997615814209,
+                "z": 49.87861251831055
             }
         },
         {
             "name": "sample",
             "seconds": 82.81017303466797,
             "position": {
-                "x": 33.129798889160156,
-                "y": 0.38499999046325684,
-                "z": 51.766212463378906
+                "x": 32.09932327270508,
+                "y": 0.02499997615814209,
+                "z": 49.87861251831055
             }
         },
         {
             "name": "sample",
             "seconds": 83.3183822631836,
             "position": {
-                "x": 33.901885986328125,
-                "y": 0.38499999046325684,
-                "z": 52.2569694519043
+                "x": 31.743337631225586,
+                "y": 0.02499997615814209,
+                "z": 49.99848556518555
             }
         },
         {
             "name": "sample",
             "seconds": 83.82659149169922,
             "position": {
-                "x": 34.673973083496094,
-                "y": 0.38499999046325684,
-                "z": 52.74776077270508
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
             }
         },
         {
             "name": "sample",
             "seconds": 84.33480072021484,
             "position": {
-                "x": 35.44606018066406,
-                "y": 0.38499999046325684,
-                "z": 53.23857498168945
-            }
-        },
-        {
-            "name": "actual R2 visit after guard fights",
-            "seconds": 84.47643280029297,
-            "position": {
-                "x": 35.661231994628906,
-                "y": 0.38499999046325684,
-                "z": 53.37535858154297
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
             }
         },
         {
             "name": "sample",
             "seconds": 84.84300994873047,
             "position": {
-                "x": 36.312957763671875,
-                "y": 0.38499999046325684,
-                "z": 53.40359115600586
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
+            }
+        },
+        {
+            "name": "real defeat 3",
+            "seconds": 85.24291229248047,
+            "position": {
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
             }
         },
         {
             "name": "sample",
             "seconds": 85.3512191772461,
             "position": {
-                "x": 37.22792053222656,
-                "y": 0.158552885055542,
-                "z": 53.403358459472656
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
             }
         },
         {
             "name": "sample",
             "seconds": 85.85942840576172,
             "position": {
-                "x": 38.14288330078125,
-                "y": -0.18092691898345947,
-                "z": 53.40312576293945
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
             }
         },
         {
             "name": "sample",
             "seconds": 86.36763763427734,
             "position": {
-                "x": 39.05784606933594,
-                "y": -0.5212693810462952,
-                "z": 53.40289306640625
+                "x": 31.690027236938477,
+                "y": 0.02499997615814209,
+                "z": 50.01643371582031
+            }
+        },
+        {
+            "name": "cross cleared E square after two real guard fights",
+            "seconds": 86.82585906982422,
+            "position": {
+                "x": 31.237722396850586,
+                "y": 0.02499997615814209,
+                "z": 50.370479583740234
             }
         },
         {
             "name": "sample",
             "seconds": 86.87584686279297,
             "position": {
-                "x": 39.972808837890625,
-                "y": -0.8625017404556274,
-                "z": 53.40260696411133
+                "x": 31.188711166381836,
+                "y": 0.02499997615814209,
+                "z": 50.42516326904297
             }
         },
         {
             "name": "sample",
             "seconds": 87.3840560913086,
             "position": {
-                "x": 40.88777160644531,
-                "y": -1.2046635150909424,
-                "z": 53.40225601196289
+                "x": 31.810094833374023,
+                "y": 0.02499997615814209,
+                "z": 50.9249382019043
             }
         },
         {
             "name": "sample",
             "seconds": 87.89226531982422,
             "position": {
-                "x": 41.802734375,
-                "y": -1.547806978225708,
-                "z": 53.40190887451172
+                "x": 32.5821533203125,
+                "y": 0.02499997615814209,
+                "z": 51.416160583496094
             }
         },
         {
             "name": "sample",
             "seconds": 88.40047454833984,
             "position": {
-                "x": 42.71769714355469,
-                "y": -1.8920022249221802,
-                "z": 53.40155792236328
+                "x": 33.35424041748047,
+                "y": 0.02499997615814209,
+                "z": 51.90738296508789
             }
         },
         {
             "name": "sample",
             "seconds": 88.90868377685547,
             "position": {
-                "x": 43.632659912109375,
-                "y": -2.237335443496704,
-                "z": 53.40121078491211
+                "x": 34.1262321472168,
+                "y": 0.02499997615814209,
+                "z": 52.39860534667969
             }
         },
         {
             "name": "sample",
             "seconds": 89.4168930053711,
             "position": {
-                "x": 44.54762268066406,
-                "y": -2.5839293003082275,
-                "z": 53.40085983276367
+                "x": 34.898223876953125,
+                "y": 0.02499997615814209,
+                "z": 52.889827728271484
+            }
+        },
+        {
+            "name": "actual R2 visit after guard fights",
+            "seconds": 89.9167709350586,
+            "position": {
+                "x": 35.657562255859375,
+                "y": 0.02499997615814209,
+                "z": 53.37299728393555
             }
         },
         {
             "name": "sample",
             "seconds": 89.92510223388672,
             "position": {
-                "x": 45.46258544921875,
-                "y": -2.9319376945495605,
-                "z": 53.4005126953125
+                "x": 35.670509338378906,
+                "y": 0.02499997615814209,
+                "z": 53.38005065917969
             }
         },
         {
             "name": "sample",
             "seconds": 90.43331146240234,
             "position": {
-                "x": 46.37754821777344,
-                "y": -3.2149999141693115,
-                "z": 53.40016174316406
-            }
-        },
-        {
-            "name": "actual descending stairs after guard fights",
-            "seconds": 90.64159393310547,
-            "position": {
-                "x": 46.752532958984375,
-                "y": -3.2149999141693115,
-                "z": 53.400020599365234
+                "x": 36.57926940917969,
+                "y": 0.02499997615814209,
+                "z": 53.401302337646484
             }
         },
         {
             "name": "sample",
             "seconds": 90.94152069091797,
             "position": {
-                "x": 47.292510986328125,
-                "y": -3.2149999141693115,
-                "z": 53.400020599365234
+                "x": 37.494232177734375,
+                "y": 0.02499997615814209,
+                "z": 53.40118408203125
             }
         },
         {
             "name": "sample",
             "seconds": 91.4497299194336,
             "position": {
-                "x": 48.20747375488281,
-                "y": -3.2149999141693115,
-                "z": 53.400020599365234
+                "x": 38.40919494628906,
+                "y": 0.02499997615814209,
+                "z": 53.40106964111328
             }
         },
         {
             "name": "sample",
             "seconds": 91.95793914794922,
             "position": {
-                "x": 49.1224365234375,
-                "y": -3.2150001525878906,
-                "z": 53.400020599365234
-            }
-        },
-        {
-            "name": "actual lower-hall entrance",
-            "seconds": 92.4161605834961,
-            "position": {
-                "x": 49.94740295410156,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 39.32415771484375,
+                "y": 0.02499997615814209,
+                "z": 53.40095138549805
             }
         },
         {
             "name": "sample",
             "seconds": 92.46614837646484,
             "position": {
-                "x": 50.03739929199219,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 40.23912048339844,
+                "y": 0.02499997615814209,
+                "z": 53.40083694458008
             }
         },
         {
             "name": "sample",
             "seconds": 92.97435760498047,
             "position": {
-                "x": 50.952362060546875,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 41.154083251953125,
+                "y": 0.02499997615814209,
+                "z": 53.400718688964844
             }
         },
         {
             "name": "sample",
             "seconds": 93.4825668334961,
             "position": {
-                "x": 51.86732482910156,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 42.06904602050781,
+                "y": 0.02499997615814209,
+                "z": 53.400604248046875
             }
         },
         {
             "name": "sample",
             "seconds": 93.99077606201172,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 42.9840087890625,
+                "y": 0.02499997615814209,
+                "z": 53.40048599243164
             }
         },
         {
             "name": "sample",
             "seconds": 94.49898529052734,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 43.89897155761719,
+                "y": 0.02499997615814209,
+                "z": 53.40037155151367
             }
         },
         {
             "name": "sample",
             "seconds": 95.00719451904297,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 44.813934326171875,
+                "y": 0.02499997615814209,
+                "z": 53.40025329589844
             }
         },
         {
             "name": "sample",
             "seconds": 95.5154037475586,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 45.72889709472656,
+                "y": 0.02499997615814209,
+                "z": 53.40013885498047
             }
         },
         {
             "name": "sample",
             "seconds": 96.02361297607422,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
+                "x": 46.64385986328125,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
+            }
+        },
+        {
+            "name": "actual flat path after guard fights",
+            "seconds": 96.0819320678711,
+            "position": {
+                "x": 46.74885559082031,
+                "y": 0.02499997615814209,
                 "z": 53.40000915527344
             }
         },
@@ -2050,8 +1960,8 @@
             "name": "sample",
             "seconds": 96.53182220458984,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
+                "x": 47.55882263183594,
+                "y": 0.02499997615814209,
                 "z": 53.40000915527344
             }
         },
@@ -2059,893 +1969,1001 @@
             "name": "sample",
             "seconds": 97.04003143310547,
             "position": {
-                "x": 52.347320556640625,
-                "y": -3.2150001525878906,
-                "z": 54.18753433227539
+                "x": 48.473785400390625,
+                "y": 0.02499997615814209,
+                "z": 53.40000915527344
             }
         },
         {
             "name": "sample",
             "seconds": 97.5482406616211,
             "position": {
-                "x": 52.3223876953125,
-                "y": -3.2150001525878906,
-                "z": 55.367557525634766
+                "x": 49.38874816894531,
+                "y": 0.02499997615814209,
+                "z": 53.40000915527344
+            }
+        },
+        {
+            "name": "actual final courtyard entrance",
+            "seconds": 97.86483001708984,
+            "position": {
+                "x": 49.95872497558594,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 98.05644989013672,
             "position": {
-                "x": 52.28337097167969,
-                "y": -3.2150001525878906,
-                "z": 54.79888916015625
+                "x": 50.3037109375,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 98.56465911865234,
             "position": {
-                "x": 52.28337097167969,
-                "y": -3.2150001525878906,
-                "z": 54.79888916015625
+                "x": 51.21867370605469,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 99.07286834716797,
             "position": {
-                "x": 52.597625732421875,
-                "y": -3.2150001525878906,
-                "z": 54.777305603027344
+                "x": 52.12113571166992,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 99.5810775756836,
             "position": {
-                "x": 54.40504837036133,
-                "y": -3.2150001525878906,
-                "z": 54.53391647338867
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 100.08928680419922,
             "position": {
-                "x": 54.0451774597168,
-                "y": -3.2150001525878906,
-                "z": 54.34804153442383
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 100.59749603271484,
             "position": {
-                "x": 54.0451774597168,
-                "y": -3.2150001525878906,
-                "z": 54.34804153442383
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 101.10570526123047,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 101.6139144897461,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 102.12212371826172,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 102.63033294677734,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.15613555908203,
+                "y": 0.02499997615814209,
+                "z": 55.13256072998047
             }
         },
         {
             "name": "sample",
             "seconds": 103.13854217529297,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.15994644165039,
+                "y": 0.02499997615814209,
+                "z": 55.09672927856445
             }
         },
         {
             "name": "sample",
             "seconds": 103.6467514038086,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.161075592041016,
+                "y": 0.02499997615814209,
+                "z": 54.909236907958984
             }
         },
         {
             "name": "sample",
             "seconds": 104.15496063232422,
             "position": {
-                "x": 53.56148910522461,
-                "y": -3.2150001525878906,
-                "z": 54.098209381103516
+                "x": 52.161075592041016,
+                "y": 0.02499997615814209,
+                "z": 54.909236907958984
             }
         },
         {
             "name": "sample",
             "seconds": 104.66316986083984,
             "position": {
-                "x": 54.61130905151367,
-                "y": -3.2150001525878906,
-                "z": 52.06954574584961
+                "x": 53.421024322509766,
+                "y": 0.02499997615814209,
+                "z": 54.916744232177734
             }
         },
         {
             "name": "sample",
             "seconds": 105.17137908935547,
             "position": {
-                "x": 54.2516975402832,
-                "y": -3.2150001525878906,
-                "z": 52.8349723815918
+                "x": 54.07441329956055,
+                "y": 0.02499997615814209,
+                "z": 54.64919662475586
             }
         },
         {
             "name": "sample",
             "seconds": 105.6795883178711,
             "position": {
-                "x": 54.23431396484375,
-                "y": -3.2150001525878906,
-                "z": 52.87196731567383
+                "x": 53.92390060424805,
+                "y": 0.02499997615814209,
+                "z": 54.55045700073242
             }
         },
         {
             "name": "sample",
             "seconds": 106.18779754638672,
             "position": {
-                "x": 54.23431396484375,
-                "y": -3.2150001525878906,
-                "z": 52.87196731567383
+                "x": 53.87599563598633,
+                "y": 0.02499997615814209,
+                "z": 54.5190315246582
             }
         },
         {
             "name": "sample",
             "seconds": 106.69600677490234,
             "position": {
-                "x": 56.344017028808594,
-                "y": -3.2150001525878906,
-                "z": 53.863304138183594
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 107.20421600341797,
             "position": {
-                "x": 55.72781753540039,
-                "y": -3.2150001525878906,
-                "z": 53.925987243652344
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 107.7124252319336,
             "position": {
-                "x": 55.72781753540039,
-                "y": -3.2150001525878906,
-                "z": 53.925987243652344
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 108.22063446044922,
             "position": {
-                "x": 55.3074836730957,
-                "y": -3.2150001525878906,
-                "z": 53.9687385559082
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 108.72884368896484,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 109.23705291748047,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 53.562774658203125,
+                "y": 0.02499997615814209,
+                "z": 54.313560485839844
             }
         },
         {
             "name": "sample",
             "seconds": 109.7452621459961,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 53.850746154785156,
+                "y": 0.02499997615814209,
+                "z": 53.87456512451172
             }
         },
         {
             "name": "sample",
             "seconds": 110.25347137451172,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 54.68102264404297,
+                "y": 0.02499997615814209,
+                "z": 52.60530090332031
             }
         },
         {
             "name": "sample",
             "seconds": 110.76168060302734,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 54.385948181152344,
+                "y": 0.02499997615814209,
+                "z": 53.04856872558594
             }
         },
         {
             "name": "sample",
             "seconds": 111.26988983154297,
             "position": {
-                "x": 55.08177185058594,
-                "y": -3.2150001525878906,
-                "z": 53.991695404052734
+                "x": 54.385948181152344,
+                "y": 0.02499997615814209,
+                "z": 53.04856872558594
             }
         },
         {
             "name": "sample",
             "seconds": 111.7780990600586,
             "position": {
-                "x": 54.90653991699219,
-                "y": -3.2150001525878906,
-                "z": 52.2680778503418
+                "x": 54.42965316772461,
+                "y": 0.02499997615814209,
+                "z": 53.07765579223633
             }
         },
         {
             "name": "sample",
             "seconds": 112.28630828857422,
             "position": {
-                "x": 54.95256042480469,
-                "y": -3.2150001525878906,
-                "z": 52.29796600341797
+                "x": 56.17209243774414,
+                "y": 0.02499997615814209,
+                "z": 54.33808517456055
             }
         },
         {
             "name": "sample",
             "seconds": 112.79451751708984,
             "position": {
-                "x": 55.002952575683594,
-                "y": -3.2150001525878906,
-                "z": 52.59368896484375
+                "x": 55.64711380004883,
+                "y": 0.02499997615814209,
+                "z": 54.3314094543457
             }
         },
         {
             "name": "sample",
             "seconds": 113.30272674560547,
             "position": {
-                "x": 55.002952575683594,
-                "y": -3.2150001525878906,
-                "z": 52.59368896484375
+                "x": 55.64711380004883,
+                "y": 0.02499997615814209,
+                "z": 54.3314094543457
             }
         },
         {
             "name": "sample",
             "seconds": 113.8109359741211,
             "position": {
-                "x": 56.24504852294922,
-                "y": -3.2150001525878906,
-                "z": 52.38201904296875
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 114.31914520263672,
             "position": {
-                "x": 56.92313766479492,
-                "y": -3.2150001525878906,
-                "z": 52.52885437011719
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 114.82735443115234,
             "position": {
-                "x": 56.8210334777832,
-                "y": -3.2150001525878906,
-                "z": 52.617191314697266
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 115.33556365966797,
             "position": {
-                "x": 56.74933624267578,
-                "y": -3.2150001525878906,
-                "z": 52.6792106628418
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 115.8437728881836,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 116.35198211669922,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 116.86019134521484,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.215267181396484,
+                "y": 0.02499997615814209,
+                "z": 54.32598876953125
             }
         },
         {
             "name": "sample",
             "seconds": 117.36840057373047,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.24444580078125,
+                "y": 0.02499997615814209,
+                "z": 52.00149917602539
             }
         },
         {
             "name": "sample",
             "seconds": 117.8766098022461,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.22883987426758,
+                "y": 0.02499997615814209,
+                "z": 52.80939865112305
             }
         },
         {
             "name": "sample",
             "seconds": 118.38481903076172,
             "position": {
-                "x": 56.40930938720703,
-                "y": -3.2150001525878906,
-                "z": 52.97337341308594
+                "x": 55.228694915771484,
+                "y": 0.02499997615814209,
+                "z": 52.816898345947266
             }
         },
         {
             "name": "sample",
             "seconds": 118.89302825927734,
             "position": {
-                "x": 56.787132263183594,
-                "y": -3.2150001525878906,
-                "z": 53.410152435302734
+                "x": 55.228694915771484,
+                "y": 0.02499997615814209,
+                "z": 52.816898345947266
             }
         },
         {
             "name": "sample",
             "seconds": 119.40123748779297,
             "position": {
-                "x": 57.744144439697266,
-                "y": -3.2150001525878906,
-                "z": 54.49873733520508
+                "x": 57.275814056396484,
+                "y": 0.02499997615814209,
+                "z": 52.8563232421875
             }
         },
         {
             "name": "sample",
             "seconds": 119.9094467163086,
             "position": {
-                "x": 57.36162185668945,
-                "y": -3.2150001525878906,
-                "z": 54.020790100097656
+                "x": 56.98202896118164,
+                "y": 0.02499997615814209,
+                "z": 53.21995544433594
             }
         },
         {
             "name": "sample",
             "seconds": 120.41765594482422,
             "position": {
-                "x": 57.36162185668945,
-                "y": -3.2150001525878906,
-                "z": 54.020790100097656
+                "x": 56.98202896118164,
+                "y": 0.02499997615814209,
+                "z": 53.21995544433594
             }
         },
         {
             "name": "sample",
             "seconds": 120.92586517333984,
             "position": {
-                "x": 57.4435920715332,
-                "y": -3.2150001525878906,
-                "z": 53.955169677734375
+                "x": 56.748905181884766,
+                "y": 0.02499997615814209,
+                "z": 53.3646125793457
             }
         },
         {
             "name": "sample",
             "seconds": 121.43407440185547,
             "position": {
-                "x": 59.01340103149414,
-                "y": -3.2150001525878906,
-                "z": 52.585819244384766
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 121.9422836303711,
             "position": {
-                "x": 58.55232238769531,
-                "y": -3.2150001525878906,
-                "z": 52.64565658569336
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 122.45049285888672,
             "position": {
-                "x": 58.55232238769531,
-                "y": -3.2150001525878906,
-                "z": 52.64565658569336
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 122.95870208740234,
             "position": {
-                "x": 57.96974182128906,
-                "y": -3.2150001525878906,
-                "z": 52.721282958984375
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 123.46691131591797,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 123.9751205444336,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 56.61507797241211,
+                "y": 0.02499997615814209,
+                "z": 53.44763946533203
             }
         },
         {
             "name": "sample",
             "seconds": 124.48332977294922,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 57.306968688964844,
+                "y": 0.02499997615814209,
+                "z": 54.56296157836914
             }
         },
         {
             "name": "sample",
             "seconds": 124.99153900146484,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 57.56980514526367,
+                "y": 0.02499997615814209,
+                "z": 54.993228912353516
             }
         },
         {
             "name": "sample",
             "seconds": 125.49974822998047,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 57.405967712402344,
+                "y": 0.02499997615814209,
+                "z": 54.7330436706543
             }
         },
         {
             "name": "sample",
             "seconds": 126.0079574584961,
             "position": {
-                "x": 57.92325973510742,
-                "y": -3.2150001525878906,
-                "z": 52.72732162475586
+                "x": 57.405967712402344,
+                "y": 0.02499997615814209,
+                "z": 54.7330436706543
             }
         },
         {
             "name": "sample",
             "seconds": 126.51616668701172,
             "position": {
-                "x": 58.22260665893555,
-                "y": -3.2150001525878906,
-                "z": 55.023319244384766
+                "x": 58.116783142089844,
+                "y": 0.02499997615814209,
+                "z": 54.2854118347168
             }
         },
         {
             "name": "sample",
             "seconds": 127.02437591552734,
             "position": {
-                "x": 58.171043395996094,
-                "y": -3.2150001525878906,
-                "z": 54.17643356323242
+                "x": 58.99913024902344,
+                "y": 0.02499997615814209,
+                "z": 53.48610305786133
             }
         },
         {
             "name": "sample",
             "seconds": 127.53258514404297,
             "position": {
-                "x": 58.16676712036133,
-                "y": -3.2150001525878906,
-                "z": 54.10625076293945
+                "x": 58.69914245605469,
+                "y": 0.02499997615814209,
+                "z": 53.48232650756836
             }
         },
         {
             "name": "sample",
             "seconds": 128.04080200195313,
             "position": {
-                "x": 58.16676712036133,
-                "y": -3.2150001525878906,
-                "z": 54.10625076293945
+                "x": 58.69601821899414,
+                "y": 0.02499997615814209,
+                "z": 53.4822883605957
             }
         },
         {
             "name": "sample",
             "seconds": 128.54901123046875,
             "position": {
-                "x": 60.315269470214844,
-                "y": -3.2150001525878906,
-                "z": 53.97549819946289
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 129.05722045898438,
             "position": {
-                "x": 59.932010650634766,
-                "y": -3.2150001525878906,
-                "z": 53.66925811767578
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 129.5654296875,
             "position": {
-                "x": 59.932010650634766,
-                "y": -3.2150001525878906,
-                "z": 53.66925811767578
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 130.07363891601563,
             "position": {
-                "x": 59.6228141784668,
-                "y": -3.2150001525878906,
-                "z": 53.50657272338867
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 130.58184814453125,
             "position": {
-                "x": 59.45028305053711,
-                "y": -3.2150001525878906,
-                "z": 53.415767669677734
-            }
-        },
-        {
-            "name": "real defeat 4",
-            "seconds": 131.0650634765625,
-            "position": {
-                "x": 59.45028305053711,
-                "y": -3.2150001525878906,
-                "z": 53.415767669677734
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 131.09005737304688,
             "position": {
-                "x": 59.45028305053711,
-                "y": -3.2150001525878906,
-                "z": 53.415767669677734
+                "x": 58.267295837402344,
+                "y": 0.02499997615814209,
+                "z": 53.47687911987305
             }
         },
         {
             "name": "sample",
             "seconds": 131.5982666015625,
             "position": {
-                "x": 59.36905288696289,
-                "y": -3.2150001525878906,
-                "z": 53.41379928588867
-            }
-        },
-        {
-            "name": "lower hall after actual boss defeat",
-            "seconds": 131.88986206054688,
-            "position": {
-                "x": 58.8460807800293,
-                "y": -3.2150001525878906,
-                "z": 53.401119232177734
+                "x": 58.26861572265625,
+                "y": 0.02499997615814209,
+                "z": 53.371891021728516
             }
         },
         {
             "name": "sample",
             "seconds": 132.10647583007813,
             "position": {
-                "x": 58.70038604736328,
-                "y": -3.2150001525878906,
-                "z": 53.639949798583984
+                "x": 58.2933235168457,
+                "y": 0.02499997615814209,
+                "z": 51.31547164916992
             }
         },
         {
             "name": "sample",
             "seconds": 132.61468505859375,
             "position": {
-                "x": 58.71064376831055,
-                "y": -3.2150001525878906,
-                "z": 54.55491256713867
+                "x": 58.28071212768555,
+                "y": 0.02499997615814209,
+                "z": 51.96778869628906
             }
         },
         {
             "name": "sample",
             "seconds": 133.12289428710938,
             "position": {
-                "x": 58.72100067138672,
-                "y": -3.2150001525878906,
-                "z": 55.46987533569336
+                "x": 58.28071212768555,
+                "y": 0.02499997615814209,
+                "z": 51.96778869628906
             }
         },
         {
             "name": "sample",
             "seconds": 133.631103515625,
             "position": {
-                "x": 58.73135757446289,
-                "y": -3.2150001525878906,
-                "z": 56.38483810424805
+                "x": 58.28071212768555,
+                "y": 0.02499997615814209,
+                "z": 51.96778869628906
             }
         },
         {
             "name": "sample",
             "seconds": 134.13931274414063,
             "position": {
-                "x": 58.7417106628418,
-                "y": -3.2150001525878906,
-                "z": 57.299800872802734
+                "x": 60.57145309448242,
+                "y": 0.02499997615814209,
+                "z": 52.037559509277344
             }
         },
         {
             "name": "sample",
             "seconds": 134.64752197265625,
             "position": {
-                "x": 58.75206756591797,
-                "y": -3.2150001525878906,
-                "z": 58.21476364135742
+                "x": 60.034034729003906,
+                "y": 0.02499997615814209,
+                "z": 52.37099838256836
             }
         },
         {
             "name": "sample",
             "seconds": 135.15573120117188,
             "position": {
-                "x": 58.762420654296875,
-                "y": -3.2150001525878906,
-                "z": 59.12972640991211
+                "x": 60.034034729003906,
+                "y": 0.02499997615814209,
+                "z": 52.37099838256836
             }
         },
         {
             "name": "sample",
             "seconds": 135.6639404296875,
             "position": {
-                "x": 58.77277755737305,
-                "y": -3.2150001525878906,
-                "z": 60.0446891784668
+                "x": 59.66808319091797,
+                "y": 0.02499997615814209,
+                "z": 52.59800720214844
             }
         },
         {
             "name": "sample",
             "seconds": 136.17214965820313,
             "position": {
-                "x": 58.78313064575195,
-                "y": -3.2150001525878906,
-                "z": 60.959651947021484
+                "x": 59.667022705078125,
+                "y": 0.02499997615814209,
+                "z": 52.59866714477539
+            }
+        },
+        {
+            "name": "real defeat 4",
+            "seconds": 136.55538940429688,
+            "position": {
+                "x": 59.667022705078125,
+                "y": 0.02499997615814209,
+                "z": 52.59866714477539
             }
         },
         {
             "name": "sample",
             "seconds": 136.68035888671875,
             "position": {
-                "x": 58.793487548828125,
-                "y": -3.2150001525878906,
-                "z": 61.87461471557617
-            }
-        },
-        {
-            "name": "final gate inside after actual boss defeat",
-            "seconds": 136.97195434570313,
-            "position": {
-                "x": 58.7994270324707,
-                "y": -3.2150001525878906,
-                "z": 62.399593353271484
+                "x": 59.667022705078125,
+                "y": 0.02499997615814209,
+                "z": 52.59866714477539
             }
         },
         {
             "name": "sample",
             "seconds": 137.18856811523438,
             "position": {
-                "x": 58.799625396728516,
-                "y": -3.2150001525878906,
-                "z": 62.78957748413086
+                "x": 59.476531982421875,
+                "y": 0.02499997615814209,
+                "z": 52.774715423583984
+            }
+        },
+        {
+            "name": "final courtyard after actual boss defeat",
+            "seconds": 137.67178344726563,
+            "position": {
+                "x": 58.83760452270508,
+                "y": 0.02499997615814209,
+                "z": 53.365238189697266
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 137.69677734375,
+            "position": {
+                "x": 58.810279846191406,
+                "y": 0.02499997615814209,
+                "z": 53.39830017089844
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 138.20498657226563,
+            "position": {
+                "x": 58.781246185302734,
+                "y": 0.02499997615814209,
+                "z": 54.29976272583008
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 138.71319580078125,
+            "position": {
+                "x": 58.78334045410156,
+                "y": 0.02499997615814209,
+                "z": 55.214725494384766
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 139.22140502929688,
+            "position": {
+                "x": 58.78543472290039,
+                "y": 0.02499997615814209,
+                "z": 56.12968826293945
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 139.7296142578125,
+            "position": {
+                "x": 58.78752899169922,
+                "y": 0.02499997615814209,
+                "z": 57.04465103149414
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 140.23782348632813,
+            "position": {
+                "x": 58.78962326049805,
+                "y": 0.02499997615814209,
+                "z": 57.95961380004883
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 140.74603271484375,
+            "position": {
+                "x": 58.791717529296875,
+                "y": 0.02499997615814209,
+                "z": 58.874576568603516
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 141.25424194335938,
+            "position": {
+                "x": 58.7938117980957,
+                "y": 0.02499997615814209,
+                "z": 59.7895393371582
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 141.762451171875,
+            "position": {
+                "x": 58.79590606689453,
+                "y": 0.02499997615814209,
+                "z": 60.70450210571289
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 142.27066040039063,
+            "position": {
+                "x": 58.79800033569336,
+                "y": 0.02499997615814209,
+                "z": 61.61946487426758
+            }
+        },
+        {
+            "name": "final gate inside after actual boss defeat",
+            "seconds": 142.70388793945313,
+            "position": {
+                "x": 58.79987716674805,
+                "y": 0.02499997615814209,
+                "z": 62.39943313598633
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 142.77886962890625,
+            "position": {
+                "x": 58.79989242553711,
+                "y": 0.02499997615814209,
+                "z": 62.534427642822266
             }
         },
         {
             "name": "actual full-level exit after four real fights",
-            "seconds": 137.48849487304688,
+            "seconds": 143.22042846679688,
             "position": {
-                "x": 58.79996871948242,
-                "y": -3.2150001525878906,
-                "z": 63.32955551147461
+                "x": 58.799991607666016,
+                "y": 0.02499997615814209,
+                "z": 63.32939529418945
             }
         }
     ],
     "bridgeCrossings": [
         {
             "destination": 1,
-            "airborneFrames": 10,
-            "gapMetres": 0.8999999761581421,
-            "minimumFeetY": 0.1299128532409668,
-            "maximumFeetY": 0.38499999046325684,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 8.628670692443848,
-                "y": 0.3849998712539673,
-                "z": 47.40047836303711
+                "x": 0.0,
+                "y": 0.02499997615814209,
+                "z": 47.34516906738281
             },
             "to": {
-                "x": 10.959660530090332,
-                "y": 0.38499999046325684,
-                "z": 47.40047836303711
+                "x": 9.408957481384277,
+                "y": 0.02499997615814209,
+                "z": 47.4004020690918
             }
         },
         {
             "destination": 2,
-            "airborneFrames": 4,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.28701233863830566,
-            "maximumFeetY": 0.5349999666213989,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 11.37904167175293,
-                "y": 0.38499999046325684,
-                "z": 47.399993896484375
+                "x": 9.408957481384277,
+                "y": 0.02499997615814209,
+                "z": 47.4004020690918
             },
             "to": {
-                "x": 13.710031509399414,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 11.959015846252441,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 3,
-            "airborneFrames": 4,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.4455568790435791,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 13.75378131866455,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 11.959015846252441,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 16.08477210998535,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 14.359070777893066,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 4,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.6517225503921509,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 16.222272872924805,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 14.359070777893066,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 18.55326271057129,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 16.60908317565918,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 5,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.6549073457717896,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 18.95612907409668,
-                "y": 0.684999942779541,
+                "x": 16.60908317565918,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             },
             "to": {
-                "x": 21.287118911743164,
-                "y": 0.684999942779541,
+                "x": 19.30897331237793,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
         {
             "destination": 6,
-            "airborneFrames": 7,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.5099849700927734,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 20.89400291442871,
-                "y": 0.684999942779541,
+                "x": 19.30897331237793,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             },
             "to": {
-                "x": 23.224992752075195,
-                "y": 0.5349999666213989,
+                "x": 21.558881759643555,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
         {
             "destination": 7,
-            "airborneFrames": 7,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.36563098430633545,
-            "maximumFeetY": 0.5349999666213989,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 23.481155395507813,
-                "y": 0.5349999666213989,
+                "x": 21.558881759643555,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             },
             "to": {
-                "x": 25.812145233154297,
-                "y": 0.38499999046325684,
+                "x": 23.958784103393555,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         },
         {
             "destination": 8,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.355069637298584,
-            "maximumFeetY": 0.38499999046325684,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 25.812145233154297,
-                "y": 0.38499999046325684,
+                "x": 23.958784103393555,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             },
             "to": {
-                "x": 28.14313507080078,
-                "y": 0.38499999046325684,
+                "x": 26.20869255065918,
+                "y": 0.02499997615814209,
                 "z": 47.40000534057617
             }
         }
@@ -2979,7 +2997,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -2992,7 +3010,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3005,7 +3023,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3018,7 +3036,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3031,7 +3049,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3044,7 +3062,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3057,7 +3075,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 },
                 {
@@ -3070,7 +3088,7 @@
                     "playerPosition": {
                         "x": 0.0,
                         "y": 0.02499997615814209,
-                        "z": 3.654417037963867
+                        "z": 3.556917428970337
                     }
                 }
             ]
@@ -3089,177 +3107,177 @@
             "dodgeInputs": 2,
             "avoidedContacts": 2,
             "hurtContacts": 0,
-            "startedAt": 49.770057678222656,
-            "finishedAt": 61.72261047363281,
+            "startedAt": 54.546077728271484,
+            "finishedAt": 67.13066864013672,
             "enemy": "守桥剑客",
             "events": [
                 {
                     "kind": "parry",
-                    "seconds": 51.370399475097656,
+                    "seconds": 56.77988815307617,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 12,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 29.114816665649414,
-                        "y": 0.38499999046325684,
-                        "z": 49.0610237121582
+                        "x": 28.41768455505371,
+                        "y": 0.02499997615814209,
+                        "z": 49.47709274291992
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 51.770484924316406,
+                    "seconds": 57.17997360229492,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 9,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 29.114816665649414,
-                        "y": 0.38499999046325684,
-                        "z": 49.0610237121582
+                        "x": 28.41768455505371,
+                        "y": 0.02499997615814209,
+                        "z": 49.47709274291992
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 52.73735809326172,
+                    "seconds": 58.146846771240234,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 29.114816665649414,
-                        "y": 0.38499999046325684,
-                        "z": 49.0610237121582
+                        "x": 28.41768455505371,
+                        "y": 0.02499997615814209,
+                        "z": 49.47709274291992
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 54.11265182495117,
+                    "seconds": 59.52214050292969,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 29.160133361816406,
-                        "y": 0.38499999046325684,
-                        "z": 49.03451919555664
+                        "x": 28.45429039001465,
+                        "y": 0.02499997615814209,
+                        "z": 49.43946075439453
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 54.2626838684082,
+                    "seconds": 59.67217254638672,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 29.975833892822266,
-                        "y": 0.38499999046325684,
-                        "z": 48.557437896728516
+                        "x": 29.113195419311523,
+                        "y": 0.02499997615814209,
+                        "z": 48.7620849609375
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 55.8630256652832,
+                    "seconds": 61.27251434326172,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.316253662109375,
-                        "y": 0.38499999046325684,
-                        "z": 48.31793975830078
+                        "x": 29.473623275756836,
+                        "y": 0.02499997615814209,
+                        "z": 48.39897537231445
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 56.26311111450195,
+                    "seconds": 61.67259979248047,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 5,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.316253662109375,
-                        "y": 0.38499999046325684,
-                        "z": 48.31793975830078
+                        "x": 29.473623275756836,
+                        "y": 0.02499997615814209,
+                        "z": 48.39897537231445
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 57.229984283447266,
+                    "seconds": 62.63947296142578,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.316253662109375,
-                        "y": 0.38499999046325684,
-                        "z": 48.31793975830078
+                        "x": 29.473623275756836,
+                        "y": 0.02499997615814209,
+                        "z": 48.39897537231445
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 58.60527801513672,
+                    "seconds": 64.01476287841797,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.341018676757813,
-                        "y": 0.38499999046325684,
-                        "z": 48.36423110961914
+                        "x": 29.51148223876953,
+                        "y": 0.02499997615814209,
+                        "z": 48.43534851074219
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 58.75531005859375,
+                    "seconds": 64.16472625732422,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.786788940429688,
-                        "y": 0.38499999046325684,
-                        "z": 49.19747543334961
+                        "x": 30.192943572998047,
+                        "y": 0.02499997615814209,
+                        "z": 49.090065002441406
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 60.35565185546875,
+                    "seconds": 65.76433563232422,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.973112106323242,
-                        "y": 0.38499999046325684,
-                        "z": 49.46613311767578
+                        "x": 30.559703826904297,
+                        "y": 0.02499997615814209,
+                        "z": 49.44688034057617
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 60.7557373046875,
+                    "seconds": 66.16423797607422,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 1,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.973112106323242,
-                        "y": 0.38499999046325684,
-                        "z": 49.46613311767578
+                        "x": 30.559703826904297,
+                        "y": 0.02499997615814209,
+                        "z": 49.44688034057617
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 61.72261047363281,
+                    "seconds": 67.13066864013672,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 0,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.973112106323242,
-                        "y": 0.38499999046325684,
-                        "z": 49.46613311767578
+                        "x": 30.559703826904297,
+                        "y": 0.02499997615814209,
+                        "z": 49.44688034057617
                     }
                 }
             ]
@@ -3278,255 +3296,255 @@
             "dodgeInputs": 4,
             "avoidedContacts": 4,
             "hurtContacts": 0,
-            "startedAt": 62.93120193481445,
-            "finishedAt": 79.71092987060547,
+            "startedAt": 68.33870697021484,
+            "finishedAt": 85.24291229248047,
             "enemy": "守门剑客",
             "events": [
                 {
                     "kind": "parry",
-                    "seconds": 63.748043060302734,
+                    "seconds": 69.26348114013672,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.432323455810547,
-                        "y": 0.38499999046325684,
-                        "z": 49.2699089050293
+                        "x": 31.123605728149414,
+                        "y": 0.02499997615814209,
+                        "z": 49.25120544433594
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 64.14806365966797,
+                    "seconds": 69.66338348388672,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 15,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.432323455810547,
-                        "y": 0.38499999046325684,
-                        "z": 49.2699089050293
+                        "x": 31.123605728149414,
+                        "y": 0.02499997615814209,
+                        "z": 49.25120544433594
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 65.11449432373047,
+                    "seconds": 70.62981414794922,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 14,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.432323455810547,
-                        "y": 0.38499999046325684,
-                        "z": 49.2699089050293
+                        "x": 31.123605728149414,
+                        "y": 0.02499997615814209,
+                        "z": 49.25120544433594
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 66.4891586303711,
+                    "seconds": 72.00447845458984,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 14,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.452953338623047,
-                        "y": 0.38499999046325684,
-                        "z": 49.31818389892578
+                        "x": 31.140819549560547,
+                        "y": 0.02499997615814209,
+                        "z": 49.300804138183594
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 66.63912200927734,
+                    "seconds": 72.1544418334961,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 14,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.824291229248047,
-                        "y": 0.38499999046325684,
-                        "z": 50.18720245361328
+                        "x": 31.450668334960938,
+                        "y": 0.02499997615814209,
+                        "z": 50.193580627441406
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 68.59697723388672,
+                    "seconds": 74.11229705810547,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 14,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.910566329956055,
-                        "y": 0.38499999046325684,
-                        "z": 50.60319519042969
+                        "x": 31.57082748413086,
+                        "y": 0.02499997615814209,
+                        "z": 50.69335174560547
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 68.74694061279297,
+                    "seconds": 74.26226043701172,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 14,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.054868698120117,
-                        "y": 0.38499999046325684,
-                        "z": 51.00419616699219
+                        "x": 30.677261352539063,
+                        "y": 0.02499997615814209,
+                        "z": 51.000831604003906
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 69.77169036865234,
+                    "seconds": 75.31200408935547,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.199081420898438,
-                        "y": 0.38499999046325684,
-                        "z": 51.042030334472656
+                        "x": 29.83548355102539,
+                        "y": 0.02499997615814209,
+                        "z": 50.89999008178711
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 71.04637908935547,
+                    "seconds": 76.57003021240234,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.500892639160156,
-                        "y": 0.38499999046325684,
-                        "z": 50.58894729614258
+                        "x": 30.1019229888916,
+                        "y": 0.02499997615814209,
+                        "z": 50.56007385253906
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 71.44628143310547,
+                    "seconds": 76.96993255615234,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.500892639160156,
-                        "y": 0.38499999046325684,
-                        "z": 50.58894729614258
+                        "x": 30.1019229888916,
+                        "y": 0.02499997615814209,
+                        "z": 50.56007385253906
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 72.41271209716797,
+                    "seconds": 77.93636322021484,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 7,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.500892639160156,
-                        "y": 0.38499999046325684,
-                        "z": 50.58894729614258
+                        "x": 30.1019229888916,
+                        "y": 0.02499997615814209,
+                        "z": 50.56007385253906
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 73.7873764038086,
+                    "seconds": 79.31102752685547,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 7,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 30.544586181640625,
-                        "y": 0.38499999046325684,
-                        "z": 50.6180534362793
+                        "x": 30.14324188232422,
+                        "y": 0.02499997615814209,
+                        "z": 50.59246063232422
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 73.93733978271484,
+                    "seconds": 79.46099090576172,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 7,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.331069946289063,
-                        "y": 0.38499999046325684,
-                        "z": 51.141963958740234
+                        "x": 30.886981964111328,
+                        "y": 0.02499997615814209,
+                        "z": 51.17542266845703
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 75.89519500732422,
+                    "seconds": 81.4188461303711,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 7,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.684532165527344,
-                        "y": 0.38499999046325684,
-                        "z": 51.356021881103516
+                        "x": 31.32569694519043,
+                        "y": 0.02499997615814209,
+                        "z": 51.445674896240234
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 76.04515838623047,
+                    "seconds": 81.56880950927734,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 7,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 32.17839050292969,
-                        "y": 0.38499999046325684,
-                        "z": 50.55031204223633
+                        "x": 31.913637161254883,
+                        "y": 0.02499997615814209,
+                        "z": 50.705814361572266
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 77.06990814208984,
+                    "seconds": 82.6185531616211,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 32.31139373779297,
-                        "y": 0.38499999046325684,
-                        "z": 49.70392990112305
+                        "x": 32.09932327270508,
+                        "y": 0.02499997615814209,
+                        "z": 49.87861251831055
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 78.34459686279297,
+                    "seconds": 83.87657928466797,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.827518463134766,
-                        "y": 0.38499999046325684,
-                        "z": 49.95329666137695
+                        "x": 31.690027236938477,
+                        "y": 0.02499997615814209,
+                        "z": 50.01643371582031
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 78.74449920654297,
+                    "seconds": 84.27648162841797,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 1,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.827518463134766,
-                        "y": 0.38499999046325684,
-                        "z": 49.95329666137695
+                        "x": 31.690027236938477,
+                        "y": 0.02499997615814209,
+                        "z": 50.01643371582031
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 79.71092987060547,
+                    "seconds": 85.24291229248047,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 0,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 31.827518463134766,
-                        "y": 0.38499999046325684,
-                        "z": 49.95329666137695
+                        "x": 31.690027236938477,
+                        "y": 0.02499997615814209,
+                        "z": 50.01643371582031
                     }
                 }
             ]
@@ -3545,554 +3563,554 @@
             "dodgeInputs": 10,
             "avoidedContacts": 10,
             "hurtContacts": 0,
-            "startedAt": 92.4161605834961,
-            "finishedAt": 131.0650634765625,
+            "startedAt": 97.86483001708984,
+            "finishedAt": 136.55538940429688,
             "enemy": "寒江客",
             "events": [
                 {
                     "kind": "parry",
-                    "seconds": 94.1823959350586,
+                    "seconds": 99.62273406982422,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 36,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.347320556640625,
-                        "y": -3.2150001525878906,
-                        "z": 53.40000915527344
+                        "x": 52.15613555908203,
+                        "y": 0.02499997615814209,
+                        "z": 53.40000534057617
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 94.5822982788086,
+                    "seconds": 100.02263641357422,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 33,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.347320556640625,
-                        "y": -3.2150001525878906,
-                        "z": 53.40000915527344
+                        "x": 52.15613555908203,
+                        "y": 0.02499997615814209,
+                        "z": 53.40000534057617
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 95.5487289428711,
+                    "seconds": 100.98906707763672,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 32,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.347320556640625,
-                        "y": -3.2150001525878906,
-                        "z": 53.40000915527344
+                        "x": 52.15613555908203,
+                        "y": 0.02499997615814209,
+                        "z": 53.40000534057617
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 96.92339324951172,
+                    "seconds": 102.36373138427734,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 32,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.347320556640625,
-                        "y": -3.2150001525878906,
-                        "z": 53.452510833740234
+                        "x": 52.15613555908203,
+                        "y": 0.02499997615814209,
+                        "z": 53.45250701904297
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 97.07335662841797,
+                    "seconds": 102.5136947631836,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 32,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.347320556640625,
-                        "y": -3.2150001525878906,
-                        "z": 54.39754104614258
+                        "x": 52.15613555908203,
+                        "y": 0.02499997615814209,
+                        "z": 54.39753723144531
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 99.03121185302734,
+                    "seconds": 104.47154998779297,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 32,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 52.33574676513672,
-                        "y": -3.2150001525878906,
-                        "z": 54.795291900634766
+                        "x": 52.21357345581055,
+                        "y": 0.02499997615814209,
+                        "z": 54.909549713134766
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 99.1811752319336,
+                    "seconds": 104.62151336669922,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 32,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 53.27851104736328,
-                        "y": -3.2150001525878906,
-                        "z": 54.73054122924805
+                        "x": 53.15853500366211,
+                        "y": 0.02499997615814209,
+                        "z": 54.91518020629883
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 100.20592498779297,
+                    "seconds": 105.67125701904297,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 29,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 54.0451774597168,
-                        "y": -3.2150001525878906,
-                        "z": 54.34804153442383
+                        "x": 53.92390060424805,
+                        "y": 0.02499997615814209,
+                        "z": 54.55045700073242
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 101.4806137084961,
+                    "seconds": 106.92928314208984,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 29,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 53.56148910522461,
-                        "y": -3.2150001525878906,
-                        "z": 54.098209381103516
+                        "x": 53.562774658203125,
+                        "y": 0.02499997615814209,
+                        "z": 54.313560485839844
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 101.8805160522461,
+                    "seconds": 107.32918548583984,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 26,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 53.56148910522461,
-                        "y": -3.2150001525878906,
-                        "z": 54.098209381103516
+                        "x": 53.562774658203125,
+                        "y": 0.02499997615814209,
+                        "z": 54.313560485839844
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 102.8469467163086,
+                    "seconds": 108.29561614990234,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 25,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 53.56148910522461,
-                        "y": -3.2150001525878906,
-                        "z": 54.098209381103516
+                        "x": 53.562774658203125,
+                        "y": 0.02499997615814209,
+                        "z": 54.313560485839844
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 104.22161102294922,
+                    "seconds": 109.67028045654297,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 25,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 53.5855827331543,
-                        "y": -3.2150001525878906,
-                        "z": 54.05156326293945
+                        "x": 53.59157180786133,
+                        "y": 0.02499997615814209,
+                        "z": 54.26966094970703
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 104.37157440185547,
+                    "seconds": 109.82024383544922,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 25,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 54.01926803588867,
-                        "y": -3.2150001525878906,
-                        "z": 53.21193313598633
+                        "x": 54.109920501708984,
+                        "y": 0.02499997615814209,
+                        "z": 53.479469299316406
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 106.32942962646484,
+                    "seconds": 111.7780990600586,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 25,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 54.281829833984375,
-                        "y": -3.2150001525878906,
-                        "z": 52.89429473876953
+                        "x": 54.42965316772461,
+                        "y": 0.02499997615814209,
+                        "z": 53.07765579223633
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 106.4793930053711,
+                    "seconds": 111.92806243896484,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 25,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.137115478515625,
-                        "y": -3.2150001525878906,
-                        "z": 53.29618835449219
+                        "x": 55.21634292602539,
+                        "y": 0.02499997615814209,
+                        "z": 53.60122299194336
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 107.49581146240234,
+                    "seconds": 112.9778060913086,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 22,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.72781753540039,
-                        "y": -3.2150001525878906,
-                        "z": 53.925987243652344
+                        "x": 55.64711380004883,
+                        "y": 0.02499997615814209,
+                        "z": 54.3314094543457
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 108.77050018310547,
+                    "seconds": 114.23583221435547,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 22,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.08177185058594,
-                        "y": -3.2150001525878906,
-                        "z": 53.991695404052734
+                        "x": 55.215267181396484,
+                        "y": 0.02499997615814209,
+                        "z": 54.32598876953125
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 109.17040252685547,
+                    "seconds": 114.63573455810547,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 19,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.08177185058594,
-                        "y": -3.2150001525878906,
-                        "z": 53.991695404052734
+                        "x": 55.215267181396484,
+                        "y": 0.02499997615814209,
+                        "z": 54.32598876953125
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 110.13683319091797,
+                    "seconds": 115.60216522216797,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.08177185058594,
-                        "y": -3.2150001525878906,
-                        "z": 53.991695404052734
+                        "x": 55.215267181396484,
+                        "y": 0.02499997615814209,
+                        "z": 54.32598876953125
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 111.5114974975586,
+                    "seconds": 116.9768295288086,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.07646179199219,
-                        "y": -3.2150001525878906,
-                        "z": 53.9394645690918
+                        "x": 55.21592712402344,
+                        "y": 0.02499997615814209,
+                        "z": 54.273494720458984
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 111.66146087646484,
+                    "seconds": 117.12679290771484,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 54.98088073730469,
-                        "y": -3.2150001525878906,
-                        "z": 52.99930953979492
+                        "x": 55.227806091308594,
+                        "y": 0.02499997615814209,
+                        "z": 53.3286018371582
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 113.61931610107422,
+                    "seconds": 119.08464813232422,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.05470657348633,
-                        "y": -3.2150001525878906,
-                        "z": 52.584869384765625
+                        "x": 55.281185150146484,
+                        "y": 0.02499997615814209,
+                        "z": 52.817909240722656
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 113.76927947998047,
+                    "seconds": 119.23461151123047,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 18,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 55.98627853393555,
-                        "y": -3.2150001525878906,
-                        "z": 52.426116943359375
+                        "x": 56.226009368896484,
+                        "y": 0.02499997615814209,
+                        "z": 52.83610534667969
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 114.79402923583984,
+                    "seconds": 120.28435516357422,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 15,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 56.8210334777832,
-                        "y": -3.2150001525878906,
-                        "z": 52.617191314697266
+                        "x": 56.98202896118164,
+                        "y": 0.02499997615814209,
+                        "z": 53.21995544433594
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 116.06871795654297,
+                    "seconds": 121.5423812866211,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 15,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 56.40930938720703,
-                        "y": -3.2150001525878906,
-                        "z": 52.97337341308594
+                        "x": 56.61507797241211,
+                        "y": 0.02499997615814209,
+                        "z": 53.44763946533203
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 116.46862030029297,
+                    "seconds": 121.9422836303711,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 12,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 56.40930938720703,
-                        "y": -3.2150001525878906,
-                        "z": 52.97337341308594
+                        "x": 56.61507797241211,
+                        "y": 0.02499997615814209,
+                        "z": 53.44763946533203
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 117.43505096435547,
+                    "seconds": 122.9087142944336,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 56.40930938720703,
-                        "y": -3.2150001525878906,
-                        "z": 52.97337341308594
+                        "x": 56.61507797241211,
+                        "y": 0.02499997615814209,
+                        "z": 53.44763946533203
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 118.8097152709961,
+                    "seconds": 124.28337860107422,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 56.44365692138672,
-                        "y": -3.2150001525878906,
-                        "z": 53.01308059692383
+                        "x": 56.64275360107422,
+                        "y": 0.02499997615814209,
+                        "z": 53.492252349853516
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 118.95967864990234,
+                    "seconds": 124.43334197998047,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.061912536621094,
-                        "y": -3.2150001525878906,
-                        "z": 53.72780990600586
+                        "x": 57.14091491699219,
+                        "y": 0.02499997615814209,
+                        "z": 54.295284271240234
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 120.91753387451172,
+                    "seconds": 126.39119720458984,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.40260696411133,
-                        "y": -3.2150001525878906,
-                        "z": 53.987979888916016
+                        "x": 57.45039367675781,
+                        "y": 0.02499997615814209,
+                        "z": 54.7050666809082
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 121.06749725341797,
+                    "seconds": 126.5411605834961,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 11,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 58.14033889770508,
-                        "y": -3.2150001525878906,
-                        "z": 53.397396087646484
+                        "x": 58.25006103515625,
+                        "y": 0.02499997615814209,
+                        "z": 54.201480865478516
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 122.09224700927734,
+                    "seconds": 127.59090423583984,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 58.55232238769531,
-                        "y": -3.2150001525878906,
-                        "z": 52.64565658569336
+                        "x": 58.69914245605469,
+                        "y": 0.02499997615814209,
+                        "z": 53.48232650756836
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 123.36693572998047,
+                    "seconds": 128.84893798828125,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 8,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.92325973510742,
-                        "y": -3.2150001525878906,
-                        "z": 52.72732162475586
+                        "x": 58.267295837402344,
+                        "y": 0.02499997615814209,
+                        "z": 53.47687911987305
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 123.76683807373047,
+                    "seconds": 129.24884033203125,
                     "move": 0,
                     "damage": 3,
                     "enemyHealth": 5,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.92325973510742,
-                        "y": -3.2150001525878906,
-                        "z": 52.72732162475586
+                        "x": 58.267295837402344,
+                        "y": 0.02499997615814209,
+                        "z": 53.47687911987305
                     }
                 },
                 {
                     "kind": "light contact",
-                    "seconds": 124.73326873779297,
+                    "seconds": 130.21527099609375,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.92325973510742,
-                        "y": -3.2150001525878906,
-                        "z": 52.72732162475586
+                        "x": 58.267295837402344,
+                        "y": 0.02499997615814209,
+                        "z": 53.47687911987305
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 126.1079330444336,
+                    "seconds": 131.58993530273438,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 57.930023193359375,
-                        "y": -3.2150001525878906,
-                        "z": 52.77938461303711
+                        "x": 58.2679557800293,
+                        "y": 0.02499997615814209,
+                        "z": 53.42438507080078
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 126.25789642333984,
+                    "seconds": 131.73989868164063,
                     "move": 1,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 58.05176544189453,
-                        "y": -3.2150001525878906,
-                        "z": 53.71651840209961
+                        "x": 58.27983474731445,
+                        "y": 0.02499997615814209,
+                        "z": 52.4794921875
                     }
                 },
                 {
                     "kind": "dodge input",
-                    "seconds": 128.21575927734375,
+                    "seconds": 133.69775390625,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 58.21916961669922,
-                        "y": -3.2150001525878906,
-                        "z": 54.10306167602539
+                        "x": 58.33320236206055,
+                        "y": 0.02499997615814209,
+                        "z": 51.96880340576172
                     }
                 },
                 {
                     "kind": "dodge or evade/no damage",
-                    "seconds": 128.36572265625,
+                    "seconds": 133.84771728515625,
                     "move": 2,
                     "damage": 0,
                     "enemyHealth": 4,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 59.16241455078125,
-                        "y": -3.2150001525878906,
-                        "z": 54.045658111572266
+                        "x": 59.27802658081055,
+                        "y": 0.02499997615814209,
+                        "z": 51.98706817626953
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 129.39047241210938,
+                    "seconds": 134.8974609375,
                     "move": 2,
                     "damage": 3,
                     "enemyHealth": 1,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 59.932010650634766,
-                        "y": -3.2150001525878906,
-                        "z": 53.66925811767578
+                        "x": 60.034034729003906,
+                        "y": 0.02499997615814209,
+                        "z": 52.37099838256836
                     }
                 },
                 {
                     "kind": "parry",
-                    "seconds": 130.6651611328125,
+                    "seconds": 136.15548706054688,
                     "move": 0,
                     "damage": 0,
                     "enemyHealth": 1,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 59.45028305053711,
-                        "y": -3.2150001525878906,
-                        "z": 53.415767669677734
+                        "x": 59.667022705078125,
+                        "y": 0.02499997615814209,
+                        "z": 52.59866714477539
                     }
                 },
                 {
                     "kind": "heavy contact",
-                    "seconds": 131.0650634765625,
+                    "seconds": 136.55538940429688,
                     "move": 0,
                     "damage": 1,
                     "enemyHealth": 0,
                     "playerHealth": 10,
                     "playerPosition": {
-                        "x": 59.45028305053711,
-                        "y": -3.2150001525878906,
-                        "z": 53.415767669677734
+                        "x": 59.667022705078125,
+                        "y": 0.02499997615814209,
+                        "z": 52.59866714477539
                     }
                 }
             ]
@@ -4103,29 +4121,29 @@
             "index": 1,
             "beforeHealth": 10,
             "afterHealth": 10,
-            "seconds": 20.74976921081543,
+            "seconds": 20.799768447875977,
             "position": {
                 "x": 0.0,
-                "y": 0.29681384563446045,
-                "z": 12.973872184753418
+                "y": 0.02499997615814209,
+                "z": 12.966373443603516
             }
         },
         {
             "index": 2,
             "beforeHealth": 10,
             "afterHealth": 10,
-            "seconds": 83.60164642333984,
+            "seconds": 89.04198455810547,
             "position": {
-                "x": 34.33222961425781,
-                "y": 0.38499999046325684,
-                "z": 52.530517578125
+                "x": 34.3287239074707,
+                "y": 0.02499997615814209,
+                "z": 52.52745056152344
             }
         }
     ],
     "remainingPlayerHealth": 10,
     "finalPlayerPosition": {
-        "x": 58.79996871948242,
-        "y": -3.2150001525878906,
-        "z": 63.32955551147461
+        "x": 58.799991607666016,
+        "y": 0.02499997615814209,
+        "z": 63.32939529418945
     }
 }

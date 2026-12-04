@@ -1,7 +1,7 @@
 {
     "result": "PASS",
-    "utc": "2026-12-04T09:00:14.0405830Z",
-    "note": "Enemy defeats are explicit progression fixtures, not proof of winning combat. The recorded spawn-to-exit route uses the formal player's AdvanceCombat and CharacterController at 120 Hz, including actual dodge input. No route waypoint teleport is used. Door collision probes and checkpoint fixtures are separate tests.",
+    "utc": "2026-12-04T12:36:13.9829060Z",
+    "note": "Enemy defeats are explicit progression fixtures, not proof of winning combat. The recorded spawn-to-exit route uses the formal player's AdvanceCombat and CharacterController at 120 Hz, with continuous walking across the former bridge and stair locations. No route waypoint teleport is used. Door collision probes and checkpoint fixtures are separate tests.",
     "error": "",
     "passed": [
         "formal duel scene loads the complete legacy level",
@@ -9,49 +9,81 @@
         "scene contains no legacy rhythm controller, platform driver, music clock rig, or beat presentation",
         "live MonoBehaviours own no BeatClock field",
         "baked source is the scene's actual BC1RearLevel asset",
-        "baked support surfaces are enabled physical colliders",
+        "one continuous flat ground collider is enabled",
         "three separately controlled gates retain real blockers",
-        "spawn, two checkpoints, boss and exit retain their original world coordinates",
-        "original entrance courtyard: actual collider top matches (0.000, 0.000, -10.600)",
+        "spawn, two checkpoints, boss and exit retain original XZ on Y=0",
+        "entrance courtyard: actual collider top matches (0.000, 0.000, -10.600)",
         "courtyard south-west extent: actual collider top matches (-7.900, 0.000, -17.400)",
         "courtyard north-east extent: actual collider top matches (7.900, 0.000, 10.500)",
-        "first checkpoint landing: actual collider top matches (0.000, 0.360, 14.600)",
-        "expanded north corridor: actual collider top matches (0.000, 0.360, 30.000)",
-        "D north turn around opaque partition: actual collider top matches (0.000, 0.360, 47.400)",
-        "all nine bridge and arena support markers were baked",
-        "bridge support 0 preserves the original static coordinates",
-        "bridge support 0: actual collider top matches (8.400, 0.360, 47.400)",
-        "bridge support 1 preserves the original static coordinates",
-        "bridge support 1: actual collider top matches (10.800, 0.360, 47.400)",
-        "bridge support 2 preserves the original static coordinates",
-        "bridge support 2: actual collider top matches (13.200, 0.510, 47.400)",
-        "bridge support 3 preserves the original static coordinates",
-        "bridge support 3: actual collider top matches (15.600, 0.660, 47.400)",
-        "bridge support 4 preserves the original static coordinates",
-        "bridge support 4: actual collider top matches (18.000, 0.660, 47.400)",
-        "bridge support 5 preserves the original static coordinates",
-        "bridge support 5: actual collider top matches (20.400, 0.660, 47.400)",
-        "bridge support 6 preserves the original static coordinates",
-        "bridge support 6: actual collider top matches (22.800, 0.510, 47.400)",
-        "bridge support 7 preserves the original static coordinates",
-        "bridge support 7: actual collider top matches (25.200, 0.360, 47.400)",
-        "bridge support 8 preserves the original static coordinates",
-        "bridge support 8: actual collider top matches (27.600, 0.360, 47.400)",
-        "physical bridge gap is unfilled at x=9.45",
-        "physical bridge gap is unfilled at x=12.00",
-        "physical bridge gap is unfilled at x=14.40",
-        "physical bridge gap is unfilled at x=16.65",
-        "physical bridge gap is unfilled at x=19.35",
-        "physical bridge gap is unfilled at x=21.60",
-        "physical bridge gap is unfilled at x=24.00",
-        "physical bridge gap is unfilled at x=26.25",
-        "9.6 metre arena far corner: actual collider top matches (35.300, 0.360, 54.600)",
-        "R2 neck connecting arena and stairs: actual collider top matches (36.300, 0.360, 53.400)",
-        "all 32 actual stair treads preserve 0.30m depth and 0.1125m descending rise",
-        "lower stair landing: actual collider top matches (47.200, -3.240, 53.400)",
-        "expanded lower hall south-west extent: actual collider top matches (49.200, -3.240, 44.100)",
-        "expanded lower hall north-east extent: actual collider top matches (75.800, -3.240, 62.500)",
-        "original exit landing beyond the final gate: actual collider top matches (58.800, -3.240, 63.700)",
+        "first checkpoint: actual collider top matches (0.000, 0.000, 14.600)",
+        "north path: actual collider top matches (0.000, 0.000, 30.000)",
+        "north path turn: actual collider top matches (0.000, 0.000, 47.400)",
+        "nine original route markers remain on flat ground",
+        "route marker 0 retains XZ with zero elevation",
+        "former platform 0: actual collider top matches (8.400, 0.000, 47.400)",
+        "route marker 1 retains XZ with zero elevation",
+        "former platform 1: actual collider top matches (10.800, 0.000, 47.400)",
+        "route marker 2 retains XZ with zero elevation",
+        "former platform 2: actual collider top matches (13.200, 0.000, 47.400)",
+        "route marker 3 retains XZ with zero elevation",
+        "former platform 3: actual collider top matches (15.600, 0.000, 47.400)",
+        "route marker 4 retains XZ with zero elevation",
+        "former platform 4: actual collider top matches (18.000, 0.000, 47.400)",
+        "route marker 5 retains XZ with zero elevation",
+        "former platform 5: actual collider top matches (20.400, 0.000, 47.400)",
+        "route marker 6 retains XZ with zero elevation",
+        "former platform 6: actual collider top matches (22.800, 0.000, 47.400)",
+        "route marker 7 retains XZ with zero elevation",
+        "former platform 7: actual collider top matches (25.200, 0.000, 47.400)",
+        "route marker 8 retains XZ with zero elevation",
+        "former platform 8: actual collider top matches (27.600, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (9.450, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (12.000, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (14.400, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (16.650, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (19.350, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (21.600, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (24.000, 0.000, 47.400)",
+        "filled former gap: actual collider top matches (26.250, 0.000, 47.400)",
+        "flattened former stair 0: actual collider top matches (36.750, 0.000, 53.400)",
+        "flattened former stair 1: actual collider top matches (37.050, 0.000, 53.400)",
+        "flattened former stair 2: actual collider top matches (37.350, 0.000, 53.400)",
+        "flattened former stair 3: actual collider top matches (37.650, 0.000, 53.400)",
+        "flattened former stair 4: actual collider top matches (37.950, 0.000, 53.400)",
+        "flattened former stair 5: actual collider top matches (38.250, 0.000, 53.400)",
+        "flattened former stair 6: actual collider top matches (38.550, 0.000, 53.400)",
+        "flattened former stair 7: actual collider top matches (38.850, 0.000, 53.400)",
+        "flattened former stair 8: actual collider top matches (39.150, 0.000, 53.400)",
+        "flattened former stair 9: actual collider top matches (39.450, 0.000, 53.400)",
+        "flattened former stair 10: actual collider top matches (39.750, 0.000, 53.400)",
+        "flattened former stair 11: actual collider top matches (40.050, 0.000, 53.400)",
+        "flattened former stair 12: actual collider top matches (40.350, 0.000, 53.400)",
+        "flattened former stair 13: actual collider top matches (40.650, 0.000, 53.400)",
+        "flattened former stair 14: actual collider top matches (40.950, 0.000, 53.400)",
+        "flattened former stair 15: actual collider top matches (41.250, 0.000, 53.400)",
+        "flattened former stair 16: actual collider top matches (41.550, 0.000, 53.400)",
+        "flattened former stair 17: actual collider top matches (41.850, 0.000, 53.400)",
+        "flattened former stair 18: actual collider top matches (42.150, 0.000, 53.400)",
+        "flattened former stair 19: actual collider top matches (42.450, 0.000, 53.400)",
+        "flattened former stair 20: actual collider top matches (42.750, 0.000, 53.400)",
+        "flattened former stair 21: actual collider top matches (43.050, 0.000, 53.400)",
+        "flattened former stair 22: actual collider top matches (43.350, 0.000, 53.400)",
+        "flattened former stair 23: actual collider top matches (43.650, 0.000, 53.400)",
+        "flattened former stair 24: actual collider top matches (43.950, 0.000, 53.400)",
+        "flattened former stair 25: actual collider top matches (44.250, 0.000, 53.400)",
+        "flattened former stair 26: actual collider top matches (44.550, 0.000, 53.400)",
+        "flattened former stair 27: actual collider top matches (44.850, 0.000, 53.400)",
+        "flattened former stair 28: actual collider top matches (45.150, 0.000, 53.400)",
+        "flattened former stair 29: actual collider top matches (45.450, 0.000, 53.400)",
+        "flattened former stair 30: actual collider top matches (45.750, 0.000, 53.400)",
+        "flattened former stair 31: actual collider top matches (46.050, 0.000, 53.400)",
+        "final courtyard approach: actual collider top matches (47.200, 0.000, 53.400)",
+        "final courtyard south-west extent: actual collider top matches (49.200, 0.000, 44.100)",
+        "final courtyard north-east extent: actual collider top matches (75.800, 0.000, 62.500)",
+        "exit beyond final gate: actual collider top matches (58.800, 0.000, 63.700)",
+        "all rendered ground vertices share one plane; no platform sides or vertical risers remain",
+        "flat outdoor map is dry ground without water reflection probes",
+        "continuous ground uses the existing CC0 handpainted soil texture",
         "new level starts at the 9 HP entrance enemy with no checkpoint",
         "all three gates start closed",
         "gate 1 physically stops a walking CharacterController when closed",
@@ -62,7 +94,7 @@
         "physically entering R1 after the first defeat activates checkpoint one",
         "R1 retry heals the player, preserves first defeat and resumes the guard encounter at R1",
         "first guard defeat selects the 18 HP second guard",
-        "one surviving guard keeps the lower-hall gate closed",
+        "one surviving guard keeps the final courtyard gate closed",
         "both guards defeated selects the 36 HP boss",
         "both guards defeated opens gate two while the exit stays closed",
         "gate 2 permits actual CharacterController passage when open",
@@ -72,57 +104,48 @@
         "gate 3 permits actual CharacterController passage when open",
         "traversal fixture opens the route without moving the player away from original spawn",
         "original courtyard north approach reached by continuous input",
-        "gate one and original entrance ramp to R1 reached by continuous input",
+        "gate one and flat path to R1 reached by continuous input",
         "continuous traversal activates R1",
-        "expanded north cloister reached by continuous input",
-        "D turn north of original reveal partition reached by continuous input",
-        "bridge launch 1 reached by continuous input",
-        "bridge crossing 1 uses the actual dodge input/state",
-        "bridge crossing 1 lands on the actual next collider across 0.9m gap",
-        "first 0.9m gap has a real unsupported gravity phase before landing",
-        "bridge launch 2 reached by continuous input",
-        "bridge crossing 2 uses the actual dodge input/state",
-        "bridge crossing 2 lands on the actual next collider across 0.6m gap",
-        "bridge launch 3 reached by continuous input",
-        "bridge crossing 3 uses the actual dodge input/state",
-        "bridge crossing 3 lands on the actual next collider across 0.6m gap",
-        "bridge launch 4 reached by continuous input",
-        "bridge crossing 4 uses the actual dodge input/state",
-        "bridge crossing 4 lands on the actual next collider across 0.3m gap",
-        "bridge launch 5 reached by continuous input",
-        "bridge crossing 5 uses the actual dodge input/state",
-        "bridge crossing 5 lands on the actual next collider across 0.3m gap",
-        "bridge launch 6 reached by continuous input",
-        "bridge crossing 6 uses the actual dodge input/state",
-        "bridge crossing 6 lands on the actual next collider across 0.6m gap",
-        "bridge launch 7 reached by continuous input",
-        "bridge crossing 7 uses the actual dodge input/state",
-        "bridge crossing 7 lands on the actual next collider across 0.6m gap",
-        "bridge launch 8 reached by continuous input",
-        "bridge crossing 8 uses the actual dodge input/state",
-        "bridge crossing 8 lands on the actual next collider across 0.3m gap",
+        "north outdoor path reached by continuous input",
+        "original route turn reached by continuous input",
+        "continuous earth path x=9.45 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=9.45",
+        "continuous earth path x=12 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=12",
+        "continuous earth path x=14.4 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=14.4",
+        "continuous earth path x=16.65 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=16.65",
+        "continuous earth path x=19.35 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=19.35",
+        "continuous earth path x=21.6 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=21.6",
+        "continuous earth path x=24 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=24",
+        "continuous earth path x=26.25 reached by continuous input",
+        "former bridge gap crosses on Y=0 without dodging or jumping at x=26.25",
         "complete E square arena reached by continuous input",
-        "R2 before descending stairs reached by continuous input",
+        "R2 on flat earth path reached by continuous input",
         "continuous traversal activates R2 after the two guards are cleared",
-        "all 32 original descending stair treads reached by continuous input",
-        "gate two into the lower hall reached by continuous input",
-        "original lower boss hall centre reached by continuous input",
+        "flat path across all former stair positions reached by continuous input",
+        "gate two into final courtyard reached by continuous input",
+        "final courtyard centre reached by continuous input",
         "inside of gate three before crossing reached by continuous input",
         "standing inside the open final gate is not yet victory",
         "physical exit beyond gate three reached by continuous input",
         "victory occurs only after actual spawn-to-exit traversal crosses the final threshold",
-        "record contains eight real dodge crossings and continuous full-route simulation",
+        "record contains eight former gap crossings without jumping and continuous full-route simulation",
         "replay after a complete victory starts a fresh run at the original entrance",
         "victory replay closes all three gates",
         "separate defeat fixture activates R2 after the guard encounters",
         "separate R2 retry fixture enters the real defeat result flow",
-        "R2 retry restores upper landing, keeps both guards cleared and rearms only the boss",
+        "R2 retry restores flat checkpoint, keeps both guards cleared and rearms only the boss",
         "R2 retry keeps first two gates open and closes the final exit",
         "new game clears progress and checkpoints and returns to the original entrance",
         "new game closes all three physical gates again"
     ],
-    "realSimulationSteps": 7922,
-    "simulatedSeconds": 66.0226058959961,
+    "realSimulationSteps": 8585,
+    "simulatedSeconds": 71.54625701904297,
     "route": [
         {
             "name": "original spawn",
@@ -372,7 +395,7 @@
             "seconds": 12.683225631713867,
             "position": {
                 "x": 0.0,
-                "y": 0.09813332557678223,
+                "y": 0.02499997615814209,
                 "z": 12.129480361938477
             }
         },
@@ -381,7 +404,7 @@
             "seconds": 13.191551208496094,
             "position": {
                 "x": 0.0,
-                "y": 0.3357257843017578,
+                "y": 0.02499997615814209,
                 "z": 13.044501304626465
             }
         },
@@ -390,16 +413,16 @@
             "seconds": 13.69987678527832,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 13.959522247314453
             }
         },
         {
-            "name": "gate one and original entrance ramp to R1",
+            "name": "gate one and flat path to R1",
             "seconds": 14.033205032348633,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 14.55953598022461
             }
         },
@@ -408,7 +431,7 @@
             "seconds": 14.208202362060547,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 14.874543190002441
             }
         },
@@ -417,7 +440,7 @@
             "seconds": 14.716527938842773,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 15.78956413269043
             }
         },
@@ -426,7 +449,7 @@
             "seconds": 15.224853515625,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 16.704540252685547
             }
         },
@@ -435,7 +458,7 @@
             "seconds": 15.733179092407227,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 17.619503021240234
             }
         },
@@ -444,7 +467,7 @@
             "seconds": 16.241504669189453,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 18.534465789794922
             }
         },
@@ -453,7 +476,7 @@
             "seconds": 16.74983024597168,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 19.44942855834961
             }
         },
@@ -462,7 +485,7 @@
             "seconds": 17.258155822753906,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 20.364391326904297
             }
         },
@@ -471,7 +494,7 @@
             "seconds": 17.766481399536133,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 21.279354095458984
             }
         },
@@ -480,7 +503,7 @@
             "seconds": 18.27480697631836,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 22.194316864013672
             }
         },
@@ -489,7 +512,7 @@
             "seconds": 18.783132553100586,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 23.10927963256836
             }
         },
@@ -498,7 +521,7 @@
             "seconds": 19.291458129882813,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 24.024242401123047
             }
         },
@@ -507,7 +530,7 @@
             "seconds": 19.79978370666504,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 24.939205169677734
             }
         },
@@ -516,7 +539,7 @@
             "seconds": 20.308109283447266,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 25.854167938232422
             }
         },
@@ -525,7 +548,7 @@
             "seconds": 20.816434860229492,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 26.76913070678711
             }
         },
@@ -534,7 +557,7 @@
             "seconds": 21.32476043701172,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 27.684093475341797
             }
         },
@@ -543,7 +566,7 @@
             "seconds": 21.833086013793945,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 28.599056243896484
             }
         },
@@ -552,7 +575,7 @@
             "seconds": 22.341411590576172,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 29.514019012451172
             }
         },
@@ -561,7 +584,7 @@
             "seconds": 22.8497371673584,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 30.42898178100586
             }
         },
@@ -570,7 +593,7 @@
             "seconds": 23.358062744140625,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 31.343944549560547
             }
         },
@@ -579,7 +602,7 @@
             "seconds": 23.86638832092285,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 32.258907318115234
             }
         },
@@ -588,7 +611,7 @@
             "seconds": 24.374713897705078,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 33.17387008666992
             }
         },
@@ -597,7 +620,7 @@
             "seconds": 24.883039474487305,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 34.08883285522461
             }
         },
@@ -606,7 +629,7 @@
             "seconds": 25.39136505126953,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 35.0037956237793
             }
         },
@@ -615,7 +638,7 @@
             "seconds": 25.899690628051758,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 35.918758392333984
             }
         },
@@ -624,7 +647,7 @@
             "seconds": 26.408016204833984,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 36.83372116088867
             }
         },
@@ -633,7 +656,7 @@
             "seconds": 26.91634178161621,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 37.74868392944336
             }
         },
@@ -642,7 +665,7 @@
             "seconds": 27.424667358398438,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 38.66364669799805
             }
         },
@@ -651,16 +674,16 @@
             "seconds": 27.932992935180664,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 39.578609466552734
             }
         },
         {
-            "name": "expanded north cloister",
+            "name": "north outdoor path",
             "seconds": 28.14132308959961,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 39.95359420776367
             }
         },
@@ -669,7 +692,7 @@
             "seconds": 28.44131851196289,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 40.49357223510742
             }
         },
@@ -678,7 +701,7 @@
             "seconds": 28.949644088745117,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 41.40853500366211
             }
         },
@@ -687,7 +710,7 @@
             "seconds": 29.457969665527344,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 42.3234977722168
             }
         },
@@ -696,7 +719,7 @@
             "seconds": 29.96629524230957,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 43.238460540771484
             }
         },
@@ -705,7 +728,7 @@
             "seconds": 30.474620819091797,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 44.15342330932617
             }
         },
@@ -714,7 +737,7 @@
             "seconds": 30.982946395874023,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 45.06838607788086
             }
         },
@@ -723,7 +746,7 @@
             "seconds": 31.49127197265625,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 45.98334884643555
             }
         },
@@ -732,16 +755,16 @@
             "seconds": 31.999597549438477,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 46.898311614990234
             }
         },
         {
-            "name": "D turn north of original reveal partition",
+            "name": "original route turn",
             "seconds": 32.24964904785156,
             "position": {
                 "x": 0.0,
-                "y": 0.38499999046325684,
+                "y": 0.02499997615814209,
                 "z": 47.34829330444336
             }
         },
@@ -749,948 +772,975 @@
             "name": "sample",
             "seconds": 32.49970245361328,
             "position": {
-                "x": 0.30428096652030945,
-                "y": 0.38499999046325684,
-                "z": 47.4915885925293
+                "x": 0.3043147623538971,
+                "y": 0.02499997615814209,
+                "z": 47.49177932739258
             }
         },
         {
             "name": "sample",
             "seconds": 32.99980926513672,
             "position": {
-                "x": 1.204227328300476,
-                "y": 0.38499999046325684,
-                "z": 47.481746673583984
+                "x": 1.204270601272583,
+                "y": 0.02499997615814209,
+                "z": 47.48283767700195
             }
         },
         {
             "name": "sample",
             "seconds": 33.499916076660156,
             "position": {
-                "x": 2.1041762828826904,
-                "y": 0.38499999046325684,
-                "z": 47.47190475463867
+                "x": 2.1042261123657227,
+                "y": 0.02499997615814209,
+                "z": 47.47379684448242
             }
         },
         {
             "name": "sample",
             "seconds": 34.000022888183594,
             "position": {
-                "x": 3.0041253566741943,
-                "y": 0.38499999046325684,
-                "z": 47.46206283569336
+                "x": 3.0041751861572266,
+                "y": 0.02499997615814209,
+                "z": 47.46475601196289
             }
         },
         {
             "name": "sample",
             "seconds": 34.50012969970703,
             "position": {
-                "x": 3.9040744304656982,
-                "y": 0.38499999046325684,
-                "z": 47.45222091674805
+                "x": 3.9041242599487305,
+                "y": 0.02499997615814209,
+                "z": 47.45571517944336
             }
         },
         {
             "name": "sample",
             "seconds": 35.00023651123047,
             "position": {
-                "x": 4.80401086807251,
-                "y": 0.38499999046325684,
-                "z": 47.442378997802734
+                "x": 4.804086208343506,
+                "y": 0.02499997615814209,
+                "z": 47.44667434692383
             }
         },
         {
             "name": "sample",
             "seconds": 35.500343322753906,
             "position": {
-                "x": 5.703945636749268,
-                "y": 0.38499999046325684,
-                "z": 47.43253707885742
+                "x": 5.704049587249756,
+                "y": 0.02499997615814209,
+                "z": 47.4376335144043
             }
         },
         {
             "name": "sample",
             "seconds": 36.000450134277344,
             "position": {
-                "x": 6.603880405426025,
-                "y": 0.38499999046325684,
-                "z": 47.42269515991211
+                "x": 6.604012966156006,
+                "y": 0.02499997615814209,
+                "z": 47.428592681884766
             }
         },
         {
             "name": "sample",
             "seconds": 36.50055694580078,
             "position": {
-                "x": 7.503815174102783,
-                "y": 0.38499999046325684,
-                "z": 47.4128532409668
+                "x": 7.503976345062256,
+                "y": 0.02499997615814209,
+                "z": 47.419551849365234
             }
         },
         {
             "name": "sample",
             "seconds": 37.00066375732422,
             "position": {
-                "x": 8.403762817382813,
-                "y": 0.38499999046325684,
-                "z": 47.40294647216797
-            }
-        },
-        {
-            "name": "bridge launch 1",
-            "seconds": 37.12569046020508,
-            "position": {
-                "x": 8.628753662109375,
-                "y": 0.38499999046325684,
-                "z": 47.40045928955078
+                "x": 8.403939247131348,
+                "y": 0.02499997615814209,
+                "z": 47.4105110168457
             }
         },
         {
             "name": "sample",
             "seconds": 37.500770568847656,
             "position": {
-                "x": 10.95974349975586,
-                "y": 0.38499999046325684,
-                "z": 47.40045928955078
+                "x": 9.303902626037598,
+                "y": 0.02499997615814209,
+                "z": 47.40147018432617
             }
         },
         {
-            "name": "bridge landing 1",
-            "seconds": 37.500770568847656,
+            "name": "continuous earth path x=9.45",
+            "seconds": 37.55911636352539,
             "position": {
-                "x": 10.95974349975586,
-                "y": 0.38499999046325684,
-                "z": 47.40045928955078
-            }
-        },
-        {
-            "name": "bridge launch 2",
-            "seconds": 37.759159088134766,
-            "position": {
-                "x": 11.324124336242676,
-                "y": 0.38499999046325684,
-                "z": 47.400054931640625
+                "x": 9.40889835357666,
+                "y": 0.02499997615814209,
+                "z": 47.400413513183594
             }
         },
         {
             "name": "sample",
             "seconds": 38.000877380371094,
             "position": {
-                "x": 12.691618919372559,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge landing 2",
-            "seconds": 38.167579650878906,
-            "position": {
-                "x": 13.710114479064941,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge launch 3",
-            "seconds": 38.19258499145508,
-            "position": {
-                "x": 13.716364860534668,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 10.203916549682617,
+                "y": 0.02499997615814209,
+                "z": 47.400230407714844
             }
         },
         {
             "name": "sample",
             "seconds": 38.50098419189453,
             "position": {
-                "x": 14.016363143920898,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 11.103937149047852,
+                "y": 0.02499997615814209,
+                "z": 47.400115966796875
             }
         },
         {
-            "name": "bridge landing 3",
-            "seconds": 38.834388732910156,
+            "name": "continuous earth path x=12",
+            "seconds": 38.9760856628418,
             "position": {
-                "x": 16.084854125976563,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge launch 4",
-            "seconds": 38.90106964111328,
-            "position": {
-                "x": 16.12235450744629,
-                "y": 0.6850000619888306,
-                "z": 47.399993896484375
+                "x": 11.958956718444824,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 39.00109100341797,
             "position": {
-                "x": 16.197359085083008,
-                "y": 0.6850000619888306,
-                "z": 47.399993896484375
+                "x": 12.003957748413086,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 39.501197814941406,
             "position": {
-                "x": 18.5533447265625,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge landing 4",
-            "seconds": 39.501197814941406,
-            "position": {
-                "x": 18.5533447265625,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
-            }
-        },
-        {
-            "name": "bridge launch 5",
-            "seconds": 39.70957565307617,
-            "position": {
-                "x": 18.827713012695313,
-                "y": 0.684999942779541,
-                "z": 47.39999771118164
+                "x": 12.90397834777832,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 40.001304626464844,
             "position": {
-                "x": 20.258955001831055,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
+                "x": 13.803998947143555,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
-            "name": "bridge landing 5",
-            "seconds": 40.168006896972656,
+            "name": "continuous earth path x=14.4",
+            "seconds": 40.3097038269043,
             "position": {
-                "x": 21.277450561523438,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
-            }
-        },
-        {
-            "name": "bridge launch 6",
-            "seconds": 40.36804962158203,
-            "position": {
-                "x": 21.018081665039063,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
+                "x": 14.35901165008545,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 40.50141143798828,
             "position": {
-                "x": 21.15339469909668,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
-            }
-        },
-        {
-            "name": "bridge landing 6",
-            "seconds": 40.834815979003906,
-            "position": {
-                "x": 23.221885681152344,
-                "y": 0.5349999666213989,
-                "z": 47.400001525878906
-            }
-        },
-        {
-            "name": "bridge launch 7",
-            "seconds": 40.943172454833984,
-            "position": {
-                "x": 23.31667709350586,
-                "y": 0.5349999666213989,
-                "z": 47.400001525878906
+                "x": 14.704019546508789,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 41.00151824951172,
             "position": {
-                "x": 23.397645950317383,
-                "y": 0.5349999666213989,
-                "z": 47.400001525878906
+                "x": 15.604040145874023,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 41.501625061035156,
             "position": {
-                "x": 25.809038162231445,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 16.5040283203125,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
-            "name": "bridge landing 7",
-            "seconds": 41.501625061035156,
+            "name": "continuous earth path x=16.65",
+            "seconds": 41.55997085571289,
             "position": {
-                "x": 25.809038162231445,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
-            }
-        },
-        {
-            "name": "bridge launch 8",
-            "seconds": 41.501625061035156,
-            "position": {
-                "x": 25.809038162231445,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 16.609024047851563,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 42.001731872558594,
             "position": {
-                "x": 27.121532440185547,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
-            }
-        },
-        {
-            "name": "bridge landing 8",
-            "seconds": 42.168434143066406,
-            "position": {
-                "x": 28.14002799987793,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 17.40399169921875,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 42.50183868408203,
             "position": {
-                "x": 28.49663734436035,
-                "y": 0.38499999046325684,
-                "z": 47.7496223449707
+                "x": 18.303955078125,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 43.00194549560547,
             "position": {
-                "x": 29.13933753967285,
-                "y": 0.38499999046325684,
-                "z": 48.37973403930664
+                "x": 19.20391845703125,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=19.35",
+            "seconds": 43.0602912902832,
+            "position": {
+                "x": 19.308914184570313,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 43.502052307128906,
             "position": {
-                "x": 29.78203773498535,
-                "y": 0.38499999046325684,
-                "z": 49.00984573364258
+                "x": 20.1038818359375,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 44.002159118652344,
             "position": {
-                "x": 30.42473793029785,
-                "y": 0.38499999046325684,
-                "z": 49.639957427978516
+                "x": 21.00384521484375,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=21.6",
+            "seconds": 44.3105583190918,
+            "position": {
+                "x": 21.558822631835938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 44.50226593017578,
             "position": {
-                "x": 31.06743812561035,
-                "y": 0.38499999046325684,
-                "z": 50.27006530761719
-            }
-        },
-        {
-            "name": "complete E square arena",
-            "seconds": 44.5772819519043,
-            "position": {
-                "x": 31.163843154907227,
-                "y": 0.38499999046325684,
-                "z": 50.364559173583984
+                "x": 21.90380859375,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 45.00237274169922,
             "position": {
-                "x": 31.798280715942383,
-                "y": 0.38499999046325684,
-                "z": 50.79155731201172
+                "x": 22.80377197265625,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 45.502479553222656,
             "position": {
-                "x": 32.54649353027344,
-                "y": 0.38499999046325684,
-                "z": 51.291664123535156
+                "x": 23.7037353515625,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=24",
+            "seconds": 45.6441764831543,
+            "position": {
+                "x": 23.958724975585938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 46.002586364746094,
             "position": {
-                "x": 33.294708251953125,
-                "y": 0.38499999046325684,
-                "z": 51.7918701171875
+                "x": 24.60369873046875,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 46.50269317626953,
             "position": {
-                "x": 34.04292297363281,
-                "y": 0.38499999046325684,
-                "z": 52.292110443115234
+                "x": 25.503662109375,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
+            }
+        },
+        {
+            "name": "continuous earth path x=26.25",
+            "seconds": 46.89444351196289,
+            "position": {
+                "x": 26.208633422851563,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 47.00279998779297,
             "position": {
-                "x": 34.7911376953125,
-                "y": 0.38499999046325684,
-                "z": 52.79235076904297
+                "x": 26.38272476196289,
+                "y": 0.02499997615814209,
+                "z": 47.47481155395508
             }
         },
         {
             "name": "sample",
             "seconds": 47.502906799316406,
             "position": {
-                "x": 35.53935241699219,
-                "y": 0.38499999046325684,
-                "z": 53.29259490966797
-            }
-        },
-        {
-            "name": "R2 before descending stairs",
-            "seconds": 47.58625793457031,
-            "position": {
-                "x": 35.66405487060547,
-                "y": 0.38499999046325684,
-                "z": 53.37596893310547
+                "x": 27.151996612548828,
+                "y": 0.02499997615814209,
+                "z": 47.941959381103516
             }
         },
         {
             "name": "sample",
             "seconds": 48.003013610839844,
             "position": {
-                "x": 36.404685974121094,
-                "y": 0.38499999046325684,
-                "z": 53.406463623046875
+                "x": 27.921268463134766,
+                "y": 0.02499997615814209,
+                "z": 48.40910720825195
             }
         },
         {
             "name": "sample",
             "seconds": 48.50312042236328,
             "position": {
-                "x": 37.304649353027344,
-                "y": 0.13889646530151367,
-                "z": 53.406005859375
+                "x": 28.690540313720703,
+                "y": 0.02499997615814209,
+                "z": 48.87625503540039
             }
         },
         {
             "name": "sample",
             "seconds": 49.00322723388672,
             "position": {
-                "x": 38.204612731933594,
-                "y": -0.19858908653259277,
-                "z": 53.40546798706055
+                "x": 29.45981216430664,
+                "y": 0.02499997615814209,
+                "z": 49.34340286254883
             }
         },
         {
             "name": "sample",
             "seconds": 49.503334045410156,
             "position": {
-                "x": 39.104576110839844,
-                "y": -0.5360746383666992,
-                "z": 53.4048957824707
+                "x": 30.229084014892578,
+                "y": 0.02499997615814209,
+                "z": 49.810550689697266
             }
         },
         {
             "name": "sample",
             "seconds": 50.003440856933594,
             "position": {
-                "x": 40.004539489746094,
-                "y": -0.8735585808753967,
-                "z": 53.40432357788086
+                "x": 30.998449325561523,
+                "y": 0.02499997615814209,
+                "z": 50.27764892578125
+            }
+        },
+        {
+            "name": "complete E square arena",
+            "seconds": 50.11179733276367,
+            "position": {
+                "x": 31.165149688720703,
+                "y": 0.02499997615814209,
+                "z": 50.37884521484375
             }
         },
         {
             "name": "sample",
             "seconds": 50.50354766845703,
             "position": {
-                "x": 40.904502868652344,
-                "y": -1.2110426425933838,
-                "z": 53.403751373291016
+                "x": 31.75187873840332,
+                "y": 0.02499997615814209,
+                "z": 50.76969909667969
             }
         },
         {
             "name": "sample",
             "seconds": 51.00365447998047,
             "position": {
-                "x": 41.804466247558594,
-                "y": -1.5485265254974365,
-                "z": 53.40317916870117
+                "x": 32.500816345214844,
+                "y": 0.02499997615814209,
+                "z": 51.26866149902344
             }
         },
         {
             "name": "sample",
             "seconds": 51.503761291503906,
             "position": {
-                "x": 42.704429626464844,
-                "y": -1.8860121965408325,
-                "z": 53.40260696411133
+                "x": 33.249717712402344,
+                "y": 0.02499997615814209,
+                "z": 51.76762390136719
             }
         },
         {
             "name": "sample",
             "seconds": 52.003868103027344,
             "position": {
-                "x": 43.604393005371094,
-                "y": -2.223496198654175,
-                "z": 53.402034759521484
+                "x": 33.998619079589844,
+                "y": 0.02499997615814209,
+                "z": 52.26658630371094
             }
         },
         {
             "name": "sample",
             "seconds": 52.50397491455078,
             "position": {
-                "x": 44.504356384277344,
-                "y": -2.5609817504882813,
-                "z": 53.40146255493164
+                "x": 34.747615814208984,
+                "y": 0.02499997615814209,
+                "z": 52.76554870605469
             }
         },
         {
             "name": "sample",
             "seconds": 53.00408172607422,
             "position": {
-                "x": 45.404319763183594,
-                "y": -2.898465394973755,
-                "z": 53.4008903503418
+                "x": 35.49661636352539,
+                "y": 0.02499997615814209,
+                "z": 53.26451110839844
+            }
+        },
+        {
+            "name": "R2 on flat earth path",
+            "seconds": 53.1124382019043,
+            "position": {
+                "x": 35.658897399902344,
+                "y": 0.02499997615814209,
+                "z": 53.37261962890625
             }
         },
         {
             "name": "sample",
             "seconds": 53.504188537597656,
             "position": {
-                "x": 46.304283142089844,
-                "y": -3.2149999141693115,
-                "z": 53.40031814575195
-            }
-        },
-        {
-            "name": "all 32 original descending stair treads",
-            "seconds": 53.754241943359375,
-            "position": {
-                "x": 46.75426483154297,
-                "y": -3.2149999141693115,
-                "z": 53.40003204345703
+                "x": 36.3546142578125,
+                "y": 0.02499997615814209,
+                "z": 53.403114318847656
             }
         },
         {
             "name": "sample",
             "seconds": 54.004295349121094,
             "position": {
-                "x": 47.204246520996094,
-                "y": -3.2149999141693115,
-                "z": 53.40003204345703
+                "x": 37.25457763671875,
+                "y": 0.02499997615814209,
+                "z": 53.40288543701172
             }
         },
         {
             "name": "sample",
             "seconds": 54.50440216064453,
             "position": {
-                "x": 48.104209899902344,
-                "y": -3.2149999141693115,
-                "z": 53.40003204345703
+                "x": 38.154541015625,
+                "y": 0.02499997615814209,
+                "z": 53.40265655517578
             }
         },
         {
             "name": "sample",
             "seconds": 55.00450897216797,
             "position": {
-                "x": 49.004173278808594,
-                "y": -3.2150001525878906,
-                "z": 53.40003204345703
+                "x": 39.05450439453125,
+                "y": 0.02499997615814209,
+                "z": 53.402427673339844
             }
         },
         {
             "name": "sample",
             "seconds": 55.504615783691406,
             "position": {
-                "x": 49.904136657714844,
-                "y": -3.2150001525878906,
-                "z": 53.4000129699707
-            }
-        },
-        {
-            "name": "gate two into the lower hall",
-            "seconds": 55.52962112426758,
-            "position": {
-                "x": 49.949134826660156,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 39.9544677734375,
+                "y": 0.02499997615814209,
+                "z": 53.402198791503906
             }
         },
         {
             "name": "sample",
             "seconds": 56.004722595214844,
             "position": {
-                "x": 50.804100036621094,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 40.85443115234375,
+                "y": 0.02499997615814209,
+                "z": 53.40196990966797
             }
         },
         {
             "name": "sample",
             "seconds": 56.50482940673828,
             "position": {
-                "x": 51.704063415527344,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 41.75439453125,
+                "y": 0.02499997615814209,
+                "z": 53.40174102783203
             }
         },
         {
             "name": "sample",
             "seconds": 57.00493621826172,
             "position": {
-                "x": 52.604026794433594,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 42.65435791015625,
+                "y": 0.02499997615814209,
+                "z": 53.401512145996094
             }
         },
         {
             "name": "sample",
             "seconds": 57.505043029785156,
             "position": {
-                "x": 53.503990173339844,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 43.5543212890625,
+                "y": 0.02499997615814209,
+                "z": 53.401241302490234
             }
         },
         {
             "name": "sample",
             "seconds": 58.005149841308594,
             "position": {
-                "x": 54.403953552246094,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 44.45428466796875,
+                "y": 0.02499997615814209,
+                "z": 53.40089797973633
             }
         },
         {
             "name": "sample",
             "seconds": 58.50525665283203,
             "position": {
-                "x": 55.303916931152344,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 45.354248046875,
+                "y": 0.02499997615814209,
+                "z": 53.40055465698242
             }
         },
         {
             "name": "sample",
             "seconds": 59.00536346435547,
             "position": {
-                "x": 56.203880310058594,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 46.25421142578125,
+                "y": 0.02499997615814209,
+                "z": 53.400211334228516
+            }
+        },
+        {
+            "name": "flat path across all former stair positions",
+            "seconds": 59.28042221069336,
+            "position": {
+                "x": 46.74919128417969,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
             }
         },
         {
             "name": "sample",
             "seconds": 59.505470275878906,
             "position": {
-                "x": 57.103843688964844,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 47.1541748046875,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
             }
         },
         {
             "name": "sample",
             "seconds": 60.005577087402344,
             "position": {
-                "x": 58.003807067871094,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
-            }
-        },
-        {
-            "name": "original lower boss hall centre",
-            "seconds": 60.422332763671875,
-            "position": {
-                "x": 58.75377655029297,
-                "y": -3.2150001525878906,
-                "z": 53.40000915527344
+                "x": 48.05413818359375,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
             }
         },
         {
             "name": "sample",
             "seconds": 60.50568389892578,
             "position": {
-                "x": 58.86327362060547,
-                "y": -3.2150001525878906,
-                "z": 53.44050979614258
+                "x": 48.9541015625,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
             }
         },
         {
             "name": "sample",
             "seconds": 61.00579071044922,
             "position": {
-                "x": 58.89030456542969,
-                "y": -3.2150001525878906,
-                "z": 54.30421829223633
+                "x": 49.85406494140625,
+                "y": 0.02499997615814209,
+                "z": 53.400020599365234
+            }
+        },
+        {
+            "name": "gate two into final courtyard",
+            "seconds": 61.06413650512695,
+            "position": {
+                "x": 49.95906066894531,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 61.505897521972656,
             "position": {
-                "x": 58.88023376464844,
-                "y": -3.2150001525878906,
-                "z": 55.20418167114258
+                "x": 50.7540283203125,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 62.006004333496094,
             "position": {
-                "x": 58.87020492553711,
-                "y": -3.2150001525878906,
-                "z": 56.10414505004883
+                "x": 51.65399169921875,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 62.50611114501953,
             "position": {
-                "x": 58.86024856567383,
-                "y": -3.2150001525878906,
-                "z": 57.00410842895508
+                "x": 52.553955078125,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 63.00621795654297,
             "position": {
-                "x": 58.85029220581055,
-                "y": -3.2150001525878906,
-                "z": 57.90407180786133
+                "x": 53.45391845703125,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 63.506324768066406,
             "position": {
-                "x": 58.840335845947266,
-                "y": -3.2150001525878906,
-                "z": 58.80403518676758
+                "x": 54.3538818359375,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 64.00643157958984,
             "position": {
-                "x": 58.830379486083984,
-                "y": -3.2150001525878906,
-                "z": 59.70399856567383
+                "x": 55.25384521484375,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 64.51464080810547,
             "position": {
-                "x": 58.820255279541016,
-                "y": -3.2150001525878906,
-                "z": 60.618961334228516
+                "x": 56.16880798339844,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 65.0228500366211,
             "position": {
-                "x": 58.81013488769531,
-                "y": -3.2150001525878906,
-                "z": 61.5339241027832
-            }
-        },
-        {
-            "name": "inside of gate three before crossing",
-            "seconds": 65.50606536865234,
-            "position": {
-                "x": 58.80051040649414,
-                "y": -3.2150001525878906,
-                "z": 62.40388870239258
+                "x": 57.083770751953125,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
             }
         },
         {
             "name": "sample",
             "seconds": 65.53105926513672,
             "position": {
-                "x": 58.80048751831055,
-                "y": -3.2150001525878906,
-                "z": 62.44888687133789
+                "x": 57.99873352050781,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
+            }
+        },
+        {
+            "name": "final courtyard centre",
+            "seconds": 65.94762420654297,
+            "position": {
+                "x": 58.74870300292969,
+                "y": 0.02499997615814209,
+                "z": 53.40000534057617
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 66.03926849365234,
+            "position": {
+                "x": 58.86509704589844,
+                "y": 0.02499997615814209,
+                "z": 53.4486083984375
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 66.54747772216797,
+            "position": {
+                "x": 58.885520935058594,
+                "y": 0.02499997615814209,
+                "z": 54.33426284790039
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 67.0556869506836,
+            "position": {
+                "x": 58.875980377197266,
+                "y": 0.02499997615814209,
+                "z": 55.24922561645508
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 67.56389617919922,
+            "position": {
+                "x": 58.8663444519043,
+                "y": 0.02499997615814209,
+                "z": 56.164188385009766
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 68.07210540771484,
+            "position": {
+                "x": 58.856685638427734,
+                "y": 0.02499997615814209,
+                "z": 57.07915115356445
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 68.58031463623047,
+            "position": {
+                "x": 58.84703063964844,
+                "y": 0.02499997615814209,
+                "z": 57.99411392211914
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 69.0885238647461,
+            "position": {
+                "x": 58.837371826171875,
+                "y": 0.02499997615814209,
+                "z": 58.90907669067383
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 69.59673309326172,
+            "position": {
+                "x": 58.82771682739258,
+                "y": 0.02499997615814209,
+                "z": 59.824039459228516
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 70.10494232177734,
+            "position": {
+                "x": 58.818058013916016,
+                "y": 0.02499997615814209,
+                "z": 60.7390022277832
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 70.61315155029297,
+            "position": {
+                "x": 58.80839920043945,
+                "y": 0.02499997615814209,
+                "z": 61.65396499633789
+            }
+        },
+        {
+            "name": "inside of gate three before crossing",
+            "seconds": 71.02971649169922,
+            "position": {
+                "x": 58.80048370361328,
+                "y": 0.02499997615814209,
+                "z": 62.403934478759766
+            }
+        },
+        {
+            "name": "sample",
+            "seconds": 71.1213607788086,
+            "position": {
+                "x": 58.80039978027344,
+                "y": 0.02499997615814209,
+                "z": 62.56892776489258
             }
         },
         {
             "name": "physical exit beyond gate three",
-            "seconds": 66.0226058959961,
+            "seconds": 71.54625701904297,
             "position": {
-                "x": 58.8000373840332,
-                "y": -3.2150001525878906,
-                "z": 63.318851470947266
+                "x": 58.80002212524414,
+                "y": 0.02499997615814209,
+                "z": 63.31889724731445
             }
         }
     ],
     "bridgeCrossings": [
         {
             "destination": 1,
-            "airborneFrames": 10,
-            "gapMetres": 0.8999999761581421,
-            "minimumFeetY": 0.12987935543060303,
-            "maximumFeetY": 0.38499999046325684,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 8.628753662109375,
-                "y": 0.38499999046325684,
-                "z": 47.40045928955078
+                "x": 0.0,
+                "y": 0.02499997615814209,
+                "z": 47.34829330444336
             },
             "to": {
-                "x": 10.95974349975586,
-                "y": 0.38499999046325684,
-                "z": 47.40045928955078
+                "x": 9.40889835357666,
+                "y": 0.02499997615814209,
+                "z": 47.400413513183594
             }
         },
         {
             "destination": 2,
-            "airborneFrames": 4,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.2869795560836792,
-            "maximumFeetY": 0.5349999666213989,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 11.379124641418457,
-                "y": 0.38499999046325684,
-                "z": 47.399993896484375
+                "x": 9.40889835357666,
+                "y": 0.02499997615814209,
+                "z": 47.400413513183594
             },
             "to": {
-                "x": 13.710114479064941,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 11.958956718444824,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 3,
-            "airborneFrames": 4,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.44553327560424805,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 13.753864288330078,
-                "y": 0.5349999666213989,
-                "z": 47.399993896484375
+                "x": 11.958956718444824,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 16.084854125976563,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 14.35901165008545,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 4,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.65169358253479,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 16.222354888916016,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 14.35901165008545,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 18.5533447265625,
-                "y": 0.684999942779541,
-                "z": 47.399993896484375
+                "x": 16.609024047851563,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 5,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.6496630907058716,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 18.946460723876953,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
+                "x": 16.609024047851563,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 21.277450561523438,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
+                "x": 19.308914184570313,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 6,
-            "airborneFrames": 7,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.508521318435669,
-            "maximumFeetY": 0.6850000619888306,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 20.89089584350586,
-                "y": 0.684999942779541,
-                "z": 47.400001525878906
+                "x": 19.308914184570313,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 23.221885681152344,
-                "y": 0.5349999666213989,
-                "z": 47.400001525878906
+                "x": 21.558822631835938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 7,
-            "airborneFrames": 7,
-            "gapMetres": 0.6000000238418579,
-            "minimumFeetY": 0.3667933940887451,
-            "maximumFeetY": 0.5349999666213989,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 23.47804832458496,
-                "y": 0.5349999666213989,
-                "z": 47.400001525878906
+                "x": 21.558822631835938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 25.809038162231445,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 23.958724975585938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         },
         {
             "destination": 8,
-            "airborneFrames": 1,
-            "gapMetres": 0.30000001192092896,
-            "minimumFeetY": 0.3560084104537964,
-            "maximumFeetY": 0.38499999046325684,
+            "airborneFrames": 0,
+            "gapMetres": 0.0,
+            "minimumFeetY": 0.02499997615814209,
+            "maximumFeetY": 0.02499997615814209,
             "from": {
-                "x": 25.809038162231445,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 23.958724975585938,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             },
             "to": {
-                "x": 28.14002799987793,
-                "y": 0.38499999046325684,
-                "z": 47.400001525878906
+                "x": 26.208633422851563,
+                "y": 0.02499997615814209,
+                "z": 47.40000534057617
             }
         }
     ],

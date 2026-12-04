@@ -410,7 +410,8 @@
         1920,
         929
       ]
-    ]
+    ],
+    "runBindingAddendum": "source/run-binding-verification.json"
   },
   "inputHintSystem": {
     "specification": "按键提示UI规范.md",
@@ -436,7 +437,18 @@
       "Esc": "打开返回标题确认"
     },
     "rawTexturesChanged": true,
-    "selection": "浓墨干笔、飞白、朱印；无发光、无亮边、无橘金"
+    "selection": "浓墨干笔、飞白、朱印；无发光、无亮边、无橘金",
+    "run": {
+      "actionId": "run",
+      "default": "Ctrl",
+      "behavior": "hold while moving; WASD walks by default",
+      "width": 84,
+      "height": 40,
+      "screens": [
+        "Controls",
+        "Playing"
+      ]
+    }
   },
   "style": {
     "reference": "影之刃零 / Phantom Blade Zero",

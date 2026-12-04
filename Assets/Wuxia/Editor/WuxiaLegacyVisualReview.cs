@@ -14,7 +14,7 @@ namespace MidnightMusicRoom.EditorTools
 {
     public static class WuxiaLegacyVisualReview
     {
-        const string Output = "Docs/WuxiaBossDuel/OutdoorArtDirection/RuntimeReview";
+        const string Output = "Docs/WuxiaBossDuel/OutdoorArtDirection/FlatOutdoorReview";
         [MenuItem("AFTERBEAT/Capture Legacy Level Art")]
         public static void Run()
         {
@@ -44,7 +44,7 @@ namespace MidnightMusicRoom.EditorTools
                 data.requiresColorTexture = true; data.requiresDepthTexture = true;
                 data.renderPostProcessing = false;
                 target = new RenderTexture(1600, 900, 24); camera.targetTexture = target;
-                var report = new StringBuilder("Open outdoor adaptation: 49 original terrain meshes with generated painted albedo; sparse independent Rodin props; no wall, roof or ceiling.\n");
+                var report = new StringBuilder("Flat outdoor adaptation: one continuous Y=0 stone-textured ground; original route XZ; sparse Rodin props; no raised terrain, steps, water, wall or ceiling.\n");
                 foreach (var renderer in level.GetComponentsInChildren<Renderer>(true))
                     foreach (var material in renderer.sharedMaterials)
                         if (!material || !material.shader || !material.shader.isSupported || ShaderUtil.ShaderHasError(material.shader))
@@ -53,9 +53,9 @@ namespace MidnightMusicRoom.EditorTools
                 report.AppendLine("Physical colliders: " + level.GetComponentsInChildren<Collider>(true).Count(c => c.enabled));
                 Capture(camera,target,"01_Entrance",new Vector3(0,3.8f,-14.8f),new Vector3(0,1.3f,5));
                 Capture(camera,target,"02_Corridor",new Vector3(0,2.8f,23),new Vector3(0,1.6f,39));
-                Capture(camera,target,"03_Bridge",new Vector3(17,7.5f,39.5f),new Vector3(19,.5f,47.4f));
-                Capture(camera,target,"04_Stairs",new Vector3(36.2f,2.9f,53.4f),new Vector3(45,-2.3f,53.4f));
-                Capture(camera,target,"05_LowerWaterCourt",new Vector3(61,1,44.6f),new Vector3(59,-1.6f,57));
+                Capture(camera,target,"03_FlatPath",new Vector3(17,7.5f,39.5f),new Vector3(19,.5f,47.4f));
+                Capture(camera,target,"04_FlatCourtyardApproach",new Vector3(36.2f,2.9f,53.4f),new Vector3(45,1.0f,53.4f));
+                Capture(camera,target,"05_FinalCourtyard",new Vector3(61,3.2f,44.6f),new Vector3(59,1.0f,57));
                 File.WriteAllText(Path.Combine(Output,"Inspection.txt"),report.ToString());
             }
             finally

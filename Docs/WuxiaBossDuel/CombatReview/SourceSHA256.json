@@ -1,13 +1,17 @@
 {
-  "Assets/Wuxia/WuxiaCombatRules.cs": "13b81bda85d96e21e4acef2f0e56116257bc38d1caa5d22e6fa10841f16064b5",
-  "Assets/Wuxia/WuxiaBossDuel.cs": "41b130f664a6329337eca426771090767428a4dfb898c470dafc85e0f4894084",
-  "Assets/Wuxia/WuxiaBossDuel.Presentation.cs": "928ff9e2a94efea5848ac225fa2230272ba92cf5388e2097b35738120451d7d4",
-  "Assets/Wuxia/WuxiaBossDuel.Review.cs": "449fbdf7725ae89357d66e84960a9d156d913eb2ce39bfb1ee43e202a85e1e2e",
-  "Assets/Wuxia/RodinFighterVisual.cs": "39aef6789ede516f6bdcdde62a3239491de1f3fb695384a2df97559e97e9e395",
-  "Assets/Wuxia/DuelFighter.cs": "aff0165a6678495dc978bda4e098dff850d13ec04c686c182967ca7eec510d74",
-  "Assets/Wuxia/WuxiaBossDuel.Level.cs": "0deb8f91e50ac41b905aa425630dbad21f2d5cb1a9db70d0ea15fa4be7d13825",
-  "Assets/Wuxia/Editor/RodinAnimationSetup.cs": "f6469f3709a782978f1364a78c95c517f87b9981125d3515279e686ee50cec4b",
-  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/BossSlam.anim": "7a004e7277e8591282c65653361b2672b277a0c45ce4456a01c843cb2aaa452e",
-  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/Walk.anim": "f50f91d9a8b62b8dcfe77ea72bdf7244e88ed11c01a459a84ae44bb46c77906e",
-  "Assets/Wuxia/Resources/Wuxia/Rodin/Animations/WalkMirror.anim": "80b9a82ba94c7cff0086edd9436f94398b995d5d6f4c305b0421dde561b240a8"
+  "utc": "2026-12-04T12:42:38.721244+00:00",
+  "revision": "flat-soil-corrected-facing-rodin-native-inplace",
+  "files": {
+    "Docs/WuxiaBossDuel/CombatReview/CombatMeasurements.csv": "631cf965d45156f5c54c4c14b6b657aca88491fc15a7e02c43ac56129c52a0b8",
+    "Docs/WuxiaBossDuel/CombatReview/CombatReview.json": "7d043d345100072a63aaf712d2c91fa7841ce1ea73637385be73eddbae5652e7",
+    "Docs/WuxiaBossDuel/CombatReview/DodgeHeavy.png": "8392dc30eb60a7a0df72bdf3bb4198d2239bc8ed03f94383ebc9483c28290468",
+    "Docs/WuxiaBossDuel/CombatReview/DodgeThrust.png": "02c010ae412ce87b3b7c74bc1f89f58af5454f83fd3192be40dcbe0787e73782",
+    "Docs/WuxiaBossDuel/CombatReview/Heavy.png": "73a4572ae5d2099caab4807460dbca6031a2224bf384c708b5b59b111d3befa7",
+    "Docs/WuxiaBossDuel/CombatReview/HeavyContact.png": "b75750a52f4d71e7f1a87234855e843df045cd24591553b93942b64dbc26ba6b",
+    "Docs/WuxiaBossDuel/CombatReview/HeavyWindup.png": "428683c32b19255d5e5b853c1fa3f6581a2ad02e9c9b15de912cd72db8dd88a2",
+    "Docs/WuxiaBossDuel/CombatReview/Light.png": "96dd3fc0f48bf3960befe0707af756fd997fa0bffe096f630041e61fb8675082",
+    "Docs/WuxiaBossDuel/CombatReview/MixedSFX.wav": "aebd81f996e4a6bf399e79207cec925e55249ccf709e65ba385a062552ff3ef0",
+    "Docs/WuxiaBossDuel/CombatReview/Wuxia-Beat-Independent-Review.mp4": "803bf53face3046e068fa3c9ed947430222b6873b080e132aa42a1f56c41da00",
+    "Docs/WuxiaBossDuel/CombatReview/frames.ffconcat": "45fc35c751eb3e4195007befc89a2c32ff31eb95c8e23a003ea9705fc010dc50"
+  }
 }

@@ -15,6 +15,8 @@
  for(const id of ['confirm','quit'])document.querySelector('#'+id+' .confirm-card>small').replaceChildren(hints([['← →','选择'],['Enter','确认'],['Esc','取消']]));
  const guideBindings=['W / A / S / D','空格','R','J / 左键','K / 右键','L / 左 Shift'];
  document.querySelectorAll('.control-row').forEach((row,i)=>{const k=key(guideBindings[i]);k.className='control-binding';row.firstElementChild.replaceWith(k)});
+ const movementRow=document.querySelector('.control-row');movementRow.classList.add('movement-row');movementRow.lastElementChild.append(hints([['Ctrl','按住并移动，即可跑步。']]));
+ const runHint=hints([['Ctrl','按住并移动跑步']]);runHint.classList.add('run-hud-hint');document.querySelector('#combat').append(runHint);
  document.querySelectorAll('kbd').forEach(k=>{if(k.textContent==='Space')k.textContent='空格'});
  for(const [id,label]of[['controls','返回暂停菜单'],['world','返回标题'],['settings','返回']]){
   const content=document.querySelector('#'+id+' .back-button').parentElement;

@@ -1,0 +1,54 @@
+{
+  "checkedAtUtc": "2026-12-04T12:30:24.942155+00:00",
+  "purpose": "Each character uses its own corrected-facing Rodin model, skeleton and complete native in-place Idle, Walking and Running. Jogging retained as optional original source. No cross-character locomotion retargeting.",
+  "presetLabels": {
+    "human_000093": "Standing idle",
+    "human_000089": "Walking",
+    "human_000029": "Jogging",
+    "human_000067": "Two-cycle sprint"
+  },
+  "selectedRun": "human_000067",
+  "boneTemplate": "human",
+  "exportFormat": "fbx",
+  "exportSkeleton": "rodin (default)",
+  "inPlace": true,
+  "submissionCount": 2,
+  "costCreditsPerSubmissionAccordingToOfficialPricing": 0.5,
+  "pricingSource": "https://docs.hyper3d.ai/en/api-specification/rigging#pricing",
+  "status": "validated: original bone equality, poses, standalone locomotion and gameplay",
+  "assets": {
+    "Hero": {
+      "taskId": "49e41e6a-6efa-4947-9486-82a3e7202e56",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBodyForward.glb",
+      "sourceSha256": "d06d7c1c4e260f182b7d4c993ca74ab7089c95ef38e3f9ce8c72ebd2ce0a9574",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/HeroNative.fbx",
+      "outputSha256": "f0ac389b96520776d04eb9195803113298dec8e3ec0d3143fdc333f0461472ef",
+      "outputBytes": 7029132,
+      "supersedesWrongFacingTask": "afa79de5-7d80-4f50-8740-c06bc17cdc1e",
+      "travelReferenceTask": "a03ed2cd-c2ca-45bf-b1e6-53652b8133c3"
+    },
+    "Boss": {
+      "taskId": "ac4686a8-2b31-43f4-94fd-31822541dd14",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Boss/BossBodyForward.glb",
+      "sourceSha256": "0fd0f080e551f2c348206c05457269e62bc92426ac1542c09f6381f435650cae",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/BossNative.fbx",
+      "outputSha256": "07a94ca996c5c20af55e54d954d3e26fb7db055d287774d76fff5592f7fe5ec7",
+      "outputBytes": 7323036,
+      "supersedesWrongFacingTask": "ffc357ff-336b-4ad2-a4bf-5a939a81e1de",
+      "travelReferenceTask": "5037a92d-7b0a-4d62-b70e-25b78a16ee2d"
+    }
+  },
+  "skinningMethod": "core",
+  "inputFacing": "+Y up, +Z forward. Original unskinned bodies rigidly rotated 180 degrees around Y before submitting to Rodin; no custom bone or animation edits.",
+  "orientationRequirementSource": "https://docs.hyper3d.ai/en/api-specification/rigging",
+  "playbackPolicy": "Direct Rodin in_place=true full loop clips on own original skeleton. No Unity Hips root-motion extraction. Controller controls translation; ordinary clip rate matches source travel speed. 029 jogging retained as optional source.",
+  "validation": {
+    "boneEquality": "Docs/WuxiaBossDuel/NativeLocomotion/GroundDiagnostic.txt",
+    "samplesPerCharacter": 810,
+    "maximumRotationErrorDegrees": 0,
+    "maximumScaleError": 0,
+    "maximumLocalTranslationError": 2.28114572e-09,
+    "runtimeVideo": "Docs/WuxiaBossDuel/NativeLocomotion/Runtime/Native-Walk-Run.mp4",
+    "runtimeNote": "Scripted input uses real AdvanceCombat and controller; not a separate manual-input playthrough."
+  }
+}

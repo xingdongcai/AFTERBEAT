@@ -1,5 +1,7 @@
 # 最终完整关卡资产口径
 
+**版本提示：本文盘点的是平面化之前的实机版本。** 最新用户要求已改为 Y=0 连续普通石地，水面停止；最新接口、烘焙和预期数量见 `FlatOutdoorRevision.md`。下文 49 地形/53 collider/水材质实际使用口径已被新方向取代，保留供历史核对。
+
 2026-12-04 只读盘点；依据当前 `WuxiaBossDuel.Start`、`WuxiaBossDuel.Level`、`WuxiaLegacyLevel`、`RodinFighterVisual` 和已烘焙 prefab。此表针对正常启动的完整旧地图适配关卡，不针对 `-wuxiaCombatReview` / `-wuxiaWalkReview` 测试夹具。没有执行 Unity 或修改运行时、材质、模型资源。
 
 ## 实际实例化的 Rodin 类型

@@ -1,380 +1,114 @@
 {
   "date": "2026-12-04",
-  "capture": "2026-12-04T09:01:45Z",
-  "verdict": "accepted_as_improved_playable_version_with_documented_residual_start_blend_and_sole_offset",
-  "frames": 834,
-  "wall_seconds": 15.287680499999999,
-  "simulation_seconds": 15.353568077087402,
-  "source": "Rodin human_000089 Walking, fixed reverse source-time sampling and extracted root travel; original human_000093 upper body. 106 is rejected and not active.",
-  "stopping_budget": {
-    "seconds": 0.3,
-    "metres": 0.27,
-    "reachable_shoe_max_m": 0.035,
-    "fallback_shoe_max_m": 0.04
-  },
-  "render_delta_seconds": {
-    "median": 0.016666794195771217,
-    "p95": 0.03330124542117119,
-    "p99": 0.033866044133901596,
-    "max": 0.06641141325235367,
-    "frames_above_25ms": 85
-  },
-  "stops": [
+  "verdict": "source_bone_equality_and_standalone_native_walk_run_review_passed",
+  "source": "Each corrected-facing Rodin model + original rig + official in_place=true full clips: 093 Idle, 089 Walking, 067 Running. 029 Jogging retained as optional source.",
+  "frames": 992,
+  "video": "Docs/WuxiaBossDuel/NativeLocomotion/Runtime/Native-Walk-Run.mp4",
+  "wallSeconds": 18.499171417000003,
+  "distance": 27.425411224365234,
+  "medianFrameMs": 16.666751354932785,
+  "p95FrameMs": 33.32270309329033,
+  "segments": [
     {
-      "segment": "松键 / 停步",
-      "start_index": 180,
-      "end_index": 222,
-      "root_settled_index": 180,
-      "root_net_m": 0.0,
-      "root_path_m": 0.0,
-      "root_stop_s": 0.016691000000000233,
-      "stop_phase_first": 0.659046,
-      "stop_phase_last": 0.659046,
-      "left_toe": {
-        "release_to_rest_net_m": 0.0006339858042572844,
-        "release_to_rest_path_m": 0.000655943304558488,
-        "after_root_stop_net_m": 1.000000000139778e-06,
-        "after_root_stop_path_m": 2.1000000002935337e-05,
-        "height_range_m": [
-          0.029188,
-          0.029217
-        ],
-        "max_frame_step_m": 0.0006349433045555527
-      },
-      "right_toe": {
-        "release_to_rest_net_m": 0.000603383791628475,
-        "release_to_rest_path_m": 0.0006372346668409643,
-        "after_root_stop_net_m": 1.0000000000287557e-06,
-        "after_root_stop_path_m": 3.289949493717053e-05,
-        "height_range_m": [
-          0.087161,
-          0.087262
-        ],
-        "max_frame_step_m": 0.0006043351719037937
-      },
-      "root_reverse_m": 0,
-      "root_speed_increase_after_release_m_s": 0,
-      "landing_phase": 0.6590464115142822,
-      "landing_weight": 0.0,
-      "mirrored": false
+      "name": "待机",
+      "frames": 45,
+      "maxSpeed": 0.0,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
     },
     {
-      "segment": "停步",
-      "start_index": 517,
-      "end_index": 558,
-      "root_settled_index": 525,
-      "root_net_m": 0.14343700000000004,
-      "root_path_m": 0.14343700000000004,
-      "root_stop_s": 0.16710099999999883,
-      "stop_phase_first": 0.725789,
-      "stop_phase_last": 0.662007,
-      "left_toe": {
-        "release_to_rest_net_m": 0.00451998108403161,
-        "release_to_rest_path_m": 0.007052875979067378,
-        "after_root_stop_net_m": 9.999999996956888e-07,
-        "after_root_stop_path_m": 2.4899494932131936e-05,
-        "height_range_m": [
-          0.030642,
-          0.075656
-        ],
-        "max_frame_step_m": 0.002084681510447084
-      },
-      "right_toe": {
-        "release_to_rest_net_m": 0.18609789953946285,
-        "release_to_rest_path_m": 0.18630479979055825,
-        "after_root_stop_net_m": 0.0,
-        "after_root_stop_path_m": 2.000000000279556e-06,
-        "height_range_m": [
-          0.083576,
-          0.104604
-        ],
-        "max_frame_step_m": 0.02811044151200744
-      },
-      "root_reverse_m": 0,
-      "root_speed_increase_after_release_m_s": 0,
-      "landing_phase": 0.6620067954063416,
-      "landing_weight": 0.0,
-      "mirrored": false
+      "name": "起步 / 直走",
+      "frames": 123,
+      "maxSpeed": 1.8000189065933228,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.33062946796417236
     },
     {
-      "segment": "短起停 A",
-      "start_index": 718,
-      "end_index": 734,
-      "root_settled_index": 718,
-      "root_net_m": 0.0,
-      "root_path_m": 0.0,
-      "root_stop_s": 0.016666999999999987,
-      "stop_phase_first": 0.622719,
-      "stop_phase_last": 0.622719,
-      "left_toe": {
-        "release_to_rest_net_m": 0.0,
-        "release_to_rest_path_m": 7.999999999341867e-06,
-        "after_root_stop_net_m": 9.999999999177334e-07,
-        "after_root_stop_path_m": 6.9999999994241335e-06,
-        "height_range_m": [
-          0.015643,
-          0.015643
-        ],
-        "max_frame_step_m": 9.999999999177334e-07
-      },
-      "right_toe": {
-        "release_to_rest_net_m": 1.000000000139778e-06,
-        "release_to_rest_path_m": 9.000000001258002e-06,
-        "after_root_stop_net_m": 0.0,
-        "after_root_stop_path_m": 8.000000001118224e-06,
-        "height_range_m": [
-          0.058471,
-          0.058472
-        ],
-        "max_frame_step_m": 1.000000000139778e-06
-      },
-      "root_reverse_m": 0,
-      "root_speed_increase_after_release_m_s": 0,
-      "landing_phase": 0.6227188110351562,
-      "landing_weight": 0.0,
-      "mirrored": false
+      "name": "松键 / 停步",
+      "frames": 45,
+      "maxSpeed": 1.5750001668930054,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
     },
     {
-      "segment": "最终停步",
-      "start_index": 762,
-      "end_index": 833,
-      "root_settled_index": 774,
-      "root_net_m": 0.18000000000000005,
-      "root_path_m": 0.18000000000000005,
-      "root_stop_s": 0.21666399999999975,
-      "stop_phase_first": 0.21535,
-      "stop_phase_last": 0.131467,
-      "left_toe": {
-        "release_to_rest_net_m": 0.3399974778274098,
-        "release_to_rest_path_m": 0.34016613343897456,
-        "after_root_stop_net_m": 0.0,
-        "after_root_stop_path_m": 3.199999999736747e-05,
-        "height_range_m": [
-          0.055914,
-          0.093692
-        ],
-        "max_frame_step_m": 0.04257683240918703
-      },
-      "right_toe": {
-        "release_to_rest_net_m": 0.007327760367260913,
-        "release_to_rest_path_m": 0.018078270268198006,
-        "after_root_stop_net_m": 0.0,
-        "after_root_stop_path_m": 1.999999999946489e-06,
-        "height_range_m": [
-          0.032088,
-          0.078048
-        ],
-        "max_frame_step_m": 0.0032650392034400014
-      },
-      "root_reverse_m": 0,
-      "root_speed_increase_after_release_m_s": 0,
-      "landing_phase": 0.13333334028720856,
-      "landing_weight": 1.0,
-      "mirrored": false
+      "name": "再次起步",
+      "frames": 62,
+      "maxSpeed": 1.8000112771987915,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.26999807357788086
+    },
+    {
+      "name": "左转 90°",
+      "frames": 86,
+      "maxSpeed": 1.800012469291687,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.2700841426849365
+    },
+    {
+      "name": "右向输入 / 转身",
+      "frames": 136,
+      "maxSpeed": 1.8000133037567139,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.3001997470855713
+    },
+    {
+      "name": "停步",
+      "frames": 45,
+      "maxSpeed": 1.4325320720672607,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
+    },
+    {
+      "name": "后向输入 / 转身行走",
+      "frames": 105,
+      "maxSpeed": 1.8000186681747437,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.2999693751335144
+    },
+    {
+      "name": "前向输入 / 反转",
+      "frames": 60,
+      "maxSpeed": 1.8000010251998901,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.26999884843826294
+    },
+    {
+      "name": "短起停 A",
+      "frames": 19,
+      "maxSpeed": 1.574992299079895,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
+    },
+    {
+      "name": "短起停 B",
+      "frames": 25,
+      "maxSpeed": 1.8000017404556274,
+      "lastAction": "Walk",
+      "last10RootDriftMetres": 0.2699981927871704
+    },
+    {
+      "name": "最终停步",
+      "frames": 68,
+      "maxSpeed": 1.5750081539154053,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
+    },
+    {
+      "name": "Rodin 原生跑步 / LeftCtrl",
+      "frames": 113,
+      "maxSpeed": 3.600029945373535,
+      "lastAction": "Run",
+      "last10RootDriftMetres": 0.5966439247131348
+    },
+    {
+      "name": "跑步松键 / 原生 Idle",
+      "frames": 60,
+      "maxSpeed": 3.150026321411133,
+      "lastAction": "Idle",
+      "last10RootDriftMetres": 0.0
     }
   ],
-  "steady_walking": {
-    "leftToe": {
-      "samples": 111,
-      "planar_median_m_s": 0.10136582198855548,
-      "planar_p95_m_s": 0.13727811437283982,
-      "longitudinal_median_m_s": 0.04826915498803844,
-      "lateral_median_m_s": 0.07477838897058052
-    },
-    "rightToe": {
-      "samples": 100,
-      "planar_median_m_s": 0.11648754950391814,
-      "planar_p95_m_s": 0.2464220492775749,
-      "longitudinal_median_m_s": 0.05949458917651196,
-      "lateral_median_m_s": 0.09690850691456429
-    }
-  },
-  "stable_loop_wraps": [
-    {
-      "frame_index": 109,
-      "hips_relative_step_m": 0.0006788020905317361,
-      "left_toe_step_m": 0.08308098904636564,
-      "right_toe_step_m": 0.004534816734893464
-    },
-    {
-      "frame_index": 161,
-      "hips_relative_step_m": 0.0006427925013366972,
-      "left_toe_step_m": 0.08325812555662046,
-      "right_toe_step_m": 0.004364469816825255
-    },
-    {
-      "frame_index": 262,
-      "hips_relative_step_m": 0.0014388483774345844,
-      "left_toe_step_m": 0.1725987961937989,
-      "right_toe_step_m": 0.004455262718815236
-    },
-    {
-      "frame_index": 319,
-      "hips_relative_step_m": 0.0004657703891736688,
-      "left_toe_step_m": 0.09030452580400095,
-      "right_toe_step_m": 0.0017895540561799442
-    },
-    {
-      "frame_index": 444,
-      "hips_relative_step_m": 0.000789162507584549,
-      "left_toe_step_m": 0.0833256158213046,
-      "right_toe_step_m": 0.004552050053094425
-    },
-    {
-      "frame_index": 501,
-      "hips_relative_step_m": 0.0006433366526424875,
-      "left_toe_step_m": 0.08310331244105996,
-      "right_toe_step_m": 0.004469683050874737
-    },
-    {
-      "frame_index": 600,
-      "hips_relative_step_m": 0.00046433052741929963,
-      "left_toe_step_m": 0.08886545999185115,
-      "right_toe_step_m": 0.0020149024246792027
-    },
-    {
-      "frame_index": 637,
-      "hips_relative_step_m": 0.0021759219627687934,
-      "left_toe_step_m": 0.18725865981300002,
-      "right_toe_step_m": 0.0023176011722276296
-    },
-    {
-      "frame_index": 696,
-      "hips_relative_step_m": 0.0007524209598469493,
-      "left_toe_step_m": 0.08326289540904408,
-      "right_toe_step_m": 0.004539085589460819
-    }
-  ],
-  "restarts": [
-    {
-      "first_frame": 223,
-      "end_frame": 230,
-      "duration_s": 0.13333368301391602,
-      "root_travel_m": 0.1393713355064392,
-      "note": "World foot travel includes turn-induced motion for second/third restarts; first restart retains the same heading.",
-      "leftToe": {
-        "net_m": 0.07099400358948582,
-        "max_from_stop_m": 0.09065688833991502,
-        "path_m": 0.11445533239372815,
-        "first_frame_m": 0.04913099115500393
-      },
-      "rightToe": {
-        "net_m": 0.4685219898044206,
-        "max_from_stop_m": 0.4685219898044206,
-        "path_m": 0.4719391701963152,
-        "first_frame_m": 0.05257348294729806
-      }
-    },
-    {
-      "first_frame": 559,
-      "end_frame": 566,
-      "duration_s": 0.1334981918334961,
-      "root_travel_m": 0.1396465301513672,
-      "note": "World foot travel includes turn-induced motion for second/third restarts; first restart retains the same heading.",
-      "leftToe": {
-        "net_m": 0.47809376614812904,
-        "max_from_stop_m": 0.47809376614812904,
-        "path_m": 0.511807084406448,
-        "first_frame_m": 0.1093674557292285
-      },
-      "rightToe": {
-        "net_m": 0.5664874838219702,
-        "max_from_stop_m": 0.5664874838219702,
-        "path_m": 0.7431532467892992,
-        "first_frame_m": 0.10010275787098524
-      }
-    },
-    {
-      "first_frame": 735,
-      "end_frame": 742,
-      "duration_s": 0.13362789154052734,
-      "root_travel_m": 0.13989245891571045,
-      "note": "World foot travel includes turn-induced motion for second/third restarts; first restart retains the same heading.",
-      "leftToe": {
-        "net_m": 0.3360978221073159,
-        "max_from_stop_m": 0.3360978221073159,
-        "path_m": 0.33935783160575095,
-        "first_frame_m": 0.041863195875802575
-      },
-      "rightToe": {
-        "net_m": 0.18585552537075212,
-        "max_from_stop_m": 0.20832403031109917,
-        "path_m": 0.46566586141704785,
-        "first_frame_m": 0.0701043632511485
-      }
-    }
-  ],
-  "held_source_sole_min_y_m": {
-    "first_stop_phase_0659046": [
-      0.0134,
-      0.005
-    ],
-    "side_stop_phase_0662007": [
-      0.0136,
-      0.0045
-    ],
-    "short_stop_phase_0622719": [
-      0.0114,
-      0.0144
-    ],
-    "final_fallback_phase_0133333": [
-      0.039757,
-      0.03219
-    ]
-  },
-  "sole_measurement_note": "These are CPU skin vertex minima of >=.5 weight in the respective foot subtree, measured on the same calibrated source pose. First three are interpolated from adjacent 1/120-cycle source samples; final matches the exact source sample. They are not contact sensors, and were not re-baked every runtime frame.",
-  "visual_review": {
-    "result": "No opposite-stride leg swap, metre-scale loop reset, obvious airborne frozen leg or uncontrolled continuation in the reviewed sequence. Some broad stance and start blend remain.",
-    "stop_frames": [
-      [
-        178,
-        192
-      ],
-      [
-        516,
-        530
-      ],
-      [
-        716,
-        730
-      ],
-      [
-        760,
-        774
-      ],
-      [
-        792,
-        830
-      ]
-    ],
-    "restart_frames": [
-      [
-        223,
-        230
-      ],
-      [
-        735,
-        742
-      ]
-    ],
-    "independent_review": "IndependentReview.md"
-  },
-  "regressions": {
-    "gameplay_checks": 93,
-    "full_route_checks": 67,
-    "terrain_checkpoint_checks": 116
-  },
-  "limits": [
-    "Same-heading restart 223..230 has near-ground left-toe maximum displacement .0907m and final net .0710m; not zero-slip start.",
-    "Final fallback holds original source soles approximately 3.98cm and 3.22cm above the calibrated character plane.",
-    "Swing foot travel is not automatically support-foot slip.",
-    "This recorded route selected non-mirrored landings; mirrored poses were verified in the editor cache, not selected by this final recording.",
-    "Flat Hero diagnostic at target60fps only; PNG capture cost is included. No claim of all-platform zero jitter or all-terrain contact lock."
-  ],
-  "evidence_sha256": {
-    "Docs/WuxiaBossDuel/WalkingReview/Runtime/Report.json": "d8ba96598e0f7498130c61f436647b1444ff4941de79d072ee206b7af919bd5d",
-    "Docs/WuxiaBossDuel/WalkingReview/Runtime/Frames.csv": "f8e1b362f9db5933fc2c754405e6320b93b7b1c7dc5ae47f24008886a5a9e1b0",
-    "Assets/Wuxia/RodinFighterVisual.cs": "39aef6789ede516f6bdcdde62a3239491de1f3fb695384a2df97559e97e9e395",
-    "Assets/Wuxia/DuelFighter.cs": "aff0165a6678495dc978bda4e098dff850d13ec04c686c182967ca7eec510d74"
-  }
+  "sourceEquality": "810 bone-local transforms per character across 3 actions and 5 phases; rotation and scale errors 0; max local translation error <3e-9. GroundDiagnostic.txt.",
+  "review": "Inspected current close-up Hero/Boss Idle/Walk/Run images and standalone walking, turning, running and settled-stop frames. Mesh faces travel; native joints preserved; no old reverse/mirror/held-leg layer.",
+  "limitations": "Review uses scripted input through actual AdvanceCombat; it does not claim a separate manual-input playthrough or continuous performance benchmark."
 }

@@ -22,3 +22,6 @@ body{background:#111315}.full-ink{background:#101315f5}.ink-sidebar{background:u
 .choice,.back-button{font-size:34px}.control-row p{font-size:22px}.player-name{font-size:38px}.boss-name{font-size:48px}
 kbd,.skill kbd,.back-button kbd,.confirm-card>small kbd,.keys.inline kbd,.control-row>kbd.control-binding{font-size:22px}
 .hint-row,footer{font-size:22px}.pause-sub,.menu-item>small,.world-story,.result-content p,.spec-card p{color:var(--muted)}
+
+/* Run-binding addendum: retain V1.4 typography and keycap assets. */
+.movement-row h3{margin-bottom:5px}.movement-row p{line-height:1.3}.movement-row .hint-row{justify-content:flex-start;margin-top:8px}.movement-row .hint-row kbd,.run-hud-hint kbd{width:84px}.run-hud-hint{position:absolute;left:96px;top:980px;height:40px;justify-content:flex-start}

@@ -1,0 +1,42 @@
+{
+  "checkedAtUtc": "2026-12-04T12:23:01.776641+00:00",
+  "purpose": "Current Hero and Boss each receive their own model, skeleton and complete forward native Idle, Walking, Jogging and optional Sprint. No cross-character locomotion retargeting.",
+  "presetLabels": {
+    "human_000093": "Standing idle",
+    "human_000089": "Walking",
+    "human_000029": "Jogging",
+    "human_000067": "Two-cycle sprint"
+  },
+  "selectedRun": "human_000029",
+  "boneTemplate": "human",
+  "exportFormat": "fbx",
+  "exportSkeleton": "rodin (default)",
+  "inPlace": false,
+  "submissionCount": 2,
+  "costCreditsPerSubmissionAccordingToOfficialPricing": 0.5,
+  "pricingSource": "https://docs.hyper3d.ai/en/api-specification/rigging#pricing",
+  "status": "corrected-facing Rodin outputs downloaded; pending import and visual validation",
+  "assets": {
+    "Hero": {
+      "taskId": "a03ed2cd-c2ca-45bf-b1e6-53652b8133c3",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBodyForward.glb",
+      "sourceSha256": "d06d7c1c4e260f182b7d4c993ca74ab7089c95ef38e3f9ce8c72ebd2ce0a9574",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/HeroNative.fbx",
+      "outputSha256": "8b8010c260d57bf47cebac7c11dd89422bdbe2150f08d4a6eff971c69a6bdfb7",
+      "outputBytes": 7038124,
+      "supersedesWrongFacingTask": "afa79de5-7d80-4f50-8740-c06bc17cdc1e"
+    },
+    "Boss": {
+      "taskId": "5037a92d-7b0a-4d62-b70e-25b78a16ee2d",
+      "sourceModel": "Assets/Wuxia/Editor/RodinParts/Boss/BossBodyForward.glb",
+      "sourceSha256": "0fd0f080e551f2c348206c05457269e62bc92426ac1542c09f6381f435650cae",
+      "output": "Assets/Wuxia/Editor/AnimationSources/Native/BossNative.fbx",
+      "outputSha256": "89d61468f7891ce86e31592e829516211a2ef558603b061694918890c2593b73",
+      "outputBytes": 7332380,
+      "supersedesWrongFacingTask": "ffc357ff-336b-4ad2-a4bf-5a939a81e1de"
+    }
+  },
+  "skinningMethod": "core",
+  "inputFacing": "+Y up, +Z forward. Original unskinned bodies rigidly rotated 180 degrees around Y before submitting to Rodin; no custom bone or animation edits.",
+  "orientationRequirementSource": "https://docs.hyper3d.ai/en/api-specification/rigging"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "source": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBody.glb",
+    "destination": "Assets/Wuxia/Editor/RodinParts/Hero/HeroBodyForward.glb",
+    "rotationYDegrees": 180,
+    "sourceSha256": "17da5d75998cee3e1f981af561bae5249b66399ac9b7e089d110c2efac71557b",
+    "outputSha256": "d06d7c1c4e260f182b7d4c993ca74ab7089c95ef38e3f9ce8c72ebd2ce0a9574",
+    "geometryChange": "Rigid 180 degree Y rotation only; vertices and normals transformed together. Topology, UVs, images, materials unchanged. No skeleton or animation in input."
+  },
+  {
+    "source": "Assets/Wuxia/Editor/RodinParts/Boss/BossBody.glb",
+    "destination": "Assets/Wuxia/Editor/RodinParts/Boss/BossBodyForward.glb",
+    "rotationYDegrees": 180,
+    "sourceSha256": "bd7fc9d1bad5269a36c5a4beb0b4fbc388ec1c78c9a34a16fac4d08ce188ea45",
+    "outputSha256": "0fd0f080e551f2c348206c05457269e62bc92426ac1542c09f6381f435650cae",
+    "geometryChange": "Rigid 180 degree Y rotation only; vertices and normals transformed together. Topology, UVs, images, materials unchanged. No skeleton or animation in input."
+  }
+]

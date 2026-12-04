@@ -5,3 +5,9 @@ Assets/MidnightMusicRoom/Audio/Music/DynamicV43/*.wav filter=lfs diff=lfs merge=
 Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/*.fbx filter=lfs diff=lfs merge=lfs -text
 Assets/MidnightMusicRoom/Editor/AnimationSourcesV47/Candidates/*.anim filter=lfs diff=lfs merge=lfs -text
 Assets/MidnightMusicRoom/Resources/Animation/CombatReadabilityV47/*.anim filter=lfs diff=lfs merge=lfs -text
+# Same-character native Rodin rigs and dense CC0 conversion clips; keep metadata in Git.
+Assets/Wuxia/Editor/AnimationSources/Native/*.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/Wuxia/Resources/Wuxia/Rodin/Hero/NativeAnimations/*.anim filter=lfs diff=lfs merge=lfs -text
+Assets/Wuxia/Resources/Wuxia/Rodin/Boss/NativeAnimations/*.anim filter=lfs diff=lfs merge=lfs -text
+Docs/WuxiaBossDuel/NativeLocomotion/RejectedWrongFacing/*.fbx filter=lfs diff=lfs merge=lfs -text
+Docs/WuxiaBossDuel/NativeLocomotion/TravelReference/*.fbx filter=lfs diff=lfs merge=lfs -text

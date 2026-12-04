@@ -1,0 +1,69 @@
+PASS 67 checks
+formal duel scene loads the complete legacy level
+actual player CharacterController and AdvanceCombat entry exist
+scene contains no legacy rhythm controller, platform driver, music clock rig, or beat presentation
+live MonoBehaviours own no BeatClock field
+baked source is the scene's actual BC1RearLevel asset
+baked support surfaces are enabled physical colliders
+three separately controlled gates retain real blockers
+spawn, two checkpoints, boss and exit retain their original world coordinates
+real run begins with all three gates closed
+actual encounter 1 is selected in original route order
+enemy 1 defeated only by observed real attack contacts, damage=9
+enemy 1 includes a successful actual defense
+actual first victory opens only gate one
+courtyard north after real entrance fight reached by continuous input
+actual R1 visit after first fight reached by continuous input
+R1 restores health through the game's normal checkpoint behavior
+actual north cloister traversal reached by continuous input
+actual D corner traversal reached by continuous input
+bridge launch 1 reached by continuous input
+bridge crossing 1 uses the actual dodge input/state
+bridge crossing 1 lands on the actual next collider across 0.9m gap
+first 0.9m gap has a real unsupported gravity phase before landing
+bridge launch 2 reached by continuous input
+bridge crossing 2 uses the actual dodge input/state
+bridge crossing 2 lands on the actual next collider across 0.6m gap
+bridge launch 3 reached by continuous input
+bridge crossing 3 uses the actual dodge input/state
+bridge crossing 3 lands on the actual next collider across 0.6m gap
+bridge launch 4 reached by continuous input
+bridge crossing 4 uses the actual dodge input/state
+bridge crossing 4 lands on the actual next collider across 0.3m gap
+bridge launch 5 reached by continuous input
+bridge crossing 5 uses the actual dodge input/state
+bridge crossing 5 lands on the actual next collider across 0.3m gap
+bridge launch 6 reached by continuous input
+bridge crossing 6 uses the actual dodge input/state
+bridge crossing 6 lands on the actual next collider across 0.6m gap
+bridge launch 7 reached by continuous input
+bridge crossing 7 uses the actual dodge input/state
+bridge crossing 7 lands on the actual next collider across 0.6m gap
+bridge launch 8 reached by continuous input
+bridge crossing 8 uses the actual dodge input/state
+bridge crossing 8 lands on the actual next collider across 0.3m gap
+actual encounter 2 is selected in original route order
+enemy 2 defeated only by observed real attack contacts, damage=12
+enemy 2 includes a successful actual defense
+actual first guard victory does not skip the second guard
+actual encounter 3 is selected in original route order
+enemy 3 defeated only by observed real attack contacts, damage=18
+enemy 3 includes a successful actual defense
+actual second guard victory opens the lower-hall gate
+cross cleared E square after two real guard fights reached by continuous input
+actual R2 visit after guard fights reached by continuous input
+R2 restores health through normal checkpoint behavior
+actual descending stairs after guard fights reached by continuous input
+actual lower-hall entrance reached by continuous input
+actual encounter 4 is selected in original route order
+enemy 4 defeated only by observed real attack contacts, damage=36
+enemy 4 includes a successful actual defense
+actual boss defeat opens the final gate
+actual boss death still requires walking to the exit
+lower hall after actual boss defeat reached by continuous input
+final gate inside after actual boss defeat reached by continuous input
+four-fight run is not won from inside the final door
+actual full-level exit after four real fights reached by continuous input
+four-fight run wins only by physically reaching the final exit
+full run records 75 actual enemy HP removed, eight bridge dodges and both normal checkpoints
+Complete actual input route reached the exit.

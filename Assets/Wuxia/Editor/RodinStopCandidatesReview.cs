@@ -20,7 +20,7 @@ namespace MidnightMusicRoom.EditorTools
         const string Source = "Assets/Wuxia/Editor/AnimationSources/RodinStopCandidatesGrounded.fbx";
         const BindingFlags Internal = BindingFlags.Instance | BindingFlags.NonPublic;
 
-        [MenuItem("AFTERBEAT/Inspect Rodin Stop Layer Mask")]
+        // Historical rejected Humanoid/Stop experiment; no public menu.
         public static void InspectLayerMask()
         {
             string folder = Path.GetFullPath("Docs/WuxiaBossDuel/WalkingReview/StopLayerMask"); Directory.CreateDirectory(folder);
@@ -74,22 +74,31 @@ namespace MidnightMusicRoom.EditorTools
             finally { camera.targetTexture=null; RenderTexture.active=previous; Object.DestroyImmediate(target); EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        [MenuItem("AFTERBEAT/Inspect Rodin Native Stop Source")]
+        [MenuItem("AFTERBEAT/Review Rodin Native Locomotion")]
         public static void InspectNative()
         {
-            const string raw = "Assets/Wuxia/Editor/AnimationSources/RodinStopCandidatesRaw.fbx";
-            if (!File.Exists(raw)) File.Copy(OriginalSource, raw);
+            foreach (string role in new[] { "Hero", "Boss" }) InspectOriginalNative(role);
+        }
+
+        static void InspectOriginalNative(string role)
+        {
+            string original = "Assets/Wuxia/Editor/AnimationSources/Native/" + role + "Native.fbx";
+            string raw = "Assets/Wuxia/Editor/AnimationSources/Native/" + role + "NativeReviewRaw.fbx";
+            // The production source importer belongs to NativeAnimationSetup. Only this
+            // byte-identical review copy is configured here, independently of combat baking.
+            File.Copy(original, raw, true);
             AssetDatabase.ImportAsset(raw, ImportAssetOptions.ForceSynchronousImport);
             var importer = (ModelImporter)AssetImporter.GetAtPath(raw);
             importer.animationType = ModelImporterAnimationType.Generic;
             importer.avatarSetup = ModelImporterAvatarSetup.NoAvatar;
             importer.importAnimation = true; importer.optimizeGameObjects = false;
             importer.animationCompression = ModelImporterAnimationCompression.Off;
+            importer.isReadable = true;
             importer.importCameras = importer.importLights = false;
             importer.materialImportMode = ModelImporterMaterialImportMode.None;
             importer.clipAnimations = importer.defaultClipAnimations;
             importer.SaveAndReimport();
-            string folder = Path.GetFullPath("Docs/WuxiaBossDuel/WalkingReview/NativeSource"); Directory.CreateDirectory(folder);
+            string folder = Path.GetFullPath("Docs/WuxiaBossDuel/NativeLocomotion/Original" + role); Directory.CreateDirectory(folder);
             var scene = EditorSceneManager.NewPreviewScene();
             var model = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(raw)); SceneManager.MoveGameObjectToScene(model, scene);
             foreach (var animator in model.GetComponentsInChildren<Animator>()) animator.enabled = false;
@@ -106,37 +115,51 @@ namespace MidnightMusicRoom.EditorTools
             Transform Bone(string name) => transforms.FirstOrDefault(t => t.name == name);
             Bounds BakedBounds()
             {
-                var bounds = new Bounds(); bool first = true; var mesh = new Mesh();
+                var bounds = new Bounds(); bool first = true;
                 foreach (var skin in model.GetComponentsInChildren<SkinnedMeshRenderer>())
                 {
-                    skin.BakeMesh(mesh, false);
-                    foreach (var vertex in mesh.vertices)
+                    var mesh = skin.sharedMesh; var vertices = mesh.vertices;
+                    var bind = mesh.bindposes; var bones = skin.bones;
+                    var matrices = new Matrix4x4[bind.Length];
+                    for (int i = 0; i < bind.Length; i++) matrices[i] = bones[i].localToWorldMatrix * bind[i];
+                    using (var counts = mesh.GetBonesPerVertex())
+                    using (var weights = mesh.GetAllBoneWeights())
                     {
-                        var world = skin.transform.position + skin.transform.rotation * vertex;
-                        if (first) { bounds = new Bounds(world, Vector3.zero); first = false; } else bounds.Encapsulate(world);
+                        int at = 0;
+                        for (int i = 0; i < vertices.Length; i++)
+                        {
+                            var world = Vector3.zero;
+                            for (int j = 0; j < counts[i]; j++)
+                            {
+                                var weight = weights[at++];
+                                world += matrices[weight.boneIndex].MultiplyPoint3x4(vertices[i]) * weight.weight;
+                            }
+                            if (counts[i] == 0) world = skin.transform.TransformPoint(vertices[i]);
+                            if (first) { bounds = new Bounds(world, Vector3.zero); first = false; } else bounds.Encapsulate(world);
+                        }
                     }
                 }
-                Object.DestroyImmediate(mesh); return bounds;
+                return bounds;
             }
             var clips = AssetDatabase.LoadAllAssetsAtPath(raw).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__")).ToArray();
-            var idle = clips.First(c => c.name.EndsWith("human_000090")); idle.SampleAnimation(model, 0);
+            var idle = clips.Single(c => c.name == "Armature|human_000093"); idle.SampleAnimation(model, 0);
             var rest = BakedBounds(); float floorHeight = rest.min.y;
             var floor = GameObject.CreatePrimitive(PrimitiveType.Plane); SceneManager.MoveGameObjectToScene(floor, scene);
             floor.transform.position = new Vector3(0, floorHeight - .005f, 0); floor.transform.localScale = Vector3.one * 4;
             var floorMat = new Material(Shader.Find("Universal Render Pipeline/Lit")); floorMat.SetColor("_BaseColor", new Color(.22f, .24f, .27f)); floor.GetComponent<Renderer>().sharedMaterial = floorMat;
             try
             {
-                foreach (string id in new[] { "human_000090", "human_000089", "human_000106" })
+                foreach (string id in new[] { "human_000093", "human_000089", "human_000029" })
                 {
-                    var clip = clips.First(c => c.name.EndsWith(id));
-                    for (int i = 0; i <= 10; i++)
+                    var clip = clips.Single(c => c.name == "Armature|" + id);
+                    for (int i = 0; i <= 24; i++)
                     {
-                        float phase = i / 10f; clip.SampleAnimation(model, phase * clip.length);
+                        float phase = i / 24f; clip.SampleAnimation(model, phase * clip.length);
                         var bounds = BakedBounds();
                         data.AppendFormat(CultureInfo.InvariantCulture, "{0},{1:F4},{2:F6},{3:F6},{4:F6},{5:F6},{6:F6},{7:F6}\n", id, phase,
                             Bone("Hips").position.y, Bone("LeftFoot").position.y, Bone("RightFoot").position.y, bounds.min.y, bounds.max.y, model.transform.lossyScale.y);
                         var center = new Vector3(bounds.center.x, floorHeight + rest.size.y * .52f, bounds.center.z);
-                        camera.transform.position = center + new Vector3(1.4f, .55f, 1.8f) * rest.size.y;
+                        camera.transform.position = center + new Vector3(1.4f, .45f, 1.8f) * rest.size.y;
                         camera.transform.LookAt(center); camera.fieldOfView = 34;
                         camera.Render(); RenderTexture.active = target;
                         var pixels = new Texture2D(512, 512, TextureFormat.RGB24, false); pixels.ReadPixels(new Rect(0, 0, 512, 512), 0, 0); pixels.Apply();
@@ -144,6 +167,11 @@ namespace MidnightMusicRoom.EditorTools
                     }
                 }
                 File.WriteAllText(Path.Combine(folder, "NativeTrajectories.csv"), data.ToString());
+                File.WriteAllText(Path.Combine(folder,"Playback.txt"),
+                    "Direct original model and native bones from " + original + ". Byte-identical review copy imported Generic/NoAvatar; production source importer untouched. Complete clips sampled monotonically 0..1; no Humanoid retargeting, reverse, cropping, mirroring, masks, foot placement, or held lower body.\n"+
+                    "093 = Standing idle; 089 = Walking; 029 = Jogging. These are this character's own Rodin model, rig and full original takes.\n"+
+                    "Only the camera follows the mesh; floor stays at the original idle mesh minimum. Model/bones are never corrected after SampleAnimation. Grey material is for shape inspection.\n"+
+                    string.Join("\n",clips.Where(c=>c.name=="Armature|human_000093"||c.name=="Armature|human_000089"||c.name=="Armature|human_000029").Select(c=>c.name+" duration="+c.length.ToString("R",CultureInfo.InvariantCulture))));
                 Debug.Log("RODIN NATIVE SOURCE sampled directly without Humanoid retargeting: " + folder);
             }
             finally
@@ -153,7 +181,7 @@ namespace MidnightMusicRoom.EditorTools
             }
         }
 
-        [MenuItem("AFTERBEAT/Review Rodin Original Stop Candidates")]
+        // Historical rejected Humanoid/Stop experiment; no public menu.
         public static void Run()
         {
             AssetDatabase.ImportAsset(Source, ImportAssetOptions.ForceSynchronousImport);

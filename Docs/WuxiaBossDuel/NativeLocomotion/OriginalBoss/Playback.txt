@@ -1,0 +1,6 @@
+Direct original model and native bones from Assets/Wuxia/Editor/AnimationSources/Native/BossNative.fbx. Byte-identical review copy imported Generic/NoAvatar; production source importer untouched. Complete clips sampled monotonically 0..1; no Humanoid retargeting, reverse, cropping, mirroring, masks, foot placement, or held lower body.
+093 = Standing idle; 089 = Walking; 029 = Jogging. These are this character's own Rodin model, rig and full original takes.
+Only the camera follows the mesh; floor stays at the original idle mesh minimum. Model/bones are never corrected after SampleAnimation. Grey material is for shape inspection.
+Armature|human_000093 duration=8.333334
+Armature|human_000029 duration=2.56666684
+Armature|human_000089 duration=1.03333342

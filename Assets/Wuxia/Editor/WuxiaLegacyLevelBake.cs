@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace MidnightMusicRoom.EditorTools
 {
-    /// <summary>Bakes the existing factories' real colliders, never a reconstructed footprint or old game controller.</summary>
+    /// <summary>Reads the original route/gates, then exports the requested continuous Y=0 outdoor ground.</summary>
     public static class WuxiaLegacyLevelBake
     {
         public const string Folder = "Assets/Wuxia/Resources/Wuxia/LegacyLevel";
@@ -48,6 +48,7 @@ namespace MidnightMusicRoom.EditorTools
         }
 
         [MenuItem("AFTERBEAT/Bake Wuxia Legacy Level")]
+        [MenuItem("AFTERBEAT/Bake Wuxia Flat Outdoor Level")]
         public static void Bake()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Bake in Edit Mode.");
@@ -75,6 +76,7 @@ namespace MidnightMusicRoom.EditorTools
                 export = new GameObject("WuxiaLegacyCollision");
                 outputPhysics = NewNode("LegacyPhysics", export.transform);
                 var level = export.AddComponent<WuxiaLegacyLevel>();
+                level.flatOutdoor = true;
                 level.sourceLayoutGuid = AssetDatabase.AssetPathToGUID(LayoutPath);
                 var gatesRoot = NewNode("Gates", export.transform);
                 var props = route.transform.Find("02_ReplaceableProps");
@@ -92,6 +94,9 @@ namespace MidnightMusicRoom.EditorTools
                     var blockers = new List<Collider>();
                     foreach (var collider in sourceBlockers[i].GetComponentsInChildren<Collider>(true))
                         if (collider.enabled) blockers.Add(CopyCollider(collider,target));
+                    // Shift the whole doorway and its blockers by the original floor height.
+                    // XZ/rotation and door proportions remain the original route's values.
+                    target.position = new Vector3(target.position.x,0,target.position.z);
                     level.gates[i] = new WuxiaLegacyLevel.Gate { root=target,blockers=blockers.ToArray(),width=i==1?3.18f:2.2f,height=i==1?4.24f:3.3f };
                 }
                 foreach (var root in new[] { courtyard, route })
@@ -107,12 +112,16 @@ namespace MidnightMusicRoom.EditorTools
                         CopyTerrainMesh(collider,copy);
                     }
                 AddOriginalExitLanding(route,level);
+                int originalGroundCount = ground.Count;
+                if (originalGroundCount!=49 || supports.Count!=9 || level.gates.Any(g=>g.blockers.Length==0))
+                    throw new InvalidOperationException("Incomplete source route before flat conversion.");
+                BuildContinuousFlatGround();
                 level.surfaces = MergeFloorSurfaces(surfaces).ToArray();
                 level.groundColliders = ground.ToArray(); level.bridgeSupports = supports.ToArray();
                 level.terrainMeshes = terrain.ToArray();
                 AddMarkers(level);
-                if (ground.Count!=49 || supports.Count!=9 || level.gates.Any(g=>g.blockers.Length==0))
-                    throw new InvalidOperationException("Incomplete legacy physics bake.");
+                if (ground.Count!=1 || terrain.Count!=1)
+                    throw new InvalidOperationException("FlatOutdoor must export exactly one continuous ground mesh/collider.");
                 foreach (var renderer in export.GetComponentsInChildren<Renderer>(true))
                     throw new InvalidOperationException("Physics prefab unexpectedly contains visible art: "+renderer.name);
                 SaveMeshes();
@@ -121,11 +130,12 @@ namespace MidnightMusicRoom.EditorTools
                 Directory.CreateDirectory("Docs/WuxiaBossDuel/LegacyLevel");
                 File.WriteAllText("Docs/WuxiaBossDuel/LegacyLevel/PhysicsBake.json", JsonUtility.ToJson(new BakeReport {
                     sourceScene="Assets/Scenes/FreeCombatPrototype.unity",layout=LayoutPath,layoutGuid=level.sourceLayoutGuid,
+                    buildMode=WuxiaLegacyLevel.BuildMode,originalGroundReferences=originalGroundCount,terrainMeshes=terrain.Count,
                     physicsColliders=export.GetComponentsInChildren<Collider>(true).Length,groundColliders=ground.Count,
                     artSurfaces=level.surfaces.Length,bridgeSupports=level.bridgeSupports,colliderSources=copiedSources.ToArray(),
-                    notes="OUTDOOR: only the 49 original walkable ground colliders plus 3 gate blockers. All old walls, roofs, ceilings, indoor columns and furniture colliders excluded. Original BuildFree + BuildLevel(connected=true), original BuildApproachRamp and DoorStop. E uses original private Slab constructors with original X/H arrays at static Upper+H. All platform gaps remain physical."
+                    notes="FLAT OUTDOOR: original BuildFree/BuildLevel route, doorway XZ and encounter markers retained; all gameplay ground and markers are Y=0. One continuous 480m soil-textured plane fills all former bridge gaps and replaces stairs/platforms. Three gate groups retain four blocker colliders shifted to ground. No old walls, roofs, vertical skirts, water or reflection capture. artSurfaces is source-route metadata only, not rendered Rodin placements."
                 },true)+"\n");
-                Debug.Log("Wuxia complete legacy physics baked: "+ground.Count+" ground colliders, "+level.surfaces.Length+" Rodin surface placements, 3 gates, 9 E supports.");
+                Debug.Log("Wuxia FlatOutdoor baked: Y=0 continuous ground, 1 mesh/collider, 3 gate groups/4 blockers, original route XZ retained, no water or raised platforms.");
             }
             finally
             {
@@ -139,8 +149,8 @@ namespace MidnightMusicRoom.EditorTools
 
         [Serializable] sealed class BakeReport
         {
-            public string sourceScene,layout,layoutGuid,notes;
-            public int physicsColliders,groundColliders,artSurfaces;
+            public string sourceScene,layout,layoutGuid,notes,buildMode;
+            public int physicsColliders,groundColliders,artSurfaces,originalGroundReferences,terrainMeshes;
             public Vector3[] bridgeSupports;
             public string[] colliderSources;
         }
@@ -148,6 +158,46 @@ namespace MidnightMusicRoom.EditorTools
         {var node=new GameObject(name).transform;node.SetParent(parent,false);return node;}
         static string PathOf(Transform node)
         {return node.parent ? PathOf(node.parent)+"/"+node.name : node.name;}
+
+        static void BuildContinuousFlatGround()
+        {
+            // The old footprint is still recorded for route provenance, but no old raised
+            // collision or render mesh survives in the exported level.
+            for(int i=outputPhysics.childCount-1;i>=0;i--) Object.DestroyImmediate(outputPhysics.GetChild(i).gameObject);
+            foreach(var mesh in savedMeshes) if(mesh) Object.DestroyImmediate(mesh);
+            savedMeshes.Clear(); ground.Clear(); terrain.Clear();
+            for(int i=0;i<supports.Count;i++) supports[i]=new Vector3(supports[i].x,0,supports[i].z);
+            for(int i=0;i<surfaces.Count;i++)
+            {
+                var surface=surfaces[i];surface.center.y=0;surface.size.y=0;surface.rotation=Quaternion.identity;
+                surfaces[i]=surface;
+            }
+            var node=NewNode("FlatContinuousGround_Y0",outputPhysics);
+            node.localPosition=new Vector3(31,0,23);
+            // The 180m-radius backdrop lies inside this ground extent, so no platform rim
+            // or floating slab edge is exposed on the horizon. This mesh has only a top face.
+            const float halfExtent=240;
+            var meshGround=new Mesh{name="FlatOutdoor_ContinuousSoilGround"};
+            // Keep the same continuous plane, with modest triangle edges for PhysX.
+            const int cells=8;
+            var vertices=new Vector3[(cells+1)*(cells+1)];
+            var triangles=new int[cells*cells*6];int index=0;
+            for(int z=0;z<=cells;z++)for(int x=0;x<=cells;x++)
+                vertices[z*(cells+1)+x]=new Vector3(-halfExtent+x*halfExtent*2/cells,0,-halfExtent+z*halfExtent*2/cells);
+            for(int z=0;z<cells;z++)for(int x=0;x<cells;x++)
+            {
+                int a=z*(cells+1)+x,b=a+cells+1;
+                triangles[index++]=a;triangles[index++]=b;triangles[index++]=b+1;
+                triangles[index++]=a;triangles[index++]=b+1;triangles[index++]=a+1;
+            }
+            meshGround.vertices=vertices;meshGround.triangles=triangles;
+            var uv=new Vector2[vertices.Length];
+            for(int i=0;i<uv.Length;i++)uv[i]=new Vector2((vertices[i].x+31)/4,(vertices[i].z+23)/4);
+            meshGround.uv=uv;meshGround.RecalculateNormals();meshGround.RecalculateTangents();meshGround.RecalculateBounds();
+            savedMeshes.Add(meshGround);
+            var collider=node.gameObject.AddComponent<MeshCollider>();collider.sharedMesh=meshGround;
+            ground.Add(collider);terrain.Add(new WuxiaLegacyLevel.TerrainMesh{root=node,mesh=meshGround});
+        }
 
         static Collider CopyCollider(Collider original,Transform parent)
         {

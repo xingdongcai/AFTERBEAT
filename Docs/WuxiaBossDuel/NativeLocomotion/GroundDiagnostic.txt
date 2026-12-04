@@ -1,0 +1,38 @@
+Hero phase=0 manual=Center: (0.00, 0.89, 0.00), Extents: (0.36, 0.89, 0.20) baked=-2.980232E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(0.00, 0.00, 0.00) scale=(0.95, 0.95, 0.95)
+Armature local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+Hips local=(0.00, 0.00, 0.00) world=(0.08, 0.99, -0.01) rotation=(83.17, 342.04, 347.80) scale=(95.35, 95.35, 95.35)
+RodinModel local=(0.00, 0.00, 0.00) world=(0.32, 0.85, 0.34) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+Hero phase=0.5 manual=Center: (0.00, 0.89, 0.00), Extents: (0.36, 0.89, 0.20) baked=-1.788139E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(0.00, 0.00, 0.00) scale=(0.95, 0.95, 0.95)
+Armature local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+Hips local=(0.00, 0.00, 0.00) world=(0.08, 0.99, -0.01) rotation=(83.47, 342.79, 348.61) scale=(95.35, 95.35, 95.35)
+RodinModel local=(0.00, 0.00, 0.00) world=(0.31, 0.85, 0.35) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+Hero phase=1 manual=Center: (0.00, 0.89, 0.00), Extents: (0.36, 0.89, 0.20) baked=-2.980232E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(0.00, 0.00, 0.00) scale=(0.95, 0.95, 0.95)
+Armature local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+Hips local=(0.00, 0.00, 0.00) world=(0.08, 0.99, -0.01) rotation=(83.17, 342.04, 347.80) scale=(95.35, 95.35, 95.35)
+RodinModel local=(0.00, 0.00, 0.00) world=(0.32, 0.85, 0.34) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.09, 0.90, -0.02) rotation=(270.00, 0.00, 0.00) scale=(95.35, 95.35, 95.35)
+SOURCE EQUALITY Hero: 810 transforms, max local position 2.28114572E-09, rotation 0 degrees, scale 0
+Boss phase=0 manual=Center: (0.00, 0.94, 0.00), Extents: (0.42, 0.94, 0.26) baked=-3.576279E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(0.00, 0.00, 0.00) scale=(1.01, 1.01, 1.01)
+Armature local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+Hips local=(0.00, 0.00, 0.00) world=(0.02, 1.10, -0.02) rotation=(80.57, 343.42, 349.44) scale=(100.84, 100.84, 100.84)
+RodinModel local=(0.00, 0.00, 0.00) world=(-0.09, 0.90, 0.14) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+Boss phase=0.5 manual=Center: (0.00, 0.94, 0.00), Extents: (0.42, 0.94, 0.26) baked=-4.172325E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(0.00, 0.00, 0.00) scale=(1.01, 1.01, 1.01)
+Armature local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+Hips local=(0.00, 0.00, 0.00) world=(0.02, 1.10, -0.01) rotation=(80.86, 343.99, 350.07) scale=(100.84, 100.84, 100.84)
+RodinModel local=(0.00, 0.00, 0.00) world=(-0.09, 0.90, 0.15) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+Boss phase=1 manual=Center: (0.00, 0.94, 0.00), Extents: (0.42, 0.94, 0.26) baked=-3.576279E-07
+RodinModel local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(0.00, 0.00, 0.00) scale=(1.01, 1.01, 1.01)
+Armature local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+Hips local=(0.00, 0.00, 0.00) world=(0.02, 1.10, -0.02) rotation=(80.57, 343.42, 349.44) scale=(100.84, 100.84, 100.84)
+RodinModel local=(0.00, 0.00, 0.00) world=(-0.09, 0.90, 0.14) rotation=(270.00, 0.00, 0.00) scale=(55.89, 55.89, 55.89)
+Mesh_0 local=(0.00, 0.00, 0.00) world=(0.14, 0.96, -0.04) rotation=(270.00, 0.00, 0.00) scale=(100.84, 100.84, 100.84)
+SOURCE EQUALITY Boss: 810 transforms, max local position 1.46001433E-09, rotation 0 degrees, scale 0

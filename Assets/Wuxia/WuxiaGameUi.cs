@@ -87,7 +87,7 @@ namespace MidnightMusicRoom
         {
             string value = binding?.Invoke(id);
             if (!string.IsNullOrEmpty(value)) return value;
-            switch (id) { case "move": return "WASD"; case "light": return "J / 左键"; case "heavy": return "K / 右键"; case "guard": return "L / 左 Shift"; case "dodge": return "Space"; case "pause": return "Esc"; case "restart": return "R"; default: return id; }
+            switch (id) { case "move": return "WASD"; case "run": return "Ctrl"; case "light": return "J / 左键"; case "heavy": return "K / 右键"; case "guard": return "L / 左 Shift"; case "dodge": return "Space"; case "pause": return "Esc"; case "restart": return "R"; default: return id; }
         }
         WuxiaUiSnapshot Read() => snapshot != null ? snapshot() : new WuxiaUiSnapshot { health = 10, maxHealth = 10, bossHealth = 21, bossMaxHealth = 21 };
         int OptionCount()
@@ -407,6 +407,8 @@ namespace MidnightMusicRoom
                 Text(new Rect(x,914,160,36),names[i],21,Paper,false,TextAnchor.MiddleCenter);
                 Key(new Rect(x,958,160,40),Binding(ids[i]));
             }
+            Key(new Rect(96,980,84,40),Binding("run"));
+            Text(new Rect(192,980,410,40),"按住并移动跑步",22,Muted);
         }
         void DrawBar(Rect r,float value,Color color)
         { Fill(r,new Color(.09f,.11f,.13f,.88f)); Fill(new Rect(r.x,r.y,r.width,1),new Color(.85f,.83f,.8f,.5f)); Fill(new Rect(r.x+4,r.y+4,(r.width-8)*Mathf.Clamp01(value),r.height-8),color); }
@@ -429,13 +431,19 @@ namespace MidnightMusicRoom
         {
             PanelHeading("照夜   /   行走江湖","操作指南","经过歇脚点自动回满生命；击败寒江客后，穿过庭后出口才算通关。");
             string[] ids={"move","dodge","restart","light","heavy","guard"};
-            string[] names={"移动","闪避","重新挑战","轻斩","重斩","格挡 / 弹反"};
-            string[] descriptions={"跟随锁敌镜头，调整与对手的距离。","向移动方向闪避；静止时向后撤步。","重回最近歇脚点，恢复生命及该段敌人；\n通关后从关卡入口重新出发。","起手迅速，适合试探与短隙追击。","伤害更高，留意出招后的恢复时间。","按住格挡；命中前 0.2 秒内起手可弹反。"};
+            string[] names={"行走 / 跑步","闪避","重新挑战","轻斩","重斩","格挡 / 弹反"};
+            string[] descriptions={"移动键默认走路。","向移动方向闪避；静止时向后撤步。","重回最近歇脚点，恢复生命及该段敌人；\n通关后从关卡入口重新出发。","起手迅速，适合试探与短隙追击。","伤害更高，留意出招后的恢复时间。","按住格挡；命中前 0.2 秒内起手可弹反。"};
             for(int i=0;i<6;i++)
             {
                 float x=i<3?148:1010,y=380+(i%3)*142;
                 Key(new Rect(x,y+28,190,52),Binding(ids[i]));Text(new Rect(x+218,y+10,540,45),names[i],28);
-                Text(new Rect(x+218,y+57,530,70),descriptions[i],22,Muted);
+                if(i==0)
+                {
+                    Text(new Rect(x+218,y+50,530,28),descriptions[i],22,Muted);
+                    Key(new Rect(x+218,y+84,84,40),Binding("run"));
+                    Text(new Rect(x+314,y+84,434,40),"按住并移动，即可跑步。",22,Muted);
+                }
+                else Text(new Rect(x+218,y+57,530,70),descriptions[i],22,Muted);
                 Fill(new Rect(x,y+136,760,1),new Color(.85f,.83f,.8f,.1f));
             }
             Text(new Rect(148,837,760,70),"◇ 可弹   普通来剑可格挡，把握时机弹反。",22,Accent);

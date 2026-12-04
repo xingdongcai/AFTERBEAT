@@ -95,8 +95,7 @@ namespace MidnightMusicRoom
                 if (clearedEncounters == 4) return legacyLevel.Exit - hero.Root.position;
                 if (clearedEncounters == 0 && p.z > 12 || clearedEncounters < 3 && p.x > 36)
                     return enemy.Root.position - hero.Root.position;
-                // Preserve the original route's north turn and upper landing even after
-                // removing the indoor walls for the outdoor art pass.
+                // Preserve the original route's XZ turns and checkpoints on the flat outdoor ground.
                 if (p.x < 6 && p.z < 47.05f) return legacyLevel.transform.forward;
                 if (p.x < 26.4f) return legacyLevel.transform.right;
                 if (p.x < 35.6f) return (clearedEncounters < 3 ? enemy.Root.position : legacyLevel.UpperCheckpoint) - hero.Root.position;
@@ -116,12 +115,12 @@ namespace MidnightMusicRoom
                 if (clearedEncounters == 0) return p.z > 12 ? "返回入口 · 迎战庭前剑客" : "前往庭前 · 迎战剑客";
                 if (clearedEncounters < 3)
                 {
-                    if (p.x > 36) return "返回断桥平台 · 击败守门剑客";
-                    if (p.z < 44) return "穿过长廊";
-                    if (p.x < 26.4f) return "越过断桥 · 空格闪避跨隙";
+                    if (p.x > 36) return "返回山径 · 击败守门剑客";
+                    if (p.z < 44) return "沿山径向前";
+                    if (p.x < 26.4f) return "沿山径前行 · 寻找守门剑客";
                     return "击败两名守门剑客";
                 }
-                return p.x < 49 ? "沿石阶下行 · 前往水庭" : "水庭问剑 · 迎战寒江客";
+                return p.x < 49 ? "穿过山径 · 前往庭院" : "水庭问剑 · 迎战寒江客";
             }
         }
 
@@ -146,7 +145,7 @@ namespace MidnightMusicRoom
                 if (nextEncounterDelay <= 0) SelectNextEncounter();
             }
             var position = hero.Root.position;
-            if (position.y < legacyLevel.WorldBounds.min.y || !InsideHorizontal(legacyLevel.WorldBounds, position))
+            if (position.y < legacyLevel.WorldBounds.min.y)
             {
                 rules.Hurt(2);
                 attackTime = dodgeTime = bufferedAttackTime = 0;

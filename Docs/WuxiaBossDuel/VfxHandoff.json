@@ -1,5 +1,5 @@
 {
-  "status": "delivered_legacy_terrain_pass208_and_full_map_opening_telegraph_reviewed",
+  "status": "delivered_flat_handpainted_soil_pass208_isolated_previews_reviewed",
   "namespace": "MidnightMusicRoom",
   "component": "WuxiaCombatEffects",
   "ownership": [
@@ -27,8 +27,8 @@
     "startup": "Add WuxiaCombatEffects once. Bind each actor using actual blade world-space base/tip anchors. Disable old sword TrailRenderer and old actor ripple LineRenderer to avoid doubling.",
     "blade": "Call SetBladeWindow every frame: player phase .30-.62 Light, .32-.66 Heavy as initial authored proposal (actual contact phase .48); boss only release window, never entire windup. Component samples in LateUpdate after bones settle.",
     "contact": "Only authoritative confirmed damage/guard/parry branches. Guard/parry use closest points of both real blade segments. Body hits use blade-to-torso estimate with fallback. GuardBreak only on confirmed guard-break branch; plain damaging hits use Hurt. No rejudging collisions.",
-    "water": "PlayStep on actual grounded travel accumulation for both water and stone; PlayDodge once at dodge start. With a same-scene WuxiaLegacyLevel.Active, use its TryGroundHeight/IsWaterAt/WaterSurfaceHeightAt on the original event position. Otherwise use the original court polygon through DuelArt.IsOriginalCourtWaterAt. Missing legacy ground suppresses step/dodge emissions; no damage or collision changes.",
-    "telegraph": "Start once at windup with authoritative geometry, update origin/forward, gameplay owns Clear on contact/recovery/death/end and Reset on restart/title. Duration controls opacity only. With same-scene legacy ground, displayed Y=visible surfaceY+0.028; missing legacy ground uses original origin.y+0.028. Without same-scene legacy, original court uses max(origin.y+0.028,0.028). Original input origin/XZ/radius/angle remain unchanged. RenderQueue3100, ripple3050 after water3000 with normal depth testing.",
+    "water": "Current FlatOutdoor map has no water: same-scene WuxiaLegacyLevel.IsWaterAt is always false, so grounded step/dodge/death use dry-ground dust feedback without droplets or ripples. Original single-court water remains only when there is no same-scene adapter, including isolated regression fixtures. Use original event coordinates for real TryGroundHeight queries.",
+    "telegraph": "Start/update/clear lifecycle and authoritative geometry are unchanged. With same-scene FlatOutdoor ground, display at actual groundY+0.028 (expected worldY=0.028); do not replace the real collision query with a hardcoded height. Missing ground uses originY+0.028. Original single-court fallback and scene isolation remain. Duration controls opacity only, gameplay owns Clear/Reset.",
     "restart": "ResetEffects on restart. Stops pooled effects and clears ribbon history. No global timeScale changes."
   },
   "acceptance": {
@@ -52,11 +52,11 @@
   "validationResult": {
     "isolatedAssertions": 208,
     "result": "PASS",
-    "utc": "2026-12-04T06:50:53.5277740Z",
+    "utc": "2026-12-04T12:33:05.0478560Z",
     "report": "Docs/WuxiaBossDuel/VFXRedesign/Validation/Validation.txt",
     "visualReview": "Docs/WuxiaBossDuel/VFXRedesign/VisualReview.md",
     "captures": 11,
-    "scope": "Repeated PASS208 after legacy water height query was aligned with the shallow-water triangle fan. Eleven isolated preview outputs retained; separate standalone terminal-encounter images confirm the opening thrust on the lower outdoor surface, including the revised soft water. Full-route gameplay and sustained performance remain outside this VFX review."
+    "scope": "Fresh run after FlatOutdoor rebake: CC0 handpainted soil, no game water, four real ground samples Y=0 and warnings Y=0.028, dust-only step/dodge/death, missing-ground behavior and cross-scene isolation. Original single-court water fixture retained. Eleven isolated previews reviewed with current native Generic actors; new full-game soil-map capture remains with main integration."
   },
   "resources": [
     "Assets/Wuxia/WuxiaCombatEffects.cs",
@@ -94,8 +94,8 @@
     "mapVersion": "Original small water court, before full Clockyard reuse"
   },
   "legacyTerrainAdaptation": {
-    "status": "delivered_pass208_diagnostic_previews_reviewed",
-    "specification": "Docs/WuxiaBossDuel/VFXRedesign/LegacyTerrainAdaptation.md",
+    "status": "flat_handpainted_soil_pass208_current_run",
+    "specification": "Docs/WuxiaBossDuel/VFXRedesign/FlatStoneAdaptation.md",
     "adapter": "WuxiaLegacyLevel.Active, only when its gameObject.scene equals this VFX component scene",
     "queries": [
       "TryGroundHeight(Vector3, out float)",
@@ -114,30 +114,53 @@
     },
     "missingGround": "Keep telegraph and death at input level; suppress unsupported step/dodge and water ripples. Never clamp legacy effects to world Y=0.",
     "ambientLeaves": "Sample inside current BossBounds using actual floor height; existing count/intensity/pool unchanged.",
-    "baselineEvidence": "Existing PASS144 and Gameplay-Telegraph-After prove the original court only; they do not certify the new multilevel map.",
-    "verifiedTelegraphWorldY": {
-      "entrance": 0.028,
-      "upperGuard": 0.388,
-      "lowerDry": -3.212,
-      "lowerWater": -3.209
-    },
+    "baselineEvidence": "The new 2026-12-04T12:33:05Z PASS208 is current FlatOutdoor evidence. The separate older PASS208 multilevel/water archive remains historical.",
     "diagnosticPreviews": {
-      "review": "Water shows cold-gray droplets and thin broken ripple; stone shows soft translucent dust without a ripple. Both directly reviewed.",
+      "review": "Current soil-map run retains the original-court water fixture: cold-gray droplets/thin ring remain visible there, while dry-ground dust shows soft translucent particles without a ring. Both effects-only outputs reviewed.",
       "files": [
         "Docs/WuxiaBossDuel/VFXRedesign/Validation/Step-Water-EffectsOnly.png",
         "Docs/WuxiaBossDuel/VFXRedesign/Validation/Step-Stone-EffectsOnly.png"
       ],
       "limits": "Actors hidden at the same time and camera; confirms material rendering but does not certify in-game visibility or AAA material finish."
     },
-    "latestValidationUtc": "2026-12-04T06:50:53.5277740Z"
+    "historicalVerifiedTelegraphWorldY": {
+      "entrance": 0.028,
+      "upperGuard": 0.388,
+      "lowerDry": -3.212,
+      "lowerWater": -3.209
+    },
+    "historicalSpecification": "Docs/WuxiaBossDuel/VFXRedesign/LegacyTerrainAdaptation.md",
+    "expectedFlatGroundY": 0,
+    "expectedFlatTelegraphY": 0.028,
+    "waterUse": "None in current FlatOutdoor game; original single-court water regression fixture retained.",
+    "historicalValidationUtc": "2026-12-04T06:50:53.5277740Z",
+    "groundArt": {
+      "material": "CC0 handpainted soil, dry ground",
+      "sourceRecord": "Assets/Wuxia/Resources/Wuxia/Environment/OpenGround/SOURCE.json",
+      "note": "Previously called stone in the adaptation filename and some dry-channel labels; current map uses soil."
+    },
+    "verifiedFlatGroundY": 0,
+    "verifiedFlatTelegraphY": 0.028,
+    "latestValidationUtc": "2026-12-04T12:33:05.0478560Z"
   },
   "visualLimitations": [
     "Ribbon regular diagonal texture/straight fragment edges still differ from the concept ink tail.",
     "Guard/parry distinction is currently mainly gold particle count and spread; peak flash quality is not certified by static frames.",
-    "Current actor-context step images have foot occlusion; effects-only diagnostic captures do not certify gameplay visibility.",
-    "A standalone full-map terminal encounter image confirms the opening thrust only; the revised soft-water frame is also reviewed, while full-route gameplay and sustained performance remain outside this VFX review."
+    "Some particle visibility depends on foot occlusion; same-frame effects-only captures do not certify full-game visibility.",
+    "The current flat handpainted-soil isolated run and 11 previews passed; historical multilevel/water screenshots do not certify the new full-game soil map, whose build and videos remain with main integration.",
+    "The contact fixture crosses the blades near their guards; it confirms local particle placement, not natural sword-clash motion."
   ],
-  "fullMapTelegraphReview": {
+  "historicalMultiLevelValidation": {
+    "isolatedAssertions": 208,
+    "result": "PASS",
+    "utc": "2026-12-04T06:50:53.5277740Z",
+    "report": "Docs/WuxiaBossDuel/VFXRedesign/Validation/MultiLevel-208-Validation.txt",
+    "visualReview": "Docs/WuxiaBossDuel/VFXRedesign/VisualReview.md",
+    "captures": 11,
+    "scope": "Repeated PASS208 after legacy water height query was aligned with the shallow-water triangle fan. Eleven isolated preview outputs retained; separate standalone terminal-encounter images confirm the opening thrust on the lower outdoor surface, including the revised soft water. Full-route gameplay and sustained performance remain outside this VFX review.",
+    "mapVersion": "Superseded multilevel outdoor map with shallow water"
+  },
+  "historicalFullMapTelegraphReview": {
     "result": "PASS",
     "localDateTime": "2026-12-04 14:41:20 Asia/Hong_Kong",
     "image": "Docs/WuxiaBossDuel/VFXRedesign/Validation/FullMap-OpeningThrust.png",
@@ -161,6 +184,13 @@
       "telegraphPlaneY": -3.2089998722076416,
       "telegraphRenderQueue": 3100,
       "limits": "Single terminal encounter visual fixture; no full-route or sustained performance claim."
-    }
+    },
+    "mapVersion": "Superseded multilevel outdoor map; not current FlatOutdoor evidence"
+  },
+  "currentActorRig": {
+    "type": "Generic",
+    "binding": "Each character uses its own original Rodin model/skeleton",
+    "locomotion": "Rodin original in_place walking/running export",
+    "scope": "No new rig or animation changes made by this VFX evidence update."
   }
 }
